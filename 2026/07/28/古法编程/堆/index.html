@@ -5,14 +5,11 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta http-equiv="Content-Language" content="zh-CN">
-	<title>堆 - xinfan9's blog</title>
+	<title>堆与优先队列 - xinfan9's blog</title>
 
 	<link rel="icon" href="/styles/images/favicon.jpg">
 
 	<!-- Preconnect for CDN -->
-	
-	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	
 
 
@@ -22,25 +19,25 @@
 	</style>
 
 	
-	<link rel="prefetch" as="image" href="/styles/images/api/background.webp">
 
 	<!-- Clarity Blog Theme -->
-	<link rel="stylesheet" href="/assets/css/clarity-blog.css?v=1796369087">
+	<link rel="stylesheet" href="/assets/css/clarity.css?v=1797060210">
 
-	<!-- Prism.js Theme (non-blocking, only needed for code blocks) -->
 	
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" media="print" onload="this.media='all'" onerror="console.warn('Prism CSS load failed')">
+	<link rel="stylesheet" href="/assets/css/reader.css?v=1797060210">
 	
+	<script defer src="/assets/js/reader.js?v=1797060210"></script>
 	
+
 	<link rel="canonical" href="https://xinfang.site/2026/07/28/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%A0%86/">
 	<link rel="alternate" type="application/rss+xml" title="xinfan9's blog" href="https://xinfang.site/feed.xml">
 	
-	<meta name="description" content="堆(heap) 是一种满足特定条件的完全二叉树。
+	<meta name="description" content="在完全二叉树上维护父子节点的大小关系，就能快速取出优先级最高的元素。
 ">
 
 	<!-- Open Graph for social sharing -->
-	<meta property="og:title" content="堆">
-	<meta property="og:description" content="堆(heap) 是一种满足特定条件的完全二叉树。
+	<meta property="og:title" content="堆与优先队列">
+	<meta property="og:description" content="在完全二叉树上维护父子节点的大小关系，就能快速取出优先级最高的元素。
 ">
 	<meta property="og:url" content="https://xinfang.site/2026/07/28/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%A0%86/">
 	<meta property="og:site_name" content="xinfan9's blog">
@@ -55,8 +52,8 @@
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="堆">
-	<meta name="twitter:description" content="堆(heap) 是一种满足特定条件的完全二叉树。
+	<meta name="twitter:title" content="堆与优先队列">
+	<meta name="twitter:description" content="在完全二叉树上维护父子节点的大小关系，就能快速取出优先级最高的元素。
 ">
 	<meta name="twitter:image" content="https://xinfang.site/styles/images/favicon.jpg">
 	
@@ -77,30 +74,10 @@
 		})();
 	</script>
 	
-	<!-- Prism.js only on post pages with code blocks -->
-	
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
-	
-
-	<!-- Mermaid.js for diagram rendering (conditional) -->
-	
-
-	<!-- MathJax for LaTeX rendering (conditional) -->
-	
-	<script>
-		MathJax = {
-			tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
-			svg: { fontCache: 'global' },
-			startup: { typeset: true }
-		};
-	</script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" defer></script>
 	
 
 	<!-- Blog Interactive Features -->
-	<script src="/assets/js/blog.js?v=1796369087" defer></script>
-
+	
 	<!-- JSON-LD Structured Data -->
 	
 	<script type="application/ld+json">
@@ -108,7 +85,7 @@
 		"@context": "https://schema.org",
 		"@type": "BlogPosting",
 		"inLanguage": "zh-CN",
-		"headline": "堆",
+		"headline": "堆与优先队列",
 		"image": "https://xinfang.site/styles/images/favicon.jpg",
 		"datePublished": "2026-07-28T11:50:48+08:00",
 		"dateModified": "2026-07-28T11:50:48+08:00",
@@ -129,350 +106,159 @@
 			"@id": "https://xinfang.site/2026/07/28/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%A0%86/"
 		},
 		"keywords": "数据结构",
-		"articleBody": "堆(heap) 是一种满足特定条件的完全二叉树。\n",
-		"description": "堆(heap) 是一种满足特定条件的完全二叉树。\n"
+		"articleBody": "在完全二叉树上维护父子节点的大小关系，就能快速取出优先级最高的元素。\n",
+		"description": "在完全二叉树上维护父子节点的大小关系，就能快速取出优先级最高的元素。\n"
 	}
 	</script>
 	
 </head>
 
-  <body class="index">
 
-    <!-- Reading Progress Bar -->
-<div class="reading-progress" id="reading-progress"></div>
+  <body class="reader-view">
 
-<!-- Page Background -->
-<div class="post-background"></div>
-
-<div class="post-layout">
-  <!-- Left: TOC -->
-  <aside class="post-toc-sidebar" id="post-toc-sidebar" role="navigation" aria-label="文章目录">
-    <div class="toc-panel">
-      <div class="toc-title">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
-        目录
-      </div>
-      <ul class="toc-list" id="toc-list"></ul>
-    </div>
-  </aside>
-
-  <!-- Center: Article -->
-  <main class="post-main">
-    <div class="panel docs-content">
-      <div class="wrapper">
-        <header class="post-header" role="banner">
-          <a href="https://xinfang.site/" class="back-home-link">
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            返回主页
-          </a>
-          <h1 class="post-title">堆</h1>
-          <div class="post-meta-info">
-            <time class="meta-item meta-date" datetime="2026-07-28T11:50:48+08:00">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              2026-07-28
-            </time>
-            
-            <time class="meta-item meta-update" datetime="2026-07-28T11:50:48+08:00">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 2.2"/></svg>
-              2026-07-28
-            </time>
-            
-            <span class="meta-item meta-author">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-              xinfan9
-            </span>
-            
-            <span class="meta-item meta-words">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-              220 字
-            </span>
-            
-            <span class="meta-item meta-reading">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              约 3 分钟
-            </span>
-          </div>
-        </header>
-        <article class="post-content" role="article">
-          <p>堆(heap) 是一种满足特定条件的完全二叉树。</p>
-
-<p><img src="/post-images/数据结构/2026-07-28-堆.assets/image-20260727103241772.webp" alt="image-20260727103241772" /></p>
-
+    
+<main id="write" class="post-content" data-pdf="./article.pdf" data-figure="" data-site="/" data-category="数据结构" data-date="2026-07-28">
+  
+    <header class="paper-header"><h1 class="paper-title">堆与优先队列</h1><nav aria-label="目录" class="paper-toc"><a href="#堆的常用操作">堆的常用操作</a><a href="#堆的实现">堆的实现</a></nav></header><p>在完全二叉树上维护父子节点的大小关系，就能快速取出优先级最高的元素。</p>
+<p>堆(heap) 是一种满足特定条件的完全二叉树。</p>
+<p><img src="/post-images/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/2026-07-28-%E5%A0%86.assets/image-20260727103241772.webp" alt="堆与优先队列"></p>
 <ul>
-  <li>完全二叉树（最底层节点靠左填充，其他层节点填满）</li>
-  <li>根节点称为堆顶，底层最靠右的节点称为堆底。</li>
-  <li>小顶堆的堆顶是最小的，大顶堆的堆顶是最大的。</li>
+<li>完全二叉树（最底层节点靠左填充，其他层节点填满）</li>
+<li>根节点称为堆顶，底层最靠右的节点称为堆底。</li>
+<li>小顶堆的堆顶是最小的，大顶堆的堆顶是最大的。</li>
 </ul>
+<h2 id="堆的常用操作">堆的常用操作</h2>
+<p><img src="/post-images/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/2026-07-28-%E5%A0%86.assets/image-20260727103503875.webp" alt="堆的常用操作"></p>
+<pre id="code-1" class="md-fences"><code class="language-cpp"><span class="hljs-comment">// 初始化</span>
+priority_queue&lt;vector&lt;<span class="hljs-type">int</span>&gt;, greater&lt;<span class="hljs-type">int</span>&gt;&gt; minHeap; <span class="hljs-comment">// 小顶堆，greater索引越大值越大。因此数组左边的堆顶是小的。</span>
+priority_queue&lt;vector&lt;<span class="hljs-type">int</span>&gt;, less&lt;<span class="hljs-type">int</span>&gt;&gt; maxHeap; <span class="hljs-comment">// 大顶堆</span>
 
-<h1 id="堆的常用操作">堆的常用操作</h1>
+maxHeap.<span class="hljs-built_in">push</span>(<span class="hljs-number">1</span>);
+<span class="hljs-type">int</span> peek = maxHeap.<span class="hljs-built_in">top</span>();
 
-<p><img src="/post-images/数据结构/2026-07-28-堆.assets/image-20260727103503875.webp" alt="image-20260727103503875" /></p>
+maxHead.<span class="hljs-built_in">pop</span>();
 
-<pre><code class="language-cpp">// 初始化
-priority_queue&lt;vector&lt;int&gt;, greater&lt;int&gt;&gt; minHeap; // 小顶堆，greater索引越大值越大。因此数组左边的堆顶是小的。
-priority_queue&lt;vector&lt;int&gt;, less&lt;int&gt;&gt; maxHeap; // 大顶堆
+<span class="hljs-type">int</span> size = maxHeap.<span class="hljs-built_in">size</span>();
+<span class="hljs-type">bool</span> isEmpty = maxHeap.<span class="hljs-built_in">empty</span>();
 
-maxHeap.push(1);
-int peek = maxHeap.top();
+<span class="hljs-comment">// 列表建堆</span>
+vector&lt;<span class="hljs-type">int</span>&gt; input{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>};
 
-maxHead.pop();
-
-int size = maxHeap.size();
-bool isEmpty = maxHeap.empty();
-
-// 列表建堆
-vector&lt;int&gt; input{1, 2, 3, 4, 5};
-
-priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; minHeap(input.begin(), input.end());
-</code></pre>
-
-<h1 id="堆的实现">堆的实现</h1>
-
+priority_queue&lt;<span class="hljs-type">int</span>, vector&lt;<span class="hljs-type">int</span>&gt;, greater&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">minHeap</span>(input.<span class="hljs-built_in">begin</span>(), input.<span class="hljs-built_in">end</span>());
+</code></pre><h2 id="堆的实现">堆的实现</h2>
 <p>完全二叉树非常适合用数组表示，因此一般采用数组存储堆。</p>
-
-<pre><code class="language-cpp">// 左孩子
-int left(int i) {
-	return 2*i + 1;
+<pre id="code-2" class="md-fences"><code class="language-cpp"><span class="hljs-comment">// 左孩子</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">left</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span> </span>{
+	<span class="hljs-keyword">return</span> <span class="hljs-number">2</span>*i + <span class="hljs-number">1</span>;
 };
 
-// 右孩子
-int right(int i) {
-  return 2*i + 1;
+<span class="hljs-comment">// 右孩子</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">right</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span> </span>{
+  <span class="hljs-keyword">return</span> <span class="hljs-number">2</span>*i + <span class="hljs-number">1</span>;
 } 
 
-// 父节点
-int parent(int i) {
-  (i - 1)/2;
+<span class="hljs-comment">// 父节点</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">parent</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span> </span>{
+  (i - <span class="hljs-number">1</span>)/<span class="hljs-number">2</span>;
 }
 
-// 访问堆顶元素
-int peek() {
-  return maxHeap[0];
+<span class="hljs-comment">// 访问堆顶元素</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">peek</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-keyword">return</span> maxHeap[<span class="hljs-number">0</span>];
 }
 
 
-</code></pre>
-
-<p><strong>元素入堆</strong></p>
-
-<p>对于给定元素，首先添加到堆底。添加以后，需要修复堆低节点到根节点的路径上所有的节点，该过程也称为自底向上堆化(sift up heapify)，时间复杂度为 $\log n$</p>
-
-<pre><code class="language-cpp">void push(int val) {
-  maxHeap.push_back(val);
-  siftUp(size( - 1));
+</code></pre><p><strong>元素入堆</strong></p>
+<p>对于给定元素，首先添加到堆底。添加以后，需要修复堆低节点到根节点的路径上所有的节点，该过程也称为自底向上堆化(sift up heapify)，时间复杂度为 <span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.466ex;" xmlns="http://www.w3.org/2000/svg" width="4.626ex" height="2.036ex" role="img" focusable="false" viewBox="0 -694 2044.7 900" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="6C" d="M42 46H56Q95 46 103 60V68Q103 77 103 91T103 124T104 167T104 217T104 272T104 329Q104 366 104 407T104 482T104 542T103 586T103 603Q100 622 89 628T44 637H26V660Q26 683 28 683L38 684Q48 685 67 686T104 688Q121 689 141 690T171 693T182 694H185V379Q185 62 186 60Q190 52 198 49Q219 46 247 46H263V0H255L232 1Q209 2 183 2T145 3T107 3T57 1L34 0H26V46H42Z" style="stroke-width: 3;"></path><path data-c="6F" d="M28 214Q28 309 93 378T250 448Q340 448 405 380T471 215Q471 120 407 55T250 -10Q153 -10 91 57T28 214ZM250 30Q372 30 372 193V225V250Q372 272 371 288T364 326T348 362T317 390T268 410Q263 411 252 411Q222 411 195 399Q152 377 139 338T126 246V226Q126 130 145 91Q177 30 250 30Z" transform="translate(278,0)" style="stroke-width: 3;"></path><path data-c="67" d="M329 409Q373 453 429 453Q459 453 472 434T485 396Q485 382 476 371T449 360Q416 360 412 390Q410 404 415 411Q415 412 416 414V415Q388 412 363 393Q355 388 355 386Q355 385 359 381T368 369T379 351T388 325T392 292Q392 230 343 187T222 143Q172 143 123 171Q112 153 112 133Q112 98 138 81Q147 75 155 75T227 73Q311 72 335 67Q396 58 431 26Q470 -13 470 -72Q470 -139 392 -175Q332 -206 250 -206Q167 -206 107 -175Q29 -140 29 -75Q29 -39 50 -15T92 18L103 24Q67 55 67 108Q67 155 96 193Q52 237 52 292Q52 355 102 398T223 442Q274 442 318 416L329 409ZM299 343Q294 371 273 387T221 404Q192 404 171 388T145 343Q142 326 142 292Q142 248 149 227T179 192Q196 182 222 182Q244 182 260 189T283 207T294 227T299 242Q302 258 302 292T299 343ZM403 -75Q403 -50 389 -34T348 -11T299 -2T245 0H218Q151 0 138 -6Q118 -15 107 -34T95 -74Q95 -84 101 -97T122 -127T170 -155T250 -167Q319 -167 361 -139T403 -75Z" transform="translate(778,0)" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1278,0)"><path data-c="2061" d="" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(1444.7,0)"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>log</mi><mo data-mjx-texclass="NONE">⁡</mo><mi>n</mi></math></mjx-assistive-mml></mjx-container></span></p>
+<pre id="code-3" class="md-fences short"><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">push</span><span class="hljs-params">(<span class="hljs-type">int</span> val)</span> </span>{
+  maxHeap.<span class="hljs-built_in">push_back</span>(val);
+  <span class="hljs-built_in">siftUp</span>(<span class="hljs-built_in">size</span>( - <span class="hljs-number">1</span>));
 }
 
-void siftUp(int i) {
-  while (true) {
-   int p = parent(i);
-   if (p &lt; 0 || maxHeap[i] &lt;= maxHeap[p])
-     break;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">siftUp</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span> </span>{
+  <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
+   <span class="hljs-type">int</span> p = <span class="hljs-built_in">parent</span>(i);
+   <span class="hljs-keyword">if</span> (p &lt; <span class="hljs-number">0</span> || maxHeap[i] &lt;= maxHeap[p])
+     <span class="hljs-keyword">break</span>;
   }
   
-  swap(maxHeap[i], maxHeap[p]);
+  <span class="hljs-built_in">swap</span>(maxHeap[i], maxHeap[p]);
   i = p;
 }
-</code></pre>
-
-<p><img src="/post-images/数据结构/2026-07-28-堆.assets/image-20260727105104815.webp" alt="image-20260727105104815" /></p>
-
-<p><img src="/post-images/数据结构/2026-07-28-堆.assets/image-20260727105112502.webp" alt="image-20260727105112502" /></p>
-
+</code></pre><p><img src="/post-images/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/2026-07-28-%E5%A0%86.assets/image-20260727105104815.webp" alt="堆的实现"></p>
+<p><img src="/post-images/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/2026-07-28-%E5%A0%86.assets/image-20260727105112502.webp" alt="堆的实现"></p>
 <p><strong>元素出堆</strong></p>
-
 <p>堆顶元素如果直接删除，会让二叉树所有节点的索引都发生变化。为了减少元素索引的变化，采用以下步骤：</p>
-
 <ol>
-  <li>交换堆顶和堆底元素。</li>
-  <li>删除交换后的堆底元素。</li>
-  <li>从根节点开始堆化(sift down)。</li>
+<li>交换堆顶和堆底元素。</li>
+<li>删除交换后的堆底元素。</li>
+<li>从根节点开始堆化(sift down)。</li>
 </ol>
-
-<pre><code class="language-cpp">void pop() {
-  if (isEmpty()) {
-    throw out_of_range("empty")；
+<pre id="code-4" class="md-fences"><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">pop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">isEmpty</span>()) {
+    <span class="hljs-keyword">throw</span> <span class="hljs-built_in">out_of_range</span>(<span class="hljs-string">"empty"</span>)；
   }
   
-  swqp(maxHeap[0], maxHeap[size - 1]);
-  maxHeap.pop_back();
-  siftDown(0);
+  <span class="hljs-built_in">swqp</span>(maxHeap[<span class="hljs-number">0</span>], maxHeap[size - <span class="hljs-number">1</span>]);
+  maxHeap.<span class="hljs-built_in">pop_back</span>();
+  <span class="hljs-built_in">siftDown</span>(<span class="hljs-number">0</span>);
 }
 
-void siftDown(int i) {
-  while (true) {
-    itn l = left(i), r = right(i), ma = i;
-    if (l &lt; size() &amp;&amp; maxHeap[l] &gt; maxHeap[ma]) ma = l;
-    if (r &lt; size() &amp;&amp; maxHeap[r] &gt; maxHeap[ma]) ma = r;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">siftDown</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span> </span>{
+  <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
+    itn l = <span class="hljs-built_in">left</span>(i), r = <span class="hljs-built_in">right</span>(i), ma = i;
+    <span class="hljs-keyword">if</span> (l &lt; <span class="hljs-built_in">size</span>() &amp;&amp; maxHeap[l] &gt; maxHeap[ma]) ma = l;
+    <span class="hljs-keyword">if</span> (r &lt; <span class="hljs-built_in">size</span>() &amp;&amp; maxHeap[r] &gt; maxHeap[ma]) ma = r;
     
-    if (ma == i) break;
+    <span class="hljs-keyword">if</span> (ma == i) <span class="hljs-keyword">break</span>;
     
-    swap(maxHeap[i], maxHeap[ma]);
+    <span class="hljs-built_in">swap</span>(maxHeap[i], maxHeap[ma]);
   }
 }
-</code></pre>
-
-<p><img src="/post-images/数据结构/2026-07-28-堆.assets/image-20260727110611038.webp" alt="image-20260727110611038" /></p>
-
-<p><img src="/post-images/数据结构/2026-07-28-堆.assets/image-20260727110624548.webp" alt="image-20260727110624548" /></p>
-
+</code></pre><p><img src="/post-images/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/2026-07-28-%E5%A0%86.assets/image-20260727110611038.webp" alt="堆的实现"></p>
+<p><img src="/post-images/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/2026-07-28-%E5%A0%86.assets/image-20260727110624548.webp" alt="堆的实现"></p>
 <p><strong>建堆操作</strong></p>
-
 <p>由于叶子节点没有子节点，它们天然就是合法子堆，因此从最后一个父节点开始向堆顶遍历建堆。</p>
-
-<pre><code class="language-cpp">MaxHeap(vector&lt;int&gt; nums) {
+<pre id="code-5" class="md-fences short"><code class="language-cpp"><span class="hljs-built_in">MaxHeap</span>(vector&lt;<span class="hljs-type">int</span>&gt; nums) {
   maxHeap = nums;
-  for (int i = parrent(size() - 1); i &gt;= 0; --i) siftDown(i);
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-built_in">parrent</span>(<span class="hljs-built_in">size</span>() - <span class="hljs-number">1</span>); i &gt;= <span class="hljs-number">0</span>; --i) <span class="hljs-built_in">siftDown</span>(i);
 }
 </code></pre>
-
-
-        </article>
-      </div>
-    </div>
-  </main>
-
-  <!-- Right: Category Articles -->
-  <aside class="post-category-sidebar" role="navigation" aria-label="分类文章列表">
-    <div class="category-panel">
-      
-      
-      <div class="category-sidebar-title">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-        数据结构
-      </div>
-      <ul class="category-article-list">
-        
-        
-        <li class="">
-          <a href="/2026/07/28/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%9B%BE/" title="图">
-            <span class="article-title">图</span>
-            <span class="article-date">07-28</span>
-          </a>
-        </li>
-        
-        <li class="active">
-          <a href="/2026/07/28/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%A0%86/" title="堆">
-            <span class="article-title">堆</span>
-            <span class="article-date">07-28</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/07/23/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E4%BA%8C%E5%8F%89%E6%A0%91/" title="二叉树">
-            <span class="article-title">二叉树</span>
-            <span class="article-date">07-23</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/07/07/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%8F%8C%E5%90%91%E9%98%9F%E5%88%97/" title="双向队列">
-            <span class="article-title">双向队列</span>
-            <span class="article-date">07-07</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/07/07/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%93%88%E5%B8%8C%E8%A1%A8/" title="哈希表">
-            <span class="article-title">哈希表</span>
-            <span class="article-date">07-07</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/06/30/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E9%98%9F%E5%88%97/" title="队列">
-            <span class="article-title">队列</span>
-            <span class="article-date">06-30</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/06/17/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%A0%88/" title="栈">
-            <span class="article-title">栈</span>
-            <span class="article-date">06-17</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/06/09/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%88%97%E8%A1%A8/" title="列表">
-            <span class="article-title">列表</span>
-            <span class="article-date">06-09</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/06/02/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E9%93%BE%E8%A1%A8/" title="链表">
-            <span class="article-title">链表</span>
-            <span class="article-date">06-02</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/06/02/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%95%B0%E7%BB%84/" title="数组">
-            <span class="article-title">数组</span>
-            <span class="article-date">06-02</span>
-          </a>
-        </li>
-        
-      </ul>
-      
-    </div>
-  </aside>
-</div>
-
-<!-- Theme Toggle Button -->
-<button type="button" class="theme-toggle" aria-label="Toggle Theme">
-  <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-  </svg>
-  <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="5"></circle>
-    <line x1="12" y1="1" x2="12" y2="3"></line>
-    <line x1="12" y1="21" x2="12" y2="23"></line>
-    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-    <line x1="1" y1="12" x2="3" y2="12"></line>
-    <line x1="21" y1="12" x2="23" y2="12"></line>
-    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-  </svg>
-</button>
-
-<!-- Back to Top Button -->
-<button type="button" class="back-to-top" aria-label="Back to Top">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="18 15 12 9 6 15"></polyline>
-  </svg>
-</button>
-
-
-    <!-- Site Footer -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-content">
-      <div class="footer-info">
-        <h4>xinfan9's blog</h4>
-        <p>Actually, less is more!</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/xinfan9/" target="_blank" title="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href="mailto:11411619@qq.com" title="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </a>
-        <a href="/feed.xml" title="RSS">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-        </a>
-      </div>
-      <div class="footer-copyright">
-        <p>&copy; 2026 xinfan9. Built with Jekyll.</p>
-      </div>
-    </div>
-  </div>
-</footer>
+  
+  <nav class="more-posts" aria-label="同专题阅读">
+    
+    
       
     
-    <!-- Global Buttons (for non-post pages) -->
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+          
+          <a href="/2026/07/23/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E4%BA%8C%E5%8F%89%E6%A0%91/">← 二叉树的表示与遍历</a>
+        
+        
+          <a href="/2026/07/28/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%9B%BE/">图的表示与遍历 →</a>
+        
+      
+    
+      
+    
+  </nav>
+</main>
+
     
   </body>
 </html>

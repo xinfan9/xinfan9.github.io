@@ -5,14 +5,11 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta http-equiv="Content-Language" content="zh-CN">
-	<title>ReAct - xinfan9's blog</title>
+	<title>ReAct：交替推理与行动 - xinfan9's blog</title>
 
 	<link rel="icon" href="/styles/images/favicon.jpg">
 
 	<!-- Preconnect for CDN -->
-	
-	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	
 
 
@@ -22,25 +19,25 @@
 	</style>
 
 	
-	<link rel="prefetch" as="image" href="/styles/images/api/background.webp">
 
 	<!-- Clarity Blog Theme -->
-	<link rel="stylesheet" href="/assets/css/clarity-blog.css?v=1796369087">
+	<link rel="stylesheet" href="/assets/css/clarity.css?v=1797060210">
 
-	<!-- Prism.js Theme (non-blocking, only needed for code blocks) -->
 	
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" media="print" onload="this.media='all'" onerror="console.warn('Prism CSS load failed')">
+	<link rel="stylesheet" href="/assets/css/reader.css?v=1797060210">
 	
+	<script defer src="/assets/js/reader.js?v=1797060210"></script>
 	
+
 	<link rel="canonical" href="https://xinfang.site/2026/07/31/agent/ReAct/">
 	<link rel="alternate" type="application/rss+xml" title="xinfan9's blog" href="https://xinfang.site/feed.xml">
 	
-	<meta name="description" content="ReAct(Reasoning and Acting) 是一种思考与行动紧密结合的范式，让智能体边想边做，动态调整。
+	<meta name="description" content="沿着一次工具调用追踪提示、动作和观察结果，看看上一轮反馈如何影响下一步选择。
 ">
 
 	<!-- Open Graph for social sharing -->
-	<meta property="og:title" content="ReAct">
-	<meta property="og:description" content="ReAct(Reasoning and Acting) 是一种思考与行动紧密结合的范式，让智能体边想边做，动态调整。
+	<meta property="og:title" content="ReAct：交替推理与行动">
+	<meta property="og:description" content="沿着一次工具调用追踪提示、动作和观察结果，看看上一轮反馈如何影响下一步选择。
 ">
 	<meta property="og:url" content="https://xinfang.site/2026/07/31/agent/ReAct/">
 	<meta property="og:site_name" content="xinfan9's blog">
@@ -55,8 +52,8 @@
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="ReAct">
-	<meta name="twitter:description" content="ReAct(Reasoning and Acting) 是一种思考与行动紧密结合的范式，让智能体边想边做，动态调整。
+	<meta name="twitter:title" content="ReAct：交替推理与行动">
+	<meta name="twitter:description" content="沿着一次工具调用追踪提示、动作和观察结果，看看上一轮反馈如何影响下一步选择。
 ">
 	<meta name="twitter:image" content="https://xinfang.site/styles/images/favicon.jpg">
 	
@@ -77,30 +74,10 @@
 		})();
 	</script>
 	
-	<!-- Prism.js only on post pages with code blocks -->
-	
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
-	
-
-	<!-- Mermaid.js for diagram rendering (conditional) -->
-	
-
-	<!-- MathJax for LaTeX rendering (conditional) -->
-	
-	<script>
-		MathJax = {
-			tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
-			svg: { fontCache: 'global' },
-			startup: { typeset: true }
-		};
-	</script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" defer></script>
 	
 
 	<!-- Blog Interactive Features -->
-	<script src="/assets/js/blog.js?v=1796369087" defer></script>
-
+	
 	<!-- JSON-LD Structured Data -->
 	
 	<script type="application/ld+json">
@@ -108,7 +85,7 @@
 		"@context": "https://schema.org",
 		"@type": "BlogPosting",
 		"inLanguage": "zh-CN",
-		"headline": "ReAct",
+		"headline": "ReAct：交替推理与行动",
 		"image": "https://xinfang.site/styles/images/favicon.jpg",
 		"datePublished": "2026-07-31T17:57:58+08:00",
 		"dateModified": "2026-07-31T17:57:58+08:00",
@@ -128,110 +105,40 @@
 			"@type": "WebPage",
 			"@id": "https://xinfang.site/2026/07/31/agent/ReAct/"
 		},
-		"keywords": "AI",
-		"articleBody": "ReAct(Reasoning and Acting) 是一种思考与行动紧密结合的范式，让智能体边想边做，动态调整。\n",
-		"description": "ReAct(Reasoning and Acting) 是一种思考与行动紧密结合的范式，让智能体边想边做，动态调整。\n"
+		"keywords": "智能体设计",
+		"articleBody": "沿着一次工具调用追踪提示、动作和观察结果，看看上一轮反馈如何影响下一步选择。\n",
+		"description": "沿着一次工具调用追踪提示、动作和观察结果，看看上一轮反馈如何影响下一步选择。\n"
 	}
 	</script>
 	
 </head>
 
-  <body class="index">
 
-    <!-- Reading Progress Bar -->
-<div class="reading-progress" id="reading-progress"></div>
+  <body class="reader-view">
 
-<!-- Page Background -->
-<div class="post-background"></div>
-
-<div class="post-layout">
-  <!-- Left: TOC -->
-  <aside class="post-toc-sidebar" id="post-toc-sidebar" role="navigation" aria-label="文章目录">
-    <div class="toc-panel">
-      <div class="toc-title">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
-        目录
-      </div>
-      <ul class="toc-list" id="toc-list"></ul>
-    </div>
-  </aside>
-
-  <!-- Center: Article -->
-  <main class="post-main">
-    <div class="panel docs-content">
-      <div class="wrapper">
-        <header class="post-header" role="banner">
-          <a href="https://xinfang.site/" class="back-home-link">
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            返回主页
-          </a>
-          <h1 class="post-title">ReAct</h1>
-          <div class="post-meta-info">
-            <time class="meta-item meta-date" datetime="2026-07-31T17:57:58+08:00">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              2026-07-31
-            </time>
-            
-            <time class="meta-item meta-update" datetime="2026-10-28T19:20:40+08:00">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 2.2"/></svg>
-              2026-10-28
-            </time>
-            
-            <span class="meta-item meta-author">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-              xinfan9
-            </span>
-            
-            <span class="meta-item meta-words">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-              948 字
-            </span>
-            
-            <span class="meta-item meta-reading">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              约 10 分钟
-            </span>
-          </div>
-        </header>
-        <article class="post-content" role="article">
-          <p>ReAct(Reasoning and Acting) 是一种思考与行动紧密结合的范式，让智能体边想边做，动态调整。</p>
-
-<h1 id="工作流程">工作流程</h1>
-
+    
+<main id="write" class="post-content" data-pdf="./article.pdf" data-figure="" data-site="/" data-category="智能体设计" data-date="2026-07-31">
+  
+    <header class="paper-header"><h1 class="paper-title">ReAct：交替推理与行动</h1><nav aria-label="目录" class="paper-toc"><a href="#工作流程">工作流程</a><a href="#实现一个react智能体">实现一个ReAct智能体</a><a href="#react-的特点与局限性">ReAct 的特点与局限性</a><a href="#调试react-智能体">调试ReAct 智能体</a></nav></header><p>沿着一次工具调用追踪提示、动作和观察结果，看看上一轮反馈如何影响下一步选择。</p>
+<p>ReAct(Reasoning and Acting) 是一种思考与行动紧密结合的范式，让智能体边想边做，动态调整。</p>
+<h2 id="工作流程">工作流程</h2>
 <p>在ReAct诞生之前，模型解决问题的方式主要包括两种：</p>
-
 <ul>
-  <li>推理型：“思维链(Chain-of-Thought)”引导模型进行复杂的逻辑推理。</li>
-  <li>行动型：模型直接输出要执行的动作。</li>
+<li>推理型：“思维链(Chain-of-Thought)”引导模型进行复杂的逻辑推理。</li>
+<li>行动型：模型直接输出要执行的动作。</li>
 </ul>
-
 <p>ReAct将推理与行动显式结合了起来，形成一个“思考-行动-观察”的循环。</p>
-
-<p><img src="/post-images/AI/2026-07-31-ReAct.assets/image-20260731173933255.webp" alt="image-20260731173933255" /></p>
-
+<p><img src="/post-images/AI/2026-07-31-ReAct.assets/image-20260731173933255.webp" alt="工作流程"></p>
 <ol>
-  <li>Thought：智能体分析当前情况，分解任务制定下一步计划或者反思上一步结果的结论。</li>
-  <li>Action：智能体采取的具体动作，如工具调用等。</li>
-  <li>Observation：执行动作后智能体返回的结果。</li>
+<li>Thought：智能体分析当前情况，分解任务制定下一步计划或者反思上一步结果的结论。</li>
+<li>Action：智能体采取的具体动作，如工具调用等。</li>
+<li>Observation：执行动作后智能体返回的结果。</li>
 </ol>
-
-<p>具体来说，在每个时间步 $t$，智能体的策略（即大语言模型 $\pi$）会根据初始问题 $q$ 和之前所有步骤的&#8221;行动-观察&#8221;历史轨迹 $((a_1, o_1), \dots, (a_{t-1}, o_{t-1}))$，来生成当前的思考 $th_t$ 和行动 $a_t$：</p>
-
-<div class="kdmath">$$
-(th_t, a_t) = \pi(q, (a_1, o_1), \dots, (a_{t-1}, o_{t-1}))
-$$</div>
-
-<p>随后，环境中的工具 $T$ 会执行行动 $a_t$，并返回一个新的观察结果 $o_t$：</p>
-
-<div class="kdmath">$$
-o_t = T(a_t)
-$$</div>
-
-<h1 id="实现一个react智能体">实现一个ReAct智能体</h1>
-
-<h2 id="系统提示词设计">系统提示词设计</h2>
-
-<pre><code>REACT_PROMPT_PROMPT_TEMPLATE = """
+<p>具体来说，在每个时间步 <span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="0.817ex" height="1.441ex" role="img" focusable="false" viewBox="0 -626 361 637" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math></mjx-assistive-mml></mjx-container></span>，智能体的策略（即大语言模型 <span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.29ex" height="1ex" role="img" focusable="false" viewBox="0 -431 570 442" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D70B" d="M132 -11Q98 -11 98 22V33L111 61Q186 219 220 334L228 358H196Q158 358 142 355T103 336Q92 329 81 318T62 297T53 285Q51 284 38 284Q19 284 19 294Q19 300 38 329T93 391T164 429Q171 431 389 431Q549 431 553 430Q573 423 573 402Q573 371 541 360Q535 358 472 358H408L405 341Q393 269 393 222Q393 170 402 129T421 65T431 37Q431 20 417 5T381 -10Q370 -10 363 -7T347 17T331 77Q330 86 330 121Q330 170 339 226T357 318T367 358H269L268 354Q268 351 249 275T206 114T175 17Q164 -11 132 -11Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>π</mi></math></mjx-assistive-mml></mjx-container></span>）会根据初始问题 <span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.439ex;" xmlns="http://www.w3.org/2000/svg" width="1.041ex" height="1.439ex" role="img" focusable="false" viewBox="0 -442 460 636" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D45E" d="M33 157Q33 258 109 349T280 441Q340 441 372 389Q373 390 377 395T388 406T404 418Q438 442 450 442Q454 442 457 439T460 434Q460 425 391 149Q320 -135 320 -139Q320 -147 365 -148H390Q396 -156 396 -157T393 -175Q389 -188 383 -194H370Q339 -192 262 -192Q234 -192 211 -192T174 -192T157 -193Q143 -193 143 -185Q143 -182 145 -170Q149 -154 152 -151T172 -148Q220 -148 230 -141Q238 -136 258 -53T279 32Q279 33 272 29Q224 -10 172 -10Q117 -10 75 30T33 157ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi></math></mjx-assistive-mml></mjx-container></span> 和之前所有步骤的"行动-观察"历史轨迹 <span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="24.517ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 10836.3 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(389,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(778,0)"><g data-mml-node="mi"><path data-c="1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(562,-150) scale(0.707)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g></g><g data-mml-node="mo" transform="translate(1743.6,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(2188.2,0)"><g data-mml-node="mi"><path data-c="1D45C" d="M201 -11Q126 -11 80 38T34 156Q34 221 64 279T146 380Q222 441 301 441Q333 441 341 440Q354 437 367 433T402 417T438 387T464 338T476 268Q476 161 390 75T201 -11ZM121 120Q121 70 147 48T206 26Q250 26 289 58T351 142Q360 163 374 216T388 308Q388 352 370 375Q346 405 306 405Q243 405 195 347Q158 303 140 230T121 120Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(518,-150) scale(0.707)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g></g><g data-mml-node="mo" transform="translate(3109.8,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(3498.8,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(3943.4,0)"><path data-c="2026" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60ZM525 60Q525 84 542 102T585 120Q609 120 627 104T646 61Q646 36 629 18T586 0T543 17T525 60ZM972 60Q972 84 989 102T1032 120Q1056 120 1074 104T1093 61Q1093 36 1076 18T1033 0T990 17T972 60Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(5282.1,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(5726.8,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(6115.8,0)"><g data-mml-node="mi"><path data-c="1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" style="stroke-width: 3;"></path></g><g data-mml-node="TeXAtom" transform="translate(562,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(361,0)"><path data-c="2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(1139,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g></g></g><g data-mml-node="mo" transform="translate(7886.7,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(8331.4,0)"><g data-mml-node="mi"><path data-c="1D45C" d="M201 -11Q126 -11 80 38T34 156Q34 221 64 279T146 380Q222 441 301 441Q333 441 341 440Q354 437 367 433T402 417T438 387T464 338T476 268Q476 161 390 75T201 -11ZM121 120Q121 70 147 48T206 26Q250 26 289 58T351 142Q360 163 374 216T388 308Q388 352 370 375Q346 405 306 405Q243 405 195 347Q158 303 140 230T121 120Z" style="stroke-width: 3;"></path></g><g data-mml-node="TeXAtom" transform="translate(518,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(361,0)"><path data-c="2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(1139,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g></g></g><g data-mml-node="mo" transform="translate(10058.3,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(10447.3,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>o</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>,</mo><mo>…</mo><mo>,</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mrow data-mjx-texclass="ORD"><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>o</mi><mrow data-mjx-texclass="ORD"><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container></span>，来生成当前的思考 <span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.357ex;" xmlns="http://www.w3.org/2000/svg" width="2.885ex" height="1.927ex" role="img" focusable="false" viewBox="0 -694 1275.3 851.8" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(361,0)"><g data-mml-node="mi"><path data-c="210E" d="M137 683Q138 683 209 688T282 694Q294 694 294 685Q294 674 258 534Q220 386 220 383Q220 381 227 388Q288 442 357 442Q411 442 444 415T478 336Q478 285 440 178T402 50Q403 36 407 31T422 26Q450 26 474 56T513 138Q516 149 519 151T535 153Q555 153 555 145Q555 144 551 130Q535 71 500 33Q466 -10 419 -10H414Q367 -10 346 17T325 74Q325 90 361 192T398 345Q398 404 354 404H349Q266 404 205 306L198 293L164 158Q132 28 127 16Q114 -11 83 -11Q69 -11 59 -2T48 16Q48 30 121 320L195 616Q195 629 188 632T149 637H128Q122 643 122 645T124 664Q129 683 137 683Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(609,-150) scale(0.707)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi><msub><mi>h</mi><mi>t</mi></msub></math></mjx-assistive-mml></mjx-container></span> 和行动 <span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.357ex;" xmlns="http://www.w3.org/2000/svg" width="1.962ex" height="1.355ex" role="img" focusable="false" viewBox="0 -441 867.3 598.8" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(562,-150) scale(0.707)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>a</mi><mi>t</mi></msub></math></mjx-assistive-mml></mjx-container></span>：</p>
+<div class="md-math-block"><mjx-container class="MathJax" jax="SVG" display="true" style="direction: ltr; display: block; text-align: center; margin: 1em 0; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="38.484ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 17009.8 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(389,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(750,0)"><g data-mml-node="mi"><path data-c="210E" d="M137 683Q138 683 209 688T282 694Q294 694 294 685Q294 674 258 534Q220 386 220 383Q220 381 227 388Q288 442 357 442Q411 442 444 415T478 336Q478 285 440 178T402 50Q403 36 407 31T422 26Q450 26 474 56T513 138Q516 149 519 151T535 153Q555 153 555 145Q555 144 551 130Q535 71 500 33Q466 -10 419 -10H414Q367 -10 346 17T325 74Q325 90 361 192T398 345Q398 404 354 404H349Q266 404 205 306L198 293L164 158Q132 28 127 16Q114 -11 83 -11Q69 -11 59 -2T48 16Q48 30 121 320L195 616Q195 629 188 632T149 637H128Q122 643 122 645T124 664Q129 683 137 683Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(609,-150) scale(0.707)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g></g><g data-mml-node="mo" transform="translate(1664.3,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(2108.9,0)"><g data-mml-node="mi"><path data-c="1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(562,-150) scale(0.707)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g></g><g data-mml-node="mo" transform="translate(2976.2,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(3643,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(4698.8,0)"><path data-c="1D70B" d="M132 -11Q98 -11 98 22V33L111 61Q186 219 220 334L228 358H196Q158 358 142 355T103 336Q92 329 81 318T62 297T53 285Q51 284 38 284Q19 284 19 294Q19 300 38 329T93 391T164 429Q171 431 389 431Q549 431 553 430Q573 423 573 402Q573 371 541 360Q535 358 472 358H408L405 341Q393 269 393 222Q393 170 402 129T421 65T431 37Q431 20 417 5T381 -10Q370 -10 363 -7T347 17T331 77Q330 86 330 121Q330 170 339 226T357 318T367 358H269L268 354Q268 351 249 275T206 114T175 17Q164 -11 132 -11Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(5268.8,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(5657.8,0)"><path data-c="1D45E" d="M33 157Q33 258 109 349T280 441Q340 441 372 389Q373 390 377 395T388 406T404 418Q438 442 450 442Q454 442 457 439T460 434Q460 425 391 149Q320 -135 320 -139Q320 -147 365 -148H390Q396 -156 396 -157T393 -175Q389 -188 383 -194H370Q339 -192 262 -192Q234 -192 211 -192T174 -192T157 -193Q143 -193 143 -185Q143 -182 145 -170Q149 -154 152 -151T172 -148Q220 -148 230 -141Q238 -136 258 -53T279 32Q279 33 272 29Q224 -10 172 -10Q117 -10 75 30T33 157ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(6117.8,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(6562.4,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(6951.4,0)"><g data-mml-node="mi"><path data-c="1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(562,-150) scale(0.707)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g></g><g data-mml-node="mo" transform="translate(7917,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(8361.6,0)"><g data-mml-node="mi"><path data-c="1D45C" d="M201 -11Q126 -11 80 38T34 156Q34 221 64 279T146 380Q222 441 301 441Q333 441 341 440Q354 437 367 433T402 417T438 387T464 338T476 268Q476 161 390 75T201 -11ZM121 120Q121 70 147 48T206 26Q250 26 289 58T351 142Q360 163 374 216T388 308Q388 352 370 375Q346 405 306 405Q243 405 195 347Q158 303 140 230T121 120Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(518,-150) scale(0.707)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g></g><g data-mml-node="mo" transform="translate(9283.2,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(9672.2,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(10116.9,0)"><path data-c="2026" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60ZM525 60Q525 84 542 102T585 120Q609 120 627 104T646 61Q646 36 629 18T586 0T543 17T525 60ZM972 60Q972 84 989 102T1032 120Q1056 120 1074 104T1093 61Q1093 36 1076 18T1033 0T990 17T972 60Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(11455.5,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(11900.2,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(12289.2,0)"><g data-mml-node="mi"><path data-c="1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" style="stroke-width: 3;"></path></g><g data-mml-node="TeXAtom" transform="translate(562,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(361,0)"><path data-c="2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(1139,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g></g></g><g data-mml-node="mo" transform="translate(14060.1,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(14504.8,0)"><g data-mml-node="mi"><path data-c="1D45C" d="M201 -11Q126 -11 80 38T34 156Q34 221 64 279T146 380Q222 441 301 441Q333 441 341 440Q354 437 367 433T402 417T438 387T464 338T476 268Q476 161 390 75T201 -11ZM121 120Q121 70 147 48T206 26Q250 26 289 58T351 142Q360 163 374 216T388 308Q388 352 370 375Q346 405 306 405Q243 405 195 347Q158 303 140 230T121 120Z" style="stroke-width: 3;"></path></g><g data-mml-node="TeXAtom" transform="translate(518,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(361,0)"><path data-c="2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(1139,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g></g></g><g data-mml-node="mo" transform="translate(16231.8,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(16620.8,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="block" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; overflow: hidden; width: 100%;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mo stretchy="false">(</mo><mi>t</mi><msub><mi>h</mi><mi>t</mi></msub><mo>,</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi>π</mi><mo stretchy="false">(</mo><mi>q</mi><mo>,</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>o</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>,</mo><mo>…</mo><mo>,</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mrow data-mjx-texclass="ORD"><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>o</mi><mrow data-mjx-texclass="ORD"><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container></div><p>随后，环境中的工具 <span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="1.593ex" height="1.532ex" role="img" focusable="false" viewBox="0 -677 704 677" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D447" d="M40 437Q21 437 21 445Q21 450 37 501T71 602L88 651Q93 669 101 677H569H659Q691 677 697 676T704 667Q704 661 687 553T668 444Q668 437 649 437Q640 437 637 437T631 442L629 445Q629 451 635 490T641 551Q641 586 628 604T573 629Q568 630 515 631Q469 631 457 630T439 622Q438 621 368 343T298 60Q298 48 386 46Q418 46 427 45T436 36Q436 31 433 22Q429 4 424 1L422 0Q419 0 415 0Q410 0 363 1T228 2Q99 2 64 0H49Q43 6 43 9T45 27Q49 40 55 46H83H94Q174 46 189 55Q190 56 191 56Q196 59 201 76T241 233Q258 301 269 344Q339 619 339 625Q339 630 310 630H279Q212 630 191 624Q146 614 121 583T67 467Q60 445 57 441T43 437H40Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math></mjx-assistive-mml></mjx-container></span> 会执行行动 <span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.357ex;" xmlns="http://www.w3.org/2000/svg" width="1.962ex" height="1.355ex" role="img" focusable="false" viewBox="0 -441 867.3 598.8" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(562,-150) scale(0.707)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>a</mi><mi>t</mi></msub></math></mjx-assistive-mml></mjx-container></span>，并返回一个新的观察结果 <span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.357ex;" xmlns="http://www.w3.org/2000/svg" width="1.863ex" height="1.355ex" role="img" focusable="false" viewBox="0 -441 823.3 598.8" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D45C" d="M201 -11Q126 -11 80 38T34 156Q34 221 64 279T146 380Q222 441 301 441Q333 441 341 440Q354 437 367 433T402 417T438 387T464 338T476 268Q476 161 390 75T201 -11ZM121 120Q121 70 147 48T206 26Q250 26 289 58T351 142Q360 163 374 216T388 308Q388 352 370 375Q346 405 306 405Q243 405 195 347Q158 303 140 230T121 120Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(518,-150) scale(0.707)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>o</mi><mi>t</mi></msub></math></mjx-assistive-mml></mjx-container></span>：</p>
+<div class="md-math-block"><mjx-container class="MathJax" jax="SVG" display="true" style="direction: ltr; display: block; text-align: center; margin: 1em 0; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="10.195ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 4506.1 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D45C" d="M201 -11Q126 -11 80 38T34 156Q34 221 64 279T146 380Q222 441 301 441Q333 441 341 440Q354 437 367 433T402 417T438 387T464 338T476 268Q476 161 390 75T201 -11ZM121 120Q121 70 147 48T206 26Q250 26 289 58T351 142Q360 163 374 216T388 308Q388 352 370 375Q346 405 306 405Q243 405 195 347Q158 303 140 230T121 120Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(518,-150) scale(0.707)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g></g><g data-mml-node="mo" transform="translate(1101,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(2156.8,0)"><path data-c="1D447" d="M40 437Q21 437 21 445Q21 450 37 501T71 602L88 651Q93 669 101 677H569H659Q691 677 697 676T704 667Q704 661 687 553T668 444Q668 437 649 437Q640 437 637 437T631 442L629 445Q629 451 635 490T641 551Q641 586 628 604T573 629Q568 630 515 631Q469 631 457 630T439 622Q438 621 368 343T298 60Q298 48 386 46Q418 46 427 45T436 36Q436 31 433 22Q429 4 424 1L422 0Q419 0 415 0Q410 0 363 1T228 2Q99 2 64 0H49Q43 6 43 9T45 27Q49 40 55 46H83H94Q174 46 189 55Q190 56 191 56Q196 59 201 76T241 233Q258 301 269 344Q339 619 339 625Q339 630 310 630H279Q212 630 191 624Q146 614 121 583T67 467Q60 445 57 441T43 437H40Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(2860.8,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(3249.8,0)"><g data-mml-node="mi"><path data-c="1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(562,-150) scale(0.707)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g></g><g data-mml-node="mo" transform="translate(4117.1,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="block" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; overflow: hidden; width: 100%;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>o</mi><mi>t</mi></msub><mo>=</mo><mi>T</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container></div><h2 id="实现一个react智能体">实现一个ReAct智能体</h2>
+<h3 id="系统提示词设计">系统提示词设计</h3>
+<pre id="code-1" class="md-fences short"><code class="language-text">REACT_PROMPT_PROMPT_TEMPLATE = """
 你是一个智能小助手，可用工具如下
 {tools}
 
@@ -243,38 +150,33 @@ Action: 你决定采取的行动，必须是以下格式之一。
 Question: {question}
 History: {history}
 """
-</code></pre>
-
-<p>这个提示词定义了LLM与Agent之间的交互规范：</p>
-
+</code></pre><p>这个提示词定义了LLM与Agent之间的交互规范：</p>
 <ul>
-  <li>角色定义</li>
-  <li>工具清单</li>
-  <li>格式规约</li>
-  <li>动态上下文</li>
+<li>角色定义</li>
+<li>工具清单</li>
+<li>格式规约</li>
+<li>动态上下文</li>
 </ul>
-
-<h2 id="核心循环实现">核心循环实现</h2>
-
-<pre><code class="language-python">"""
+<h3 id="核心循环实现">核心循环实现</h3>
+<pre id="code-2" class="md-fences"><code class="language-python"><span class="hljs-string">"""
 ReAct 智能体框架
 =========================
 基于 ReAct（推理+行动）范式的智能体实现，支持 LLM 推理与外部工具调用的协同工作。
-"""
+"""</span>
 
-import os
-import re
-from typing import Dict, Any, List, Optional, Callable
-from serpapi import SerpApiClient
-from dotenv import load_dotenv
-from openai import OpenAI
+<span class="hljs-keyword">import</span> os
+<span class="hljs-keyword">import</span> re
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">Dict</span>, <span class="hljs-type">Any</span>, <span class="hljs-type">List</span>, <span class="hljs-type">Optional</span>, <span class="hljs-type">Callable</span>
+<span class="hljs-keyword">from</span> serpapi <span class="hljs-keyword">import</span> SerpApiClient
+<span class="hljs-keyword">from</span> dotenv <span class="hljs-keyword">import</span> load_dotenv
+<span class="hljs-keyword">from</span> openai <span class="hljs-keyword">import</span> OpenAI
 
-# 从 .env 文件加载环境变量
+<span class="hljs-comment"># 从 .env 文件加载环境变量</span>
 load_dotenv()
 
-# ─── ReAct 提示词模板 ──────────────────────────────────────────────
-# 该模板定义了 LLM 遵循 ReAct 推理模式的指令格式：思考→行动→观察循环
-REACT_PROMPT_TEMPLATE = """你是一个使用工具回答问题的助手。
+<span class="hljs-comment"># ─── ReAct 提示词模板 ──────────────────────────────────────────────</span>
+<span class="hljs-comment"># 该模板定义了 LLM 遵循 ReAct 推理模式的指令格式：思考→行动→观察循环</span>
+REACT_PROMPT_TEMPLATE = <span class="hljs-string">"""你是一个使用工具回答问题的助手。
 可用工具：
 {tools}
 
@@ -286,25 +188,25 @@ REACT_PROMPT_TEMPLATE = """你是一个使用工具回答问题的助手。
 请严格按照以下格式回复：
 Thought: [你对下一步操作的推理]
 Action: [工具名][工具输入]  或  Finish[最终答案]
-"""
+"""</span>
 
 
-class HelloAgentsLLM:
-    """
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">HelloAgentsLLM</span>:
+    <span class="hljs-string">"""
     支持流式输出的 LLM 客户端封装。
     
     负责处理认证、模型配置和实时 token 流式传输，
     为智能体提供交互式体验。
-    """
+    """</span>
     
-    def __init__(
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">
         self,
-        model: Optional[str] = None,
-        api_key: Optional[str] = None,
-        base_url: Optional[str] = None,
-        timeout: Optional[int] = None
-    ):
-        """
+        model: <span class="hljs-type">Optional</span>[<span class="hljs-built_in">str</span>] = <span class="hljs-literal">None</span>,
+        api_key: <span class="hljs-type">Optional</span>[<span class="hljs-built_in">str</span>] = <span class="hljs-literal">None</span>,
+        base_url: <span class="hljs-type">Optional</span>[<span class="hljs-built_in">str</span>] = <span class="hljs-literal">None</span>,
+        timeout: <span class="hljs-type">Optional</span>[<span class="hljs-built_in">int</span>] = <span class="hljs-literal">None</span>
+    </span>):
+        <span class="hljs-string">"""
         初始化 LLM 客户端，参数缺失时自动回退到环境变量。
         
         参数:
@@ -315,20 +217,20 @@ class HelloAgentsLLM:
             
         异常:
             ValueError: 回退后仍有必要参数缺失时抛出
-        """
-        # 解析参数，优先使用传入值，否则从环境变量读取
-        self.model = model or os.getenv("MODEL")
-        resolved_base_url = base_url or os.getenv("BASE_URL")
-        resolved_api_key = api_key or os.getenv("API_KEY")
-        resolved_timeout = int(timeout or os.getenv("LLM_TIMEOUT", "60"))
+        """</span>
+        <span class="hljs-comment"># 解析参数，优先使用传入值，否则从环境变量读取</span>
+        <span class="hljs-variable language_">self</span>.model = model <span class="hljs-keyword">or</span> os.getenv(<span class="hljs-string">"MODEL"</span>)
+        resolved_base_url = base_url <span class="hljs-keyword">or</span> os.getenv(<span class="hljs-string">"BASE_URL"</span>)
+        resolved_api_key = api_key <span class="hljs-keyword">or</span> os.getenv(<span class="hljs-string">"API_KEY"</span>)
+        resolved_timeout = <span class="hljs-built_in">int</span>(timeout <span class="hljs-keyword">or</span> os.getenv(<span class="hljs-string">"LLM_TIMEOUT"</span>, <span class="hljs-string">"60"</span>))
         
-        # 校验所有必要参数是否齐全
-        if not all([self.model, resolved_api_key, resolved_base_url]):
+        <span class="hljs-comment"># 校验所有必要参数是否齐全</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-built_in">all</span>([<span class="hljs-variable language_">self</span>.model, resolved_api_key, resolved_base_url]):
             missing = []
-            if not self.model: missing.append("MODEL")
-            if not resolved_api_key: missing.append("API_KEY")
-            if not resolved_base_url: missing.append("BASE_URL")
-            raise ValueError(f"缺少必要参数: {&amp;#39;, '.join(missing)}")
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-variable language_">self</span>.model: missing.append(<span class="hljs-string">"MODEL"</span>)
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> resolved_api_key: missing.append(<span class="hljs-string">"API_KEY"</span>)
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> resolved_base_url: missing.append(<span class="hljs-string">"BASE_URL"</span>)
+            <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">f"缺少必要参数: <span class="hljs-subst">{&amp;#<span class="hljs-number">39</span>;, <span class="hljs-string">'.join(missing)}")
         
         # 初始化兼容 OpenAI 协议的客户端
         self.client = OpenAI(
@@ -464,40 +366,40 @@ class ToolExecutor:
             return "(暂无可用工具)"
         
         return "\n".join([
-            f"- {name}: {info[&amp;#39;description']}"
-            for name, info in self.tools.items()
+            f"- {name}: {info[&amp;#39;description'</span>]}</span>"</span>
+            <span class="hljs-keyword">for</span> name, info <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.tools.items()
         ])
 
 
-class ReActAgent:
-    """
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ReActAgent</span>:
+    <span class="hljs-string">"""
     ReAct（推理+行动）智能体实现。
     
     执行 思考-行动-观察 循环：LLM 推理下一步操作 → 选择工具执行 → 
     将结果纳入后续推理，直到得出最终答案。
-    """
+    """</span>
     
-    def __init__(
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">
         self,
         llm_client: HelloAgentsLLM,
         tool_executor: ToolExecutor,
-        max_steps: int = 5
-    ):
-        """
+        max_steps: <span class="hljs-built_in">int</span> = <span class="hljs-number">5</span>
+    </span>):
+        <span class="hljs-string">"""
         初始化智能体，绑定 LLM 客户端和工具注册表。
         
         参数:
             llm_client: 已配置的 LLM 实例，用于推理
             tool_executor: 包含已注册函数的工具注册表
             max_steps: 放弃前的最大推理迭代次数
-        """
-        self.llm_client = llm_client
-        self.tool_executor = tool_executor
-        self.max_steps = max_steps
-        self.history: List[str] = []
+        """</span>
+        <span class="hljs-variable language_">self</span>.llm_client = llm_client
+        <span class="hljs-variable language_">self</span>.tool_executor = tool_executor
+        <span class="hljs-variable language_">self</span>.max_steps = max_steps
+        <span class="hljs-variable language_">self</span>.history: <span class="hljs-type">List</span>[<span class="hljs-built_in">str</span>] = []
     
-    def run(self, question: str) -&gt; Optional[str]:
-        """
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>(<span class="hljs-params">self, question: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-type">Optional</span>[<span class="hljs-built_in">str</span>]:
+        <span class="hljs-string">"""
         对给定问题执行 ReAct 推理循环。
         
         循环交替执行：
@@ -510,88 +412,88 @@ class ReActAgent:
             
         返回:
             成功时返回最终答案字符串，超过最大步数时返回 None
-        """
-        self.history = []
+        """</span>
+        <span class="hljs-variable language_">self</span>.history = []
         
-        for step in range(1, self.max_steps + 1):
-            print(f"\n{&amp;#39;='*60}")
+        <span class="hljs-keyword">for</span> step <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-variable language_">self</span>.max_steps + <span class="hljs-number">1</span>):
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">f"\n<span class="hljs-subst">{&amp;#<span class="hljs-number">39</span>;=<span class="hljs-string">'*60}")
             print(f"第 {step}/{self.max_steps} 步")
-            print(f"{&amp;#39;='*60}")
+            print(f"{&amp;#39;='</span>*<span class="hljs-number">60</span>}</span>"</span>)
             
-            # 构建包含当前上下文的提示词
-            tools_desc = self.tool_executor.get_available_tools()
-            history_str = "\n".join(self.history) if self.history else "(尚无历史步骤)"
+            <span class="hljs-comment"># 构建包含当前上下文的提示词</span>
+            tools_desc = <span class="hljs-variable language_">self</span>.tool_executor.get_available_tools()
+            history_str = <span class="hljs-string">"\n"</span>.join(<span class="hljs-variable language_">self</span>.history) <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.history <span class="hljs-keyword">else</span> <span class="hljs-string">"(尚无历史步骤)"</span>
             
-            prompt = REACT_PROMPT_TEMPLATE.format(
+            prompt = REACT_PROMPT_TEMPLATE.<span class="hljs-built_in">format</span>(
                 tools=tools_desc,
                 question=question,
                 history=history_str
             )
             
-            messages = [{"role": "user", "content": prompt}]
+            messages = [{<span class="hljs-string">"role"</span>: <span class="hljs-string">"user"</span>, <span class="hljs-string">"content"</span>: prompt}]
             
-            # 获取 LLM 响应
-            response_text = self.llm_client.think(messages=messages)
-            if not response_text:
-                print("\n[错误] LLM 返回空响应")
-                break
+            <span class="hljs-comment"># 获取 LLM 响应</span>
+            response_text = <span class="hljs-variable language_">self</span>.llm_client.think(messages=messages)
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> response_text:
+                <span class="hljs-built_in">print</span>(<span class="hljs-string">"\n[错误] LLM 返回空响应"</span>)
+                <span class="hljs-keyword">break</span>
             
-            # 从响应中解析思考和行动
-            thought, action = self._parse_output(response_text)
+            <span class="hljs-comment"># 从响应中解析思考和行动</span>
+            thought, action = <span class="hljs-variable language_">self</span>._parse_output(response_text)
             
-            if thought:
-                print(f"\n 思考: {thought}")
+            <span class="hljs-keyword">if</span> thought:
+                <span class="hljs-built_in">print</span>(<span class="hljs-string">f"\n 思考: <span class="hljs-subst">{thought}</span>"</span>)
             
-            if not action:
-                print("\n[错误] 未能从响应中解析出行动")
-                break
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> action:
+                <span class="hljs-built_in">print</span>(<span class="hljs-string">"\n[错误] 未能从响应中解析出行动"</span>)
+                <span class="hljs-keyword">break</span>
             
-            # 检查终止条件
-            if action.startswith("Finish"):
-                match = re.match(r"Finish\[(.*)\]", action)
-                if match:
-                    final_answer = match.group(1).strip()
-                    print(f"\n✅ 最终答案: {final_answer}")
-                    return final_answer
-                else:
-                    print("\n[错误] Finish 格式无效")
-                    break
+            <span class="hljs-comment"># 检查终止条件</span>
+            <span class="hljs-keyword">if</span> action.startswith(<span class="hljs-string">"Finish"</span>):
+                <span class="hljs-keyword">match</span> = re.<span class="hljs-keyword">match</span>(<span class="hljs-string">r"Finish\[(.*)\]"</span>, action)
+                <span class="hljs-keyword">if</span> <span class="hljs-keyword">match</span>:
+                    final_answer = <span class="hljs-keyword">match</span>.group(<span class="hljs-number">1</span>).strip()
+                    <span class="hljs-built_in">print</span>(<span class="hljs-string">f"\n✅ 最终答案: <span class="hljs-subst">{final_answer}</span>"</span>)
+                    <span class="hljs-keyword">return</span> final_answer
+                <span class="hljs-keyword">else</span>:
+                    <span class="hljs-built_in">print</span>(<span class="hljs-string">"\n[错误] Finish 格式无效"</span>)
+                    <span class="hljs-keyword">break</span>
             
-            # 执行工具
-            tool_name, tool_input = self._parse_action(action)
+            <span class="hljs-comment"># 执行工具</span>
+            tool_name, tool_input = <span class="hljs-variable language_">self</span>._parse_action(action)
             
-            if not tool_name or not tool_input:
-                print(f"\n[错误] 行动解析失败: {action}")
-                self.history.append(f"Action: {action}")
-                self.history.append("Observation: [解析错误 - 行动格式无效]")
-                continue
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> tool_name <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> tool_input:
+                <span class="hljs-built_in">print</span>(<span class="hljs-string">f"\n[错误] 行动解析失败: <span class="hljs-subst">{action}</span>"</span>)
+                <span class="hljs-variable language_">self</span>.history.append(<span class="hljs-string">f"Action: <span class="hljs-subst">{action}</span>"</span>)
+                <span class="hljs-variable language_">self</span>.history.append(<span class="hljs-string">"Observation: [解析错误 - 行动格式无效]"</span>)
+                <span class="hljs-keyword">continue</span>
             
-            print(f"\n 工具: {tool_name}")
-            print(f"   输入: {tool_input}")
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">f"\n 工具: <span class="hljs-subst">{tool_name}</span>"</span>)
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">f"   输入: <span class="hljs-subst">{tool_input}</span>"</span>)
             
-            tool_function = self.tool_executor.get_tool(tool_name)
+            tool_function = <span class="hljs-variable language_">self</span>.tool_executor.get_tool(tool_name)
             
-            if not tool_function:
-                observation = f"[错误] 工具 &amp;#39;{tool_name}' 不存在"
-                print(f"    {observation}")
-            else:
-                try:
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> tool_function:
+                observation = <span class="hljs-string">f"[错误] 工具 &amp;#39;<span class="hljs-subst">{tool_name}</span>' 不存在"</span>
+                <span class="hljs-built_in">print</span>(<span class="hljs-string">f"    <span class="hljs-subst">{observation}</span>"</span>)
+            <span class="hljs-keyword">else</span>:
+                <span class="hljs-keyword">try</span>:
                     observation = tool_function(tool_input)
-                    print(f"   ✅ 结果: {str(observation)[:200]}...")
-                except Exception as e:
-                    observation = f"[工具错误] {str(e)}"
-                    print(f"   ❌ {observation}")
+                    <span class="hljs-built_in">print</span>(<span class="hljs-string">f"   ✅ 结果: <span class="hljs-subst">{<span class="hljs-built_in">str</span>(observation)[:<span class="hljs-number">200</span>]}</span>..."</span>)
+                <span class="hljs-keyword">except</span> Exception <span class="hljs-keyword">as</span> e:
+                    observation = <span class="hljs-string">f"[工具错误] <span class="hljs-subst">{<span class="hljs-built_in">str</span>(e)}</span>"</span>
+                    <span class="hljs-built_in">print</span>(<span class="hljs-string">f"   ❌ <span class="hljs-subst">{observation}</span>"</span>)
             
-            # 将行动和观察记录到历史中
-            self.history.append(f"Action: {action}")
-            self.history.append(f"Observation: {observation}")
+            <span class="hljs-comment"># 将行动和观察记录到历史中</span>
+            <span class="hljs-variable language_">self</span>.history.append(<span class="hljs-string">f"Action: <span class="hljs-subst">{action}</span>"</span>)
+            <span class="hljs-variable language_">self</span>.history.append(<span class="hljs-string">f"Observation: <span class="hljs-subst">{observation}</span>"</span>)
         
-        print(f"\n️ 已达最大步数 ({self.max_steps})，未能完成")
-        return None
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f"\n️ 已达最大步数 (<span class="hljs-subst">{self.max_steps}</span>)，未能完成"</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
     
-    @staticmethod
-    def _parse_output(text: str) -&gt; tuple[Optional[str], Optional[str]]:
-        """
+<span class="hljs-meta">    @staticmethod</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_parse_output</span>(<span class="hljs-params">text: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-type">Optional</span>[<span class="hljs-built_in">str</span>], <span class="hljs-type">Optional</span>[<span class="hljs-built_in">str</span>]]:
+        <span class="hljs-string">"""
         从 LLM 响应中提取 思考 和 行动 部分。
         
         使用带前瞻断言的正则表达式定位各部分边界。
@@ -601,29 +503,29 @@ class ReActAgent:
             
         返回:
             (思考内容, 行动内容) 元组，任一部分可能为 None
-        """
-        # 匹配 Thought: 到 \nAction: 或字符串末尾之间的所有内容
+        """</span>
+        <span class="hljs-comment"># 匹配 Thought: 到 \nAction: 或字符串末尾之间的所有内容</span>
         thought_match = re.search(
-            r"Thought:\s*(.*?)(?=\nAction:|$)",
+            <span class="hljs-string">r"Thought:\s*(.*?)(?=\nAction:|$)"</span>,
             text,
             re.DOTALL | re.IGNORECASE
         )
         
-        # 匹配 Action: 之后到字符串末尾的所有内容
+        <span class="hljs-comment"># 匹配 Action: 之后到字符串末尾的所有内容</span>
         action_match = re.search(
-            r"Action:\s*(.*?)$",
+            <span class="hljs-string">r"Action:\s*(.*?)$"</span>,
             text,
             re.DOTALL | re.IGNORECASE
         )
         
-        thought = thought_match.group(1).strip() if thought_match else None
-        action = action_match.group(1).strip() if action_match else None
+        thought = thought_match.group(<span class="hljs-number">1</span>).strip() <span class="hljs-keyword">if</span> thought_match <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
+        action = action_match.group(<span class="hljs-number">1</span>).strip() <span class="hljs-keyword">if</span> action_match <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
         
-        return thought, action
+        <span class="hljs-keyword">return</span> thought, action
     
-    @staticmethod
-    def _parse_action(action_text: str) -&gt; tuple[Optional[str], Optional[str]]:
-        """
+<span class="hljs-meta">    @staticmethod</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_parse_action</span>(<span class="hljs-params">action_text: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-type">Optional</span>[<span class="hljs-built_in">str</span>], <span class="hljs-type">Optional</span>[<span class="hljs-built_in">str</span>]]:
+        <span class="hljs-string">"""
         解析工具调用语法：工具名[工具输入]
         
         参数:
@@ -631,466 +533,100 @@ class ReActAgent:
             
         返回:
             (工具名, 工具输入) 元组，解析失败时返回 (None, None)
-        """
-        match = re.match(r"(\w+)\[(.*)\]", action_text, re.DOTALL)
-        if match:
-            return match.group(1), match.group(2)
-        return None, None
+        """</span>
+        <span class="hljs-keyword">match</span> = re.<span class="hljs-keyword">match</span>(<span class="hljs-string">r"(\w+)\[(.*)\]"</span>, action_text, re.DOTALL)
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">match</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">match</span>.group(<span class="hljs-number">1</span>), <span class="hljs-keyword">match</span>.group(<span class="hljs-number">2</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>, <span class="hljs-literal">None</span>
 
 
-# ─── 使用示例 ───────────────────────────────────────────────────────
-if __name__ == "__main__":
-    # 初始化各组件
+<span class="hljs-comment"># ─── 使用示例 ───────────────────────────────────────────────────────</span>
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">"__main__"</span>:
+    <span class="hljs-comment"># 初始化各组件</span>
     llm = HelloAgentsLLM()
     executor = ToolExecutor()
     
-    # 注册搜索工具
+    <span class="hljs-comment"># 注册搜索工具</span>
     executor.register_tool(
-        name="search",
-        description="使用 Google 搜索网络信息",
+        name=<span class="hljs-string">"search"</span>,
+        description=<span class="hljs-string">"使用 Google 搜索网络信息"</span>,
         func=search
     )
     
-    # 创建并运行智能体
+    <span class="hljs-comment"># 创建并运行智能体</span>
     agent = ReActAgent(
         llm_client=llm,
         tool_executor=executor,
-        max_steps=5
+        max_steps=<span class="hljs-number">5</span>
     )
     
-    # 执行查询
-    result = agent.run("法国的首都是哪里？")
-    print(f"\n结果: {result}")
-</code></pre>
-
-<h1 id="react-的特点与局限性">ReAct 的特点与局限性</h1>
-
-<h2 id="特点">特点</h2>
-
+    <span class="hljs-comment"># 执行查询</span>
+    result = agent.run(<span class="hljs-string">"法国的首都是哪里？"</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f"\n结果: <span class="hljs-subst">{result}</span>"</span>)
+</code></pre><h2 id="react-的特点与局限性">ReAct 的特点与局限性</h2>
+<h3 id="特点">特点</h3>
 <ul>
-  <li>高可解释性：Thought链会清晰展示智能体每一步的心路历程，这让智能体的每个行动的原因都一目了然。</li>
-  <li>动态规划与纠错能力：ReAct走一步看一步，遇到错误的Observation时可以自行调整和修正重试。</li>
-  <li>工具协同：ReAct范式天然将大模型与外部工具关联，突破了单一LLM在知识实效性、计算准确性方面的固有局限。</li>
+<li>高可解释性：Thought链会清晰展示智能体每一步的心路历程，这让智能体的每个行动的原因都一目了然。</li>
+<li>动态规划与纠错能力：ReAct走一步看一步，遇到错误的Observation时可以自行调整和修正重试。</li>
+<li>工具协同：ReAct范式天然将大模型与外部工具关联，突破了单一LLM在知识实效性、计算准确性方面的固有局限。</li>
+</ul>
+<h3 id="局限性">局限性</h3>
+<ul>
+<li>对LLM自身能力的依赖：依赖LLM具有逻辑推理、指令遵循和格式化输出能力。否则容易产生错误规划。</li>
+<li>执行效率问题：完成任务需要多次调用LLM执行一个循序渐进的推理步骤。</li>
+<li>提示词高依赖：依赖一个精心设计的提示词模版，一旦提示词变化，会影响LLM的行为导致Agent无法正常工作。</li>
+<li>局部最优：步进式的智能体缺乏全局、长远的规划，它可能因为眼前的Observation选择一个看似正确单长远来看并非最优的路径，甚至导致原地打转。</li>
+</ul>
+<h2 id="调试react-智能体">调试ReAct 智能体</h2>
+<ul>
+<li>检查原始提示词</li>
+<li>分析原始输出</li>
+<li>验证工具的输入与输出</li>
+<li>尝试不同prompt</li>
+<li>尝试不同模型或参数</li>
 </ul>
 
-<h2 id="局限性">局限性</h2>
-
-<ul>
-  <li>对LLM自身能力的依赖：依赖LLM具有逻辑推理、指令遵循和格式化输出能力。否则容易产生错误规划。</li>
-  <li>执行效率问题：完成任务需要多次调用LLM执行一个循序渐进的推理步骤。</li>
-  <li>提示词高依赖：依赖一个精心设计的提示词模版，一旦提示词变化，会影响LLM的行为导致Agent无法正常工作。</li>
-  <li>局部最优：步进式的智能体缺乏全局、长远的规划，它可能因为眼前的Observation选择一个看似正确单长远来看并非最优的路径，甚至导致原地打转。</li>
-</ul>
-
-<h1 id="调试react-智能体">调试ReAct 智能体</h1>
-
-<ul>
-  <li>检查原始提示词</li>
-  <li>分析原始输出</li>
-  <li>验证工具的输入与输出</li>
-  <li>尝试不同prompt</li>
-  <li>尝试不同模型或参数</li>
-</ul>
-
-        </article>
-      </div>
-    </div>
-  </main>
-
-  <!-- Right: Category Articles -->
-  <aside class="post-category-sidebar" role="navigation" aria-label="分类文章列表">
-    <div class="category-panel">
-      
-      
-      <div class="category-sidebar-title">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-        AI
-      </div>
-      <ul class="category-article-list">
-        
-        
-        <li class="">
-          <a href="/2026/11/02/%E5%B0%8F%E5%B7%A5%E5%85%B7/vibecoding%E9%85%8D%E7%BD%AE/" title="vibecoding配置">
-            <span class="article-title">vibecoding配置</span>
-            <span class="article-date">11-02</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/11/02/agent/%E6%B2%99%E7%AE%B1/" title="沙箱">
-            <span class="article-title">沙箱</span>
-            <span class="article-date">11-02</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/11/02/agent/Agent-Ultimate-Edition/" title="Agent Ultimate Edition">
-            <span class="article-title">Agent Ultimate Edition</span>
-            <span class="article-date">11-02</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/15/%E5%B0%8F%E5%B7%A5%E5%85%B7/AI-coding/" title="AI coding">
-            <span class="article-title">AI coding</span>
-            <span class="article-date">10-15</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/04/_posts/Claude/" title="Claude">
-            <span class="article-title">Claude</span>
-            <span class="article-date">10-04</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/04/agent/Muse/" title="Muse">
-            <span class="article-title">Muse</span>
-            <span class="article-date">10-04</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/04/agent/RSI/" title="RSI">
-            <span class="article-title">RSI</span>
-            <span class="article-date">10-04</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/04/agent/%E8%B7%AF%E7%94%B1/" title="路由">
-            <span class="article-title">路由</span>
-            <span class="article-date">10-04</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/09/20/agent/Clarity/" title="Clarity">
-            <span class="article-title">Clarity</span>
-            <span class="article-date">09-20</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/09/20/agent/ClaudeCode-%E6%A0%B8%E5%BF%83%E6%B5%81%E7%A8%8B/" title="ClaudeCode 核心流程">
-            <span class="article-title">ClaudeCode 核心流程</span>
-            <span class="article-date">09-20</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/09/20/agent/Codex/" title="Codex">
-            <span class="article-title">Codex</span>
-            <span class="article-date">09-20</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/09/20/agent/DeepSeek-Harness/" title="DeepSeek Harness">
-            <span class="article-title">DeepSeek Harness</span>
-            <span class="article-date">09-20</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/09/20/agent/Hermes/" title="Hermes">
-            <span class="article-title">Hermes</span>
-            <span class="article-date">09-20</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/09/20/agent/mem0/" title="mem0">
-            <span class="article-title">mem0</span>
-            <span class="article-date">09-20</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/08/24/agent/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/" title="长程任务">
-            <span class="article-title">长程任务</span>
-            <span class="article-date">08-24</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/08/21/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/LLM-%E8%AE%AD%E7%BB%83/" title="LLM 训练">
-            <span class="article-title">LLM 训练</span>
-            <span class="article-date">08-21</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/08/21/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" title="强化学习">
-            <span class="article-title">强化学习</span>
-            <span class="article-date">08-21</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/08/21/agent/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/" title="上下文工程">
-            <span class="article-title">上下文工程</span>
-            <span class="article-date">08-21</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/08/21/agent/%E8%AE%B0%E5%BF%86/" title="记忆">
-            <span class="article-title">记忆</span>
-            <span class="article-date">08-21</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/08/21/agent/Agent-RL/" title="Agent RL">
-            <span class="article-title">Agent RL</span>
-            <span class="article-date">08-21</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/08/21/agent/MCP/" title="MCP">
-            <span class="article-title">MCP</span>
-            <span class="article-date">08-21</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/08/10/agent/Plan-and-Solve/" title="Plan and Solve">
-            <span class="article-title">Plan and Solve</span>
-            <span class="article-date">08-10</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/08/10/agent/Reflection/" title="Reflection">
-            <span class="article-title">Reflection</span>
-            <span class="article-date">08-10</span>
-          </a>
-        </li>
-        
-        <li class="active">
-          <a href="/2026/07/31/agent/ReAct/" title="ReAct">
-            <span class="article-title">ReAct</span>
-            <span class="article-date">07-31</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/07/30/agent/Scaling-Laws%E4%B8%8E%E6%A8%A1%E5%9E%8B%E5%B9%BB%E8%A7%89/" title="Scaling Laws">
-            <span class="article-title">Scaling Laws</span>
-            <span class="article-date">07-30</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/07/30/agent/%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9%E7%9A%84%E8%80%83%E9%87%8F/" title="模型选择的考量">
-            <span class="article-title">模型选择的考量</span>
-            <span class="article-date">07-30</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/07/30/agent/Tokenizer/" title="Tokenizer">
-            <span class="article-title">Tokenizer</span>
-            <span class="article-date">07-30</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/07/23/agent/%E6%8F%90%E7%A4%BA%E5%B7%A5%E7%A8%8B/" title="提示工程">
-            <span class="article-title">提示工程</span>
-            <span class="article-date">07-23</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/06/17/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/transformer/" title="transformer">
-            <span class="article-title">transformer</span>
-            <span class="article-date">06-17</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/06/09/agent/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E9%A9%B1%E5%8A%A8%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93/" title="初识智能体">
-            <span class="article-title">初识智能体</span>
-            <span class="article-date">06-09</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/05/08/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" title="梯度下降">
-            <span class="article-title">梯度下降</span>
-            <span class="article-date">05-08</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/05/08/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E7%99%BE%E9%9D%A2%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" title="百面机器学习">
-            <span class="article-title">百面机器学习</span>
-            <span class="article-date">05-08</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/04/23/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%96%AF%E5%9D%A6%E7%A6%8F-CS224N-NLP%E8%AF%BE%E7%A8%8B/" title="斯坦福-CS224N-NLP课程">
-            <span class="article-title">斯坦福-CS224N-NLP课程</span>
-            <span class="article-date">04-23</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/04/23/agent/Openclaw/" title="Openclaw">
-            <span class="article-title">Openclaw</span>
-            <span class="article-date">04-23</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/04/09/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%AF%94%E8%BE%83%E6%A3%80%E9%AA%8C/" title="比较检验">
-            <span class="article-title">比较检验</span>
-            <span class="article-date">04-09</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/04/02/%E5%B0%8F%E5%B7%A5%E5%85%B7/OpenClaw/" title="OpenClaw">
-            <span class="article-title">OpenClaw</span>
-            <span class="article-date">04-02</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/01/22/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/TitanicTutorial/" title="TitanicTutorial">
-            <span class="article-title">TitanicTutorial</span>
-            <span class="article-date">01-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2025/11/06/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/MLP/" title="MLP">
-            <span class="article-title">MLP</span>
-            <span class="article-date">11-06</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2025/08/15/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/" title="线性回归">
-            <span class="article-title">线性回归</span>
-            <span class="article-date">08-15</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2025/03/13/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%BC%95%E8%A8%80/" title="引言">
-            <span class="article-title">引言</span>
-            <span class="article-date">03-13</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2025/02/26/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%80%A7%E8%83%BD%E5%BA%A6%E9%87%8F/" title="性能度量">
-            <span class="article-title">性能度量</span>
-            <span class="article-date">02-26</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2025/02/25/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E8%AF%84%E4%BC%B0%E6%96%B9%E6%B3%95/" title="评估方法">
-            <span class="article-title">评估方法</span>
-            <span class="article-date">02-25</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2025/02/24/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E7%BB%8F%E9%AA%8C%E8%AF%AF%E5%B7%AE%E4%B8%8E%E8%BF%87%E6%8B%9F%E5%90%88/" title="经验误差与过拟合">
-            <span class="article-title">经验误差与过拟合</span>
-            <span class="article-date">02-24</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2025/02/23/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%81%87%E8%AE%BE%E7%A9%BA%E9%97%B4/" title="假设空间">
-            <span class="article-title">假设空间</span>
-            <span class="article-date">02-23</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2025/02/22/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%9F%BA%E6%9C%AC%E6%9C%AF%E8%AF%AD/" title="基本术语">
-            <span class="article-title">基本术语</span>
-            <span class="article-date">02-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2025/02/21/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%BD%92%E7%BA%B3%E5%81%8F%E5%A5%BD/" title="归纳偏好">
-            <span class="article-title">归纳偏好</span>
-            <span class="article-date">02-21</span>
-          </a>
-        </li>
-        
-      </ul>
-      
-    </div>
-  </aside>
-</div>
-
-<!-- Theme Toggle Button -->
-<button type="button" class="theme-toggle" aria-label="Toggle Theme">
-  <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-  </svg>
-  <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="5"></circle>
-    <line x1="12" y1="1" x2="12" y2="3"></line>
-    <line x1="12" y1="21" x2="12" y2="23"></line>
-    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-    <line x1="1" y1="12" x2="3" y2="12"></line>
-    <line x1="21" y1="12" x2="23" y2="12"></line>
-    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-  </svg>
-</button>
-
-<!-- Back to Top Button -->
-<button type="button" class="back-to-top" aria-label="Back to Top">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="18 15 12 9 6 15"></polyline>
-  </svg>
-</button>
-
-
-    <!-- Site Footer -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-content">
-      <div class="footer-info">
-        <h4>xinfan9's blog</h4>
-        <p>Actually, less is more!</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/xinfan9/" target="_blank" title="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href="mailto:11411619@qq.com" title="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </a>
-        <a href="/feed.xml" title="RSS">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-        </a>
-      </div>
-      <div class="footer-copyright">
-        <p>&copy; 2026 xinfan9. Built with Jekyll.</p>
-      </div>
-    </div>
-  </div>
-</footer>
+  
+  <nav class="more-posts" aria-label="同专题阅读">
+    
+    
       
     
-    <!-- Global Buttons (for non-post pages) -->
+      
+        
+          
+          <a href="/2026/06/09/agent/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E9%A9%B1%E5%8A%A8%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93/">← 从任务环境到智能体循环</a>
+        
+        
+          <a href="/2026/08/10/agent/Plan-and-Solve/">Plan-and-Solve：先规划，再执行 →</a>
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  </nav>
+</main>
+
     
   </body>
 </html>

@@ -5,14 +5,11 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta http-equiv="Content-Language" content="zh-CN">
-	<title>技能发现与检索 - xinfan9's blog</title>
+	<title>技能发现：关键词、语义与图关系 - xinfan9's blog</title>
 
 	<link rel="icon" href="/styles/images/favicon.jpg">
 
 	<!-- Preconnect for CDN -->
-	
-	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	
 
 
@@ -22,22 +19,25 @@
 	</style>
 
 	
-	<link rel="prefetch" as="image" href="/styles/images/api/background.webp">
 
 	<!-- Clarity Blog Theme -->
-	<link rel="stylesheet" href="/assets/css/clarity-blog.css?v=1796369087">
+	<link rel="stylesheet" href="/assets/css/clarity.css?v=1797060210">
 
-	<!-- Prism.js Theme (non-blocking, only needed for code blocks) -->
 	
+	<link rel="stylesheet" href="/assets/css/reader.css?v=1797060210">
 	
+	<script defer src="/assets/js/reader.js?v=1797060210"></script>
+	
+
 	<link rel="canonical" href="https://xinfang.site/2026/10/22/%E6%90%9C%E7%B4%A2/%E6%8A%80%E8%83%BD%E5%8F%91%E7%8E%B0%E4%B8%8E%E6%A3%80%E7%B4%A2/">
 	<link rel="alternate" type="application/rss+xml" title="xinfan9's blog" href="https://xinfang.site/feed.xml">
 	
-	<meta name="description" content="技能系统依赖关键词匹配进行技能发现，无法理解用户查询的语义含义。当开发者询问&#8221;帮我处理数据库相关任务&#8221;时，系统难以智能关联到ORM、迁移、备份等相关技能。技能之间缺乏知识图谱关联，无法实现&#8221;查询A技能时自动推荐关联技能B&#8221;的智能发现能力。随着技能生态的快速扩张，这一...">
+	<meta name="description" content="以“帮我处理数据库相关任务”为例，区分按名称查找技能、按意图召回技能和沿关系发现关联技能。
+">
 
 	<!-- Open Graph for social sharing -->
-	<meta property="og:title" content="技能发现与检索">
-	<meta property="og:description" content="技能系统依赖关键词匹配进行技能发现，无法理解用户查询的语义含义。当开发者询问&#8221;帮我处理数据库相关任务&#8221;时，系统难以智能关联到ORM、迁移、备份等相关技能。技能之间缺乏知识图谱关联，无法实现&#8221;查询A技能时自动推荐关联技能B&#8221;的智能发现能力。随着技能生态的快速扩张，这一语义鸿沟将严重制约用户发现和使用技能的效率。
+	<meta property="og:title" content="技能发现：关键词、语义与图关系">
+	<meta property="og:description" content="以“帮我处理数据库相关任务”为例，区分按名称查找技能、按意图召回技能和沿关系发现关联技能。
 ">
 	<meta property="og:url" content="https://xinfang.site/2026/10/22/%E6%90%9C%E7%B4%A2/%E6%8A%80%E8%83%BD%E5%8F%91%E7%8E%B0%E4%B8%8E%E6%A3%80%E7%B4%A2/">
 	<meta property="og:site_name" content="xinfan9's blog">
@@ -52,8 +52,8 @@
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="技能发现与检索">
-	<meta name="twitter:description" content="技能系统依赖关键词匹配进行技能发现，无法理解用户查询的语义含义。当开发者询问&#8221;帮我处理数据库相关任务&#8221;时，系统难以智能关联到ORM、迁移、备份等相关技能。技能之间缺乏知识图谱关联，无法实现&#8221;查询A技能时自动推荐关联技能B&#8221;的智能发现能力。随着技能生态的快速扩张，这一语义鸿沟将严重制约用户发现和使用技能的效率。
+	<meta name="twitter:title" content="技能发现：关键词、语义与图关系">
+	<meta name="twitter:description" content="以“帮我处理数据库相关任务”为例，区分按名称查找技能、按意图召回技能和沿关系发现关联技能。
 ">
 	<meta name="twitter:image" content="https://xinfang.site/styles/images/favicon.jpg">
 	
@@ -74,18 +74,10 @@
 		})();
 	</script>
 	
-	<!-- Prism.js only on post pages with code blocks -->
-	
-
-	<!-- Mermaid.js for diagram rendering (conditional) -->
-	
-
-	<!-- MathJax for LaTeX rendering (conditional) -->
 	
 
 	<!-- Blog Interactive Features -->
-	<script src="/assets/js/blog.js?v=1796369087" defer></script>
-
+	
 	<!-- JSON-LD Structured Data -->
 	
 	<script type="application/ld+json">
@@ -93,7 +85,7 @@
 		"@context": "https://schema.org",
 		"@type": "BlogPosting",
 		"inLanguage": "zh-CN",
-		"headline": "技能发现与检索",
+		"headline": "技能发现：关键词、语义与图关系",
 		"image": "https://xinfang.site/styles/images/favicon.jpg",
 		"datePublished": "2026-10-22T21:18:21+08:00",
 		"dateModified": "2026-10-22T21:18:21+08:00",
@@ -113,215 +105,83 @@
 			"@type": "WebPage",
 			"@id": "https://xinfang.site/2026/10/22/%E6%90%9C%E7%B4%A2/%E6%8A%80%E8%83%BD%E5%8F%91%E7%8E%B0%E4%B8%8E%E6%A3%80%E7%B4%A2/"
 		},
-		"keywords": "检索",
-		"articleBody": "技能系统依赖关键词匹配进行技能发现，无法理解用户查询的语义含义。当开发者询问&#8221;帮我处理数据库相关任务&#8221;时，系统难以智能关联到ORM、迁移、备份等相关技能。技能之间缺乏知识图谱关联，无法实现&#8221;查询A技能时自动推荐关联技能B&#8221;的智能发现能力。随着技能生态的快速扩张，这一语义鸿沟将严重制约用户发现和使用技能的效率。\n",
-		"description": "技能系统依赖关键词匹配进行技能发现，无法理解用户查询的语义含义。当开发者询问&#8221;帮我处理数据库相关任务&#8221;时，系统难以智能关联到ORM、迁移、备份等相关技能。技能之间缺乏知识图谱关联，无法实现&#8221;查询A技能时自动推荐关联技能B&#8221;的智能发现能力。随着技能生态的快速扩张，这一..."
+		"keywords": "信息检索",
+		"articleBody": "以“帮我处理数据库相关任务”为例，区分按名称查找技能、按意图召回技能和沿关系发现关联技能。\n",
+		"description": "以“帮我处理数据库相关任务”为例，区分按名称查找技能、按意图召回技能和沿关系发现关联技能。\n"
 	}
 	</script>
 	
 </head>
 
-  <body class="index">
 
-    <!-- Reading Progress Bar -->
-<div class="reading-progress" id="reading-progress"></div>
+  <body class="reader-view">
 
-<!-- Page Background -->
-<div class="post-background"></div>
+    
+<main id="write" class="post-content" data-pdf="./article.pdf" data-figure="" data-site="/" data-category="信息检索" data-date="2026-10-22">
+  
+    <header class="paper-header"><h1 class="paper-title">技能发现：关键词、语义与图关系</h1><nav aria-label="目录" class="paper-toc"><a href="#从一句需求出发">从一句需求出发</a><a href="#为技能建立关系">为技能建立关系</a><a href="#检查推荐理由">检查推荐理由</a></nav></header><p>以“帮我处理数据库相关任务”为例，区分按名称查找技能、按意图召回技能和沿关系发现关联技能。</p>
+<h2 id="从一句需求出发">从一句需求出发</h2>
+<p>用户说“帮我处理数据库相关任务”，工具目录里却写着 ORM、迁移和备份。只按字面匹配“数据库”，可能找不到这些工具。</p>
+<h2 id="为技能建立关系">为技能建立关系</h2>
+<div class="scroll-table"><table>
+<thead>
+<tr>
+<th>线索</th>
+<th>示例</th>
+<th>可以回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名称与别名</td>
+<td><code>migration</code>、迁移</td>
+<td>我知道名字，在哪里找到它？</td>
+</tr>
+<tr>
+<td>用途描述</td>
+<td>修改表结构</td>
+<td>我知道目标，应该用什么？</td>
+</tr>
+<tr>
+<td>依赖和关联</td>
+<td>迁移前备份，迁移后校验</td>
+<td>选定工具后，还要准备什么？</td>
+</tr>
+</tbody>
+</table></div>
+<p>可以把技能作为节点，把依赖、前置步骤或互补关系作为带类型的边。先按查询得到候选，再沿明确的关系扩展一跳。</p>
+<h2 id="检查推荐理由">检查推荐理由</h2>
+<p>检索“迁移”时，界面可以把“备份”列为前置建议，同时显示关联原因。验证时分别检查目标技能是否命中，以及附带的推荐是否和本次需求相关。</p>
 
-<div class="post-layout">
-  <!-- Left: TOC -->
-  <aside class="post-toc-sidebar" id="post-toc-sidebar" role="navigation" aria-label="文章目录">
-    <div class="toc-panel">
-      <div class="toc-title">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
-        目录
-      </div>
-      <ul class="toc-list" id="toc-list"></ul>
-    </div>
-  </aside>
-
-  <!-- Center: Article -->
-  <main class="post-main">
-    <div class="panel docs-content">
-      <div class="wrapper">
-        <header class="post-header" role="banner">
-          <a href="https://xinfang.site/" class="back-home-link">
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            返回主页
-          </a>
-          <h1 class="post-title">技能发现与检索</h1>
-          <div class="post-meta-info">
-            <time class="meta-item meta-date" datetime="2026-10-22T21:18:21+08:00">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              2026-10-22
-            </time>
-            
-            <time class="meta-item meta-update" datetime="2026-10-22T21:18:21+08:00">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 2.2"/></svg>
-              2026-10-22
-            </time>
-            
-            <span class="meta-item meta-author">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-              xinfan9
-            </span>
-            
-            <span class="meta-item meta-words">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-              1 字
-            </span>
-            
-            <span class="meta-item meta-reading">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              约 1 分钟
-            </span>
-          </div>
-        </header>
-        <article class="post-content" role="article">
-          <p>技能系统依赖关键词匹配进行技能发现，无法理解用户查询的语义含义。当开发者询问&#8221;帮我处理数据库相关任务&#8221;时，系统难以智能关联到ORM、迁移、备份等相关技能。技能之间缺乏知识图谱关联，无法实现&#8221;查询A技能时自动推荐关联技能B&#8221;的智能发现能力。随着技能生态的快速扩张，这一语义鸿沟将严重制约用户发现和使用技能的效率。</p>
-
-
-        </article>
-      </div>
-    </div>
-  </main>
-
-  <!-- Right: Category Articles -->
-  <aside class="post-category-sidebar" role="navigation" aria-label="分类文章列表">
-    <div class="category-panel">
-      
-      
-      <div class="category-sidebar-title">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-        检索
-      </div>
-      <ul class="category-article-list">
-        
-        
-        <li class="">
-          <a href="/2026/10/26/%E6%90%9C%E7%B4%A2/%E6%96%87%E6%9C%AC%E6%A3%80%E7%B4%A2/" title="文本检索">
-            <span class="article-title">文本检索</span>
-            <span class="article-date">10-26</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/25/%E6%90%9C%E7%B4%A2/%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/" title="排序算法">
-            <span class="article-title">排序算法</span>
-            <span class="article-date">10-25</span>
-          </a>
-        </li>
-        
-        <li class="active">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E6%8A%80%E8%83%BD%E5%8F%91%E7%8E%B0%E4%B8%8E%E6%A3%80%E7%B4%A2/" title="技能发现与检索">
-            <span class="article-title">技能发现与检索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E7%9F%AD%E8%AF%AD%E6%90%9C%E7%B4%A2/" title="短语搜索">
-            <span class="article-title">短语搜索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E8%AE%B0%E5%BF%86%E6%A3%80%E7%B4%A2/" title="记忆检索">
-            <span class="article-title">记忆检索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/FST5/" title="FST5">
-            <span class="article-title">FST5</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2/" title="向量检索">
-            <span class="article-title">向量检索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E5%9B%BE%E6%A3%80%E7%B4%A2/" title="图检索">
-            <span class="article-title">图检索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/08/21/agent/RAG/" title="RAG">
-            <span class="article-title">RAG</span>
-            <span class="article-date">08-21</span>
-          </a>
-        </li>
-        
-      </ul>
-      
-    </div>
-  </aside>
-</div>
-
-<!-- Theme Toggle Button -->
-<button type="button" class="theme-toggle" aria-label="Toggle Theme">
-  <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-  </svg>
-  <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="5"></circle>
-    <line x1="12" y1="1" x2="12" y2="3"></line>
-    <line x1="12" y1="21" x2="12" y2="23"></line>
-    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-    <line x1="1" y1="12" x2="3" y2="12"></line>
-    <line x1="21" y1="12" x2="23" y2="12"></line>
-    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-  </svg>
-</button>
-
-<!-- Back to Top Button -->
-<button type="button" class="back-to-top" aria-label="Back to Top">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="18 15 12 9 6 15"></polyline>
-  </svg>
-</button>
-
-
-    <!-- Site Footer -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-content">
-      <div class="footer-info">
-        <h4>xinfan9's blog</h4>
-        <p>Actually, less is more!</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/xinfan9/" target="_blank" title="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href="mailto:11411619@qq.com" title="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </a>
-        <a href="/feed.xml" title="RSS">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-        </a>
-      </div>
-      <div class="footer-copyright">
-        <p>&copy; 2026 xinfan9. Built with Jekyll.</p>
-      </div>
-    </div>
-  </div>
-</footer>
+  
+  <nav class="more-posts" aria-label="同专题阅读">
+    
+    
       
     
-    <!-- Global Buttons (for non-post pages) -->
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+          
+          <a href="/2026/08/21/agent/RAG/">← RAG 的索引与问答流程</a>
+        
+        
+          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E8%AE%B0%E5%BF%86%E6%A3%80%E7%B4%A2/">记忆检索：向量与图的协作 →</a>
+        
+      
+    
+      
+    
+  </nav>
+</main>
+
     
   </body>
 </html>

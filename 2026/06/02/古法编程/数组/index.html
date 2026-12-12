@@ -5,14 +5,11 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta http-equiv="Content-Language" content="zh-CN">
-	<title>数组 - xinfan9's blog</title>
+	<title>数组：连续存储与下标访问 - xinfan9's blog</title>
 
 	<link rel="icon" href="/styles/images/favicon.jpg">
 
 	<!-- Preconnect for CDN -->
-	
-	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	
 
 
@@ -22,25 +19,28 @@
 	</style>
 
 	
-	<link rel="prefetch" as="image" href="/styles/images/api/background.webp">
 
 	<!-- Clarity Blog Theme -->
-	<link rel="stylesheet" href="/assets/css/clarity-blog.css?v=1796369087">
+	<link rel="stylesheet" href="/assets/css/clarity.css?v=1797060210">
 
-	<!-- Prism.js Theme (non-blocking, only needed for code blocks) -->
 	
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" media="print" onload="this.media='all'" onerror="console.warn('Prism CSS load failed')">
+	<link rel="stylesheet" href="/assets/css/reader.css?v=1797060210">
 	
+	<link rel="stylesheet" href="/assets/css/figures.css?v=1797060210">
+	<script defer src="/assets/js/figures.js?v=1797060210"></script>
 	
+	<script defer src="/assets/js/reader.js?v=1797060210"></script>
+	
+
 	<link rel="canonical" href="https://xinfang.site/2026/06/02/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%95%B0%E7%BB%84/">
 	<link rel="alternate" type="application/rss+xml" title="xinfan9's blog" href="https://xinfang.site/feed.xml">
 	
-	<meta name="description" content="数组是一种线性数据结构，将相同类型的元素存储在连续内存空间中。元素在数组中的位置被称为索引。
+	<meta name="description" content="为什么可以直接读到下标为 3 的元素？先算出它的地址，再看插入和删除时哪些值需要移动。
 ">
 
 	<!-- Open Graph for social sharing -->
-	<meta property="og:title" content="数组">
-	<meta property="og:description" content="数组是一种线性数据结构，将相同类型的元素存储在连续内存空间中。元素在数组中的位置被称为索引。
+	<meta property="og:title" content="数组：连续存储与下标访问">
+	<meta property="og:description" content="为什么可以直接读到下标为 3 的元素？先算出它的地址，再看插入和删除时哪些值需要移动。
 ">
 	<meta property="og:url" content="https://xinfang.site/2026/06/02/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%95%B0%E7%BB%84/">
 	<meta property="og:site_name" content="xinfan9's blog">
@@ -55,8 +55,8 @@
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="数组">
-	<meta name="twitter:description" content="数组是一种线性数据结构，将相同类型的元素存储在连续内存空间中。元素在数组中的位置被称为索引。
+	<meta name="twitter:title" content="数组：连续存储与下标访问">
+	<meta name="twitter:description" content="为什么可以直接读到下标为 3 的元素？先算出它的地址，再看插入和删除时哪些值需要移动。
 ">
 	<meta name="twitter:image" content="https://xinfang.site/styles/images/favicon.jpg">
 	
@@ -77,21 +77,10 @@
 		})();
 	</script>
 	
-	<!-- Prism.js only on post pages with code blocks -->
-	
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
-	
-
-	<!-- Mermaid.js for diagram rendering (conditional) -->
-	
-
-	<!-- MathJax for LaTeX rendering (conditional) -->
 	
 
 	<!-- Blog Interactive Features -->
-	<script src="/assets/js/blog.js?v=1796369087" defer></script>
-
+	
 	<!-- JSON-LD Structured Data -->
 	
 	<script type="application/ld+json">
@@ -99,7 +88,7 @@
 		"@context": "https://schema.org",
 		"@type": "BlogPosting",
 		"inLanguage": "zh-CN",
-		"headline": "数组",
+		"headline": "数组：连续存储与下标访问",
 		"image": "https://xinfang.site/styles/images/favicon.jpg",
 		"datePublished": "2026-06-02T11:09:45+08:00",
 		"dateModified": "2026-06-02T11:09:45+08:00",
@@ -120,352 +109,241 @@
 			"@id": "https://xinfang.site/2026/06/02/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%95%B0%E7%BB%84/"
 		},
 		"keywords": "数据结构",
-		"articleBody": "数组是一种线性数据结构，将相同类型的元素存储在连续内存空间中。元素在数组中的位置被称为索引。\n",
-		"description": "数组是一种线性数据结构，将相同类型的元素存储在连续内存空间中。元素在数组中的位置被称为索引。\n"
+		"articleBody": "为什么可以直接读到下标为 3 的元素？先算出它的地址，再看插入和删除时哪些值需要移动。\n",
+		"description": "为什么可以直接读到下标为 3 的元素？先算出它的地址，再看插入和删除时哪些值需要移动。\n"
 	}
 	</script>
 	
 </head>
 
-  <body class="index">
 
-    <!-- Reading Progress Bar -->
-<div class="reading-progress" id="reading-progress"></div>
+  <body class="reader-view">
 
-<!-- Page Background -->
-<div class="post-background"></div>
-
-<div class="post-layout">
-  <!-- Left: TOC -->
-  <aside class="post-toc-sidebar" id="post-toc-sidebar" role="navigation" aria-label="文章目录">
-    <div class="toc-panel">
-      <div class="toc-title">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
-        目录
-      </div>
-      <ul class="toc-list" id="toc-list"></ul>
-    </div>
-  </aside>
-
-  <!-- Center: Article -->
-  <main class="post-main">
-    <div class="panel docs-content">
-      <div class="wrapper">
-        <header class="post-header" role="banner">
-          <a href="https://xinfang.site/" class="back-home-link">
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            返回主页
-          </a>
-          <h1 class="post-title">数组</h1>
-          <div class="post-meta-info">
-            <time class="meta-item meta-date" datetime="2026-06-02T11:09:45+08:00">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              2026-06-02
-            </time>
-            
-            <time class="meta-item meta-update" datetime="2026-06-02T15:03:23+08:00">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 2.2"/></svg>
-              2026-06-02
-            </time>
-            
-            <span class="meta-item meta-author">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-              xinfan9
-            </span>
-            
-            <span class="meta-item meta-words">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-              232 字
-            </span>
-            
-            <span class="meta-item meta-reading">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              约 3 分钟
-            </span>
-          </div>
-        </header>
-        <article class="post-content" role="article">
-          <p>数组是一种线性数据结构，<strong>将相同类型的元素存储在连续内存空间中</strong>。元素在数组中的位置被称为索引。</p>
-
-<p><img src="/post-images/数据结构/2026-06-02-数组.assets/image-20260601102647234.webp" alt="image-20260601102647234" /></p>
-
-<h1 id="数组的常见操作">数组的常见操作</h1>
-
+    
+<main id="write" class="post-content" data-pdf="./article.pdf" data-figure="array" data-site="/" data-category="数据结构" data-date="2026-06-02">
+  
+    <header class="paper-header"><h1 class="paper-title">数组：连续存储与下标访问</h1><nav aria-label="目录" class="paper-toc"><a href="#连续存储">连续存储</a><a href="#初始化数组">初始化数组</a><a href="#访问元素">访问元素</a><a href="#插入元素">插入元素</a><a href="#删除元素">删除元素</a><a href="#遍历数组">遍历数组</a><a href="#查找元素">查找元素</a><a href="#数组的优点与局限">数组的优点与局限</a><a href="#连续空间不足时会怎样">连续空间不足时会怎样</a></nav></header><p>为什么可以直接读到下标为 3 的元素？先算出它的地址，再看插入和删除时哪些值需要移动。</p>
+<div class="scroll-table demo-source"><table class="scenario-table">
+<thead>
+<tr>
+<th>场景 · 五个连续的存储位置</th>
+<th>输入</th>
+<th>定位下标</th>
+<th>移动元素</th>
+<th>有效序列</th>
+<th>结果</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读取</td>
+<td>[1, 3, 2, 5, 4]，读取下标 3</td>
+<td>第四项</td>
+<td>无</td>
+<td>[1, 3, 2, 5, 4]</td>
+<td>读到 5</td>
+<td>假设每项占 4 字节，下标 3 距首地址 12 字节。</td>
+</tr>
+<tr>
+<td>修改</td>
+<td>[1, 3, 2, 5, 4]，将下标 1 改成 7</td>
+<td>第二项</td>
+<td>无</td>
+<td>[1, 7, 2, 5, 4]</td>
+<td>写入 7</td>
+<td>写入原位置，其他元素保持不变。</td>
+</tr>
+<tr>
+<td>插入</td>
+<td>[1, 2, 5, 4]，在下标 1 插入 3</td>
+<td>第二项</td>
+<td>4、5、2 依次右移</td>
+<td>[1, 3, 2, 5, 4]</td>
+<td>长度变为 5</td>
+<td>容量为 5，原有 4 项。末格的 0 仅用于占位，所有原有元素都能保留。</td>
+</tr>
+<tr>
+<td>删除</td>
+<td>[1, 3, 2, 5, 4]，删除下标 1</td>
+<td>第二项</td>
+<td>2、5、4 依次左移</td>
+<td>[1, 2, 5, 4]</td>
+<td>长度变为 4</td>
+<td>末格仍存着 4，但已超出有效序列。</td>
+</tr>
+<tr>
+<td>查找</td>
+<td>[1, 3, 2, 5, 4]，查找值 4</td>
+<td>从下标 0 开始</td>
+<td>无</td>
+<td>[1, 3, 2, 5, 4]</td>
+<td>下标 4</td>
+<td>线性查找依次比较五次，最后一项命中。</td>
+</tr>
+</tbody>
+</table></div><div class="print-scenarios"><div><b>读取　·　读到 5</b><div>[1, 3, 2, 5, 4]，读取下标 3  →  第四项  →  无  →  [1, 3, 2, 5, 4]</div>假设每项占 4 字节，下标 3 距首地址 12 字节。</div><div><b>修改　·　写入 7</b><div>[1, 3, 2, 5, 4]，将下标 1 改成 7  →  第二项  →  无  →  [1, 7, 2, 5, 4]</div>写入原位置，其他元素保持不变。</div><div><b>插入　·　长度变为 5</b><div>[1, 2, 5, 4]，在下标 1 插入 3  →  第二项  →  4、5、2 依次右移  →  [1, 3, 2, 5, 4]</div>容量为 5，原有 4 项。末格的 0 仅用于占位，所有原有元素都能保留。</div><div><b>删除　·　长度变为 4</b><div>[1, 3, 2, 5, 4]，删除下标 1  →  第二项  →  2、5、4 依次左移  →  [1, 2, 5, 4]</div>末格仍存着 4，但已超出有效序列。</div><div><b>查找　·　下标 4</b><div>[1, 3, 2, 5, 4]，查找值 4  →  从下标 0 开始  →  无  →  [1, 3, 2, 5, 4]</div>线性查找依次比较五次，最后一项命中。</div></div>
+<h2 id="连续存储">连续存储</h2>
+<p>C++ 数组把同一类型的元素依次存放在连续的地址空间里。<code>int nums[5]</code> 有五个位置，可用下标从 <code>0</code> 到 <code>4</code>。假设 <code>sizeof(int) == 4</code>，这个数组一共占用 20 字节。</p>
+<p><img src="/post-images/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/2026-06-02-%E6%95%B0%E7%BB%84.assets/image-20260601102647234.webp" alt="五个连续的整数及其下标和字节偏移"></p>
+<p>使用数组保存一个可以增删的序列时，需要区分两个量。</p>
+<ul>
+<li><strong>容量</strong>是数组能容纳的元素个数。本文的数组始终有五个位置。</li>
+<li><strong>有效长度</strong>是当前序列实际使用的位置数。若长度为 4，只有下标 0 到 3 属于有效序列。第 5 个位置可以存放下次插入的值。</li>
+</ul>
 <h2 id="初始化数组">初始化数组</h2>
-
-<pre><code class="language-cpp">int arr[5];
-int nums[5] = {1, 2, 3, 4, 5};
-int* arr1 = new int[5];
-int* nums1 = new int[5]{1, 2, 3, 4,5};
-</code></pre>
-
-<p>数组元素是否会被初始化为0，需要结合定义方式。</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>数组定义与初始化方式</th>
-      <th>元素是否初始化为 0</th>
-      <th>示例代码</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>全局 / 静态数组</td>
-      <td>✅ 是</td>
-      <td><code>int arr[5];</code> (元素全为 0)</td>
-    </tr>
-    <tr>
-      <td>局部数组 (未初始化)</td>
-      <td>❌ 否 (随机垃圾值)</td>
-      <td><code>void func() { int arr[5]; }</code></td>
-    </tr>
-    <tr>
-      <td>局部数组 (部分初始化)</td>
-      <td>✅ 是 (剩余元素自动补 0)</td>
-      <td><code>int arr[5] = {1, 2};</code> (后三个为 0)</td>
-    </tr>
-    <tr>
-      <td>局部数组 (花括号清零)</td>
-      <td>✅ 是 (所有元素为 0)</td>
-      <td><code>int arr[5] = {};</code> 或 <code>int arr[5] = {0};</code></td>
-    </tr>
-  </tbody>
-</table>
-
-<p>为了避免数组出现未初始化问题，推荐使用std::array 和 std::vector;</p>
-
+<pre id="code-1" class="md-fences short"><code class="language-cpp"><span class="hljs-type">int</span> nums[<span class="hljs-number">5</span>] = {<span class="hljs-number">1</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">4</span>};
+<span class="hljs-type">int</span> zeros[<span class="hljs-number">5</span>]{};
+</code></pre><p>数组元素的初值取决于存储期和初始化方式。下面的局部变量都假设具有自动存储期。</p>
+<div class="scroll-table"><table>
+<thead>
+<tr>
+<th>定义方式</th>
+<th>示例</th>
+<th>初值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全局或静态数组</td>
+<td><code>static int a[5];</code></td>
+<td>五项均为 0</td>
+</tr>
+<tr>
+<td>局部数组，未初始化</td>
+<td><code>int a[5];</code></td>
+<td>在赋值前不要读取元素</td>
+</tr>
+<tr>
+<td>局部数组，部分初始化</td>
+<td><code>int a[5] = {1, 2, 5, 4};</code></td>
+<td>第五项为 0</td>
+</tr>
+<tr>
+<td>局部数组，空花括号</td>
+<td><code>int a[5]{};</code></td>
+<td>五项均为 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>动态分配时，<code>new int[5]</code> 不会把五项自动清零，<code>new int[5]{}</code> 会将它们初始化为 0。若直接使用 <code>new[]</code>，需要配对使用 <code>delete[]</code>。固定大小的数组可以用 <code>std::array&lt;int, 5&gt; a{};</code>，需要自动扩容时可以用 <code>std::vector&lt;int&gt;</code>。</p>
 <h2 id="访问元素">访问元素</h2>
-
-<p><img src="/post-images/数据结构/2026-06-02-数组.assets/image-20260601103136422.webp" alt="image-20260601103136422" /></p>
-
-<p><strong>索引本质是内存地址的偏移。</strong></p>
-
-<pre><code class="language-cpp">int randomAccess(int* num, int size) {
-  int randomIndex = rand()%size;
-  int randomNum = nums[randomIndex];
-  return randomNum;
+<p><strong>下标以元素为单位，字节偏移量等于下标乘以单个元素的字节数。</strong> 按字节计算时，元素地址等于首地址加上字节偏移量。</p>
+<p><img src="/post-images/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/2026-06-02-%E6%95%B0%E7%BB%84.assets/image-20260601103136422.webp" alt="下标 3 对应距首地址 12 字节的位置"></p>
+<p>图里的 <code>00、04、08、12、16</code> 用十进制表示相对首地址的字节偏移。假设首地址为 <code>0x1000</code>，每个整数占 4 字节，下标 3 对应的偏移量是 <code>3 × 4 = 12</code> 字节，即十六进制的 <code>0xC</code>。因此 <code>nums[3]</code> 的地址为 <code>0x100C</code>，读到的值为 <code>5</code>。</p>
+<pre id="code-2" class="md-fences short"><code class="language-cpp"><span class="hljs-comment">// 前提是 0 &lt;= index &amp;&amp; index &lt; length。</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">at</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">int</span>* nums, <span class="hljs-type">int</span> index)</span> </span>{
+    <span class="hljs-keyword">return</span> nums[index];
 }
-</code></pre>
-
+</code></pre><p>C++ 的指针加法会按元素类型自动缩放。<code>nums + 3</code> 就是 <code>&amp;nums[3]</code>，再乘一次 <code>sizeof(int)</code> 会导致偏移错误。根据已知下标直接访问的时间复杂度为 <code>O(1)</code>。</p>
 <h2 id="插入元素">插入元素</h2>
-
-<p><img src="/post-images/数据结构/2026-06-02-数组.assets/image-20260601103315101.webp" alt="image-20260601103315101" /></p>
-
-<p><strong>插入会导致尾部元素的丢失。</strong></p>
-
-<pre><code class="language-cpp">void insert(int* nums, int size, int num, int index) {
-	for (int i = size - 1; i &gt; index; --i) {
-    nums[i] = nums[i - 1];
-  }
-  nums[index] = num;
-}
-</code></pre>
-
-<h2 id="删除元素">删除元素</h2>
-
-<p><img src="/post-images/数据结构/2026-06-02-数组.assets/image-20260601103524902.webp" alt="image-20260601103524902" /></p>
-
-<pre><code class="language-cpp">void remove(int* nums, int size, int index) {
-	for (int i = index; i &lt; size - 1; ++i) {
-    nums[i] = nums[i + 1];
-  }
-}
-</code></pre>
-
-<h2 id="遍历数组">遍历数组</h2>
-
-<pre><code class="language-cpp">void traverse(int* nums, int size) {
-  int count = 0;
-  for (int i = 0; i &lt; size; ++i) {
-    count += nums[i];
-  }
-}
-</code></pre>
-
-<h2 id="查找元素">查找元素</h2>
-
-<pre><code class="language-cpp">int find(int* nums, int size, int target) {
-  for (int i = 0; i &lt; size; ++i) {
-    if (nums[i] == target) {
-      return i;
+<p>原图中，容量为 5，有效序列为 <code>[1, 2, 5, 4]</code>。第五格的 <code>0</code> 只是占位值。要在下标 1 插入 <code>3</code>，先从右向左把 <code>4、5、2</code> 依次右移一格，再写入 <code>3</code>。这样就得到了 <code>[1, 3, 2, 5, 4]</code>。</p>
+<p><img src="/post-images/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/2026-06-02-%E6%95%B0%E7%BB%84.assets/image-20260601103315101.webp" alt="从尾部开始向右复制，使用预留空位插入 3"></p>
+<p>下面的函数用引用更新有效长度。调用方传入数组的实际容量，并保证 <code>nums</code> 指向该数组。末尾追加允许 <code>index == length</code>。若没有空位，函数返回 <code>false</code>，保留原数组和原长度。</p>
+<pre id="code-3" class="md-fences short"><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">int</span>* nums, <span class="hljs-type">int</span> capacity, <span class="hljs-type">int</span>&amp; length, <span class="hljs-type">int</span> index, <span class="hljs-type">int</span> value)</span> </span>{
+    <span class="hljs-keyword">if</span> (length &lt; <span class="hljs-number">0</span> || length &gt;= capacity || index &lt; <span class="hljs-number">0</span> || index &gt; length) {
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
     }
-  }
-  return -1;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = length; i &gt; index; --i) {
+        nums[i] = nums[i - <span class="hljs-number">1</span>];
+    }
+    nums[index] = value;
+    ++length;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
 }
-</code></pre>
+</code></pre><pre id="code-4" class="md-fences short"><code class="language-cpp"><span class="hljs-type">int</span> nums[<span class="hljs-number">5</span>] = {<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">4</span>};
+<span class="hljs-type">int</span> length = <span class="hljs-number">4</span>;
+<span class="hljs-type">bool</span> ok = <span class="hljs-built_in">insert</span>(nums, <span class="hljs-number">5</span>, length, <span class="hljs-number">1</span>, <span class="hljs-number">3</span>);  <span class="hljs-comment">// true，length 为 5</span>
+</code></pre><h2 id="删除元素">删除元素</h2>
+<p>从 <code>[1, 3, 2, 5, 4]</code> 删除下标 1 的元素，后面的 <code>2、5、4</code> 依次向左复制。数组的五个位置现在存着 <code>[1, 2, 5, 4, 4]</code>。长度减为 4 后，有效序列为 <code>[1, 2, 5, 4]</code>。</p>
+<p><img src="/post-images/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/2026-06-02-%E6%95%B0%E7%BB%84.assets/image-20260601103524902.webp" alt="删除 3 后末格仍然存着 4，但不计入有效长度"></p>
+<pre id="code-5" class="md-fences short"><code class="language-cpp"><span class="hljs-comment">// 调用方保证 length 在 0 和实际容量之间。</span>
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">eraseAt</span><span class="hljs-params">(<span class="hljs-type">int</span>* nums, <span class="hljs-type">int</span>&amp; length, <span class="hljs-type">int</span> index)</span> </span>{
+    <span class="hljs-keyword">if</span> (index &lt; <span class="hljs-number">0</span> || index &gt;= length) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = index; i + <span class="hljs-number">1</span> &lt; length; ++i) {
+        nums[i] = nums[i + <span class="hljs-number">1</span>];
+    }
+    --length;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+}
+</code></pre><h2 id="遍历数组">遍历数组</h2>
+<p>只遍历前 <code>length</code> 个有效元素。上例删除后求和应为 <code>1 + 2 + 5 + 4 = 12</code>，重复的末格不参与计算。</p>
+<pre id="code-6" class="md-fences short"><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">sum</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">int</span>* nums, <span class="hljs-type">int</span> length)</span> </span>{
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> total = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; length; ++i) total += nums[i];
+    <span class="hljs-keyword">return</span> total;
+}
+</code></pre><h2 id="查找元素">查找元素</h2>
+<p>已知值、未知下标时，可以从头开始比较，返回第一个命中位置。没有找到时返回 <code>-1</code>。</p>
+<pre id="code-7" class="md-fences short"><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">int</span>* nums, <span class="hljs-type">int</span> length, <span class="hljs-type">int</span> target)</span> </span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; length; ++i) {
+        <span class="hljs-keyword">if</span> (nums[i] == target) <span class="hljs-keyword">return</span> i;
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+}
+</code></pre><h2 id="数组的优点与局限">数组的优点与局限</h2>
+<div class="scroll-table"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>时间复杂度</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按下标读取或修改</td>
+<td><code>O(1)</code></td>
+<td>根据下标直接定位</td>
+</tr>
+<tr>
+<td>遍历或线性查找</td>
+<td>最坏 <code>O(n)</code></td>
+<td>可能需要访问每个有效元素</td>
+</tr>
+<tr>
+<td>保序插入或删除</td>
+<td>最坏 <code>O(n)</code></td>
+<td>靠前的位置需要搬移更多元素</td>
+</tr>
+</tbody>
+</table></div>
+<p>连续存储有利于顺序访问时利用缓存。固定数组的容量在创建后就已确定，预留过多位置会浪费空间。需要扩容时，通常要申请更大的连续存储区并迁移已有元素。</p>
+<h2 id="连续空间不足时会怎样">连续空间不足时会怎样</h2>
+<p>如果无法提供足够大的连续地址空间，数组分配就可能失败。这里要求连续的是程序看到的地址空间，底层物理内存页可以分散。</p>
 
-<h1 id="数组的优点与局限">数组的优点与局限</h1>
-
-<h2 id="优点">优点</h2>
-
-<ul>
-  <li>空间效率高：分配的连续内存块，无需额外结构开销。</li>
-  <li>支持随机访问：可以在<code>O(1)</code>复杂度访问任意元素。</li>
-  <li>缓存局部性：当访问数组元素时，计算机会缓存内存周围的区域，提高后续操作的执行速度。</li>
-</ul>
-
-<h2 id="局限">局限</h2>
-
-<ul>
-  <li>插入和删除效率低：插入和删除需要移动大量的元素。</li>
-  <li>长度不可变：扩容数组需要将数组全部元素复制到新数组，开销很大。</li>
-  <li>空间浪费：如果数组分配的大小超过实际用途，则多余的空间被浪费。</li>
-</ul>
-
-<h1 id="qa">Q&amp;A</h1>
-
-<p><strong>Q：如果连续空间不够，能申请数组吗</strong></p>
-
-<p><strong>A：</strong>数组在内存中必须占用一块<strong>连续的、足够大的地址空间</strong>。如果系统当前找不到这样一块连续的内存，就会导致内存分配失败。</p>
-
-        </article>
-      </div>
-    </div>
-  </main>
-
-  <!-- Right: Category Articles -->
-  <aside class="post-category-sidebar" role="navigation" aria-label="分类文章列表">
-    <div class="category-panel">
+  
+  <nav class="more-posts" aria-label="同专题阅读">
+    
+    
       
-      
-      <div class="category-sidebar-title">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-        数据结构
-      </div>
-      <ul class="category-article-list">
         
         
-        <li class="">
-          <a href="/2026/07/28/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%9B%BE/" title="图">
-            <span class="article-title">图</span>
-            <span class="article-date">07-28</span>
-          </a>
-        </li>
+          <a href="/2026/06/02/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E9%93%BE%E8%A1%A8/">链表：节点与指针 →</a>
         
-        <li class="">
-          <a href="/2026/07/28/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%A0%86/" title="堆">
-            <span class="article-title">堆</span>
-            <span class="article-date">07-28</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/07/23/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E4%BA%8C%E5%8F%89%E6%A0%91/" title="二叉树">
-            <span class="article-title">二叉树</span>
-            <span class="article-date">07-23</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/07/07/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%8F%8C%E5%90%91%E9%98%9F%E5%88%97/" title="双向队列">
-            <span class="article-title">双向队列</span>
-            <span class="article-date">07-07</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/07/07/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%93%88%E5%B8%8C%E8%A1%A8/" title="哈希表">
-            <span class="article-title">哈希表</span>
-            <span class="article-date">07-07</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/06/30/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E9%98%9F%E5%88%97/" title="队列">
-            <span class="article-title">队列</span>
-            <span class="article-date">06-30</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/06/17/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%A0%88/" title="栈">
-            <span class="article-title">栈</span>
-            <span class="article-date">06-17</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/06/09/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%88%97%E8%A1%A8/" title="列表">
-            <span class="article-title">列表</span>
-            <span class="article-date">06-09</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/06/02/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E9%93%BE%E8%A1%A8/" title="链表">
-            <span class="article-title">链表</span>
-            <span class="article-date">06-02</span>
-          </a>
-        </li>
-        
-        <li class="active">
-          <a href="/2026/06/02/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%95%B0%E7%BB%84/" title="数组">
-            <span class="article-title">数组</span>
-            <span class="article-date">06-02</span>
-          </a>
-        </li>
-        
-      </ul>
-      
-    </div>
-  </aside>
-</div>
-
-<!-- Theme Toggle Button -->
-<button type="button" class="theme-toggle" aria-label="Toggle Theme">
-  <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-  </svg>
-  <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="5"></circle>
-    <line x1="12" y1="1" x2="12" y2="3"></line>
-    <line x1="12" y1="21" x2="12" y2="23"></line>
-    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-    <line x1="1" y1="12" x2="3" y2="12"></line>
-    <line x1="21" y1="12" x2="23" y2="12"></line>
-    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-  </svg>
-</button>
-
-<!-- Back to Top Button -->
-<button type="button" class="back-to-top" aria-label="Back to Top">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="18 15 12 9 6 15"></polyline>
-  </svg>
-</button>
-
-
-    <!-- Site Footer -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-content">
-      <div class="footer-info">
-        <h4>xinfan9's blog</h4>
-        <p>Actually, less is more!</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/xinfan9/" target="_blank" title="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href="mailto:11411619@qq.com" title="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </a>
-        <a href="/feed.xml" title="RSS">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-        </a>
-      </div>
-      <div class="footer-copyright">
-        <p>&copy; 2026 xinfan9. Built with Jekyll.</p>
-      </div>
-    </div>
-  </div>
-</footer>
       
     
-    <!-- Global Buttons (for non-post pages) -->
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  </nav>
+</main>
+
     
   </body>
 </html>

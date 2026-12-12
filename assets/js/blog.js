@@ -4,7 +4,6 @@
  * - Reading Progress Bar
  * - Table of Contents (TOC)
  * - Back to Top Button
- * - Code Copy Button
  * - Image Lightbox
  */
 
@@ -44,7 +43,6 @@
         tocSidebar: null,
         tocList: null,
         lazyImages: null,       // Cache lazy images
-        codeBlocks: null,       // Cache code blocks
         allImages: null         // Cache all images
     };
 
@@ -59,7 +57,6 @@
         // Cache frequently queried elements
         if (DOM.postContent) {
             DOM.lazyImages = DOM.postContent.querySelectorAll('img[data-src]');
-            DOM.codeBlocks = DOM.postContent.querySelectorAll('pre');
             DOM.allImages = DOM.postContent.querySelectorAll('img');
         }
         
@@ -353,7 +350,7 @@
 
         /** 缓存所有标题的 offsetTop，resize 时重新计算 */
         cacheHeadingPositions() {
-            this.headingPositions = this.headingData.map(item => item.el.offsetTop);
+            this.headingPositions = this.headingData.map(item => item.el.getBoundingClientRect().top + window.scrollY);
         },
 
         destroy() {
@@ -434,85 +431,6 @@
         destroy() {
             if (this.button && this._handleClick) {
                 this.button.removeEventListener('click', this._handleClick);
-            }
-        }
-    };
-
-    // ============================================
-    // Code Copy Button
-    // ============================================
-    const CodeCopy = {
-        _buttons: [],
-        _timeoutMap: new WeakMap(),
-
-        init() {
-            // Use cached code blocks
-            const codeBlocks = DOM.codeBlocks || [];
-            codeBlocks.forEach(block => this.addCopyButton(block));
-        },
-
-        addCopyButton(block) {
-            if (!block || !block.querySelector('code')) return;
-            try {
-                block.style.position = 'relative';
-                
-                const button = document.createElement('button');
-                button.className = 'code-copy-btn';
-                button.innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                    <span>Copy</span>
-                `;
-                
-                button.addEventListener('click', () => this.copyCode(block, button));
-                block.appendChild(button);
-                this._buttons.push({ block, button });
-            } catch (err) {
-                // Silently fail in production
-            }
-        },
-
-        destroy() {
-            this._buttons.forEach(({ block, button }) => {
-                const timeout = this._timeoutMap.get(button);
-                if (timeout) {
-                    clearTimeout(timeout);
-                    this._timeoutMap.delete(button);
-                }
-                if (button.parentNode === block) {
-                    block.removeChild(button);
-                }
-            });
-            this._buttons = [];
-        },
-
-        async copyCode(block, button) {
-            const code = block.querySelector('code');
-            const text = code ? code.textContent : block.textContent;
-            const span = button.querySelector('span');
-            
-            // Clear previous timeout for this button before copying
-            if (this._timeoutMap.has(button)) {
-                clearTimeout(this._timeoutMap.get(button));
-                this._timeoutMap.delete(button);
-            }
-
-            try {
-                await navigator.clipboard.writeText(text);
-                button.classList.add('copied');
-                if (span) span.textContent = 'Copied!';
-                
-                const newTimeout = setTimeout(() => {
-                    button.classList.remove('copied');
-                    if (span) span.textContent = 'Copy';
-                    this._timeoutMap.delete(button);
-                }, 2000);
-                this._timeoutMap.set(button, newTimeout);
-            } catch (err) {
-                // Silently fail in production
-                if (span) span.textContent = 'Failed';
             }
         }
     };
@@ -942,20 +860,43 @@
             this._btn = document.getElementById('expand-all-btn');
             if (!this._btn) return;
 
-            this._handler = (e) => {
-                if (e.target !== this._btn) return;
-                
-                const items = document.querySelectorAll('.category-list details');
-                if (!items.length) return;
-                
-                const allOpen = Array.from(items).every(d => d.open);
-                const newState = !allOpen;
-                
-                items.forEach(d => d.open = newState);
-                this._btn.setAttribute('aria-pressed', String(newState));
-                this._btn.setAttribute('aria-expanded', String(newState));
+            const groups = [...document.querySelectorAll('.category-list details')];
+            const search = document.getElementById('library-search');
+            const count = document.getElementById('library-count');
+            const initial = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (groups.includes(initial)) initial.open = true;
+            const sync = () => {
+                const expanded = groups.every(g => g.hidden || g.open);
+                this._btn.textContent = expanded ? '收起全部' : '展开全部';
+                this._btn.setAttribute('aria-expanded', String(expanded));
+                this._btn.setAttribute('aria-pressed', String(expanded));
             };
-            
+            groups.forEach(g => g.addEventListener('toggle', sync));
+            this._handler = () => {
+                const expand = groups.some(g => !g.hidden && !g.open);
+                groups.forEach(g => { if (!g.hidden) g.open = expand; });
+                sync();
+            };
+            search?.addEventListener('input', () => {
+                const q = search.value.trim().toLowerCase();
+                let matches = 0;
+                for (const group of groups) {
+                    const category = group.querySelector('.category-name').textContent;
+                    const rows = group.querySelectorAll('.article-row');
+                    let total = 0;
+                    for (const row of rows) {
+                        row.hidden = !(category + ' ' + row.querySelector('.article-name').textContent).toLowerCase().includes(q);
+                        if (!row.hidden) total++;
+                    }
+                    group.hidden = !total;
+                    group.open = !!q && !!total;
+                    group.querySelector('.category-count').textContent = total + ' 篇文章';
+                    matches += total;
+                }
+                count.textContent = q ? matches + ' 篇匹配' : '';
+                sync();
+            });
+            sync();
             this._btn.addEventListener('click', this._handler);
         },
 
@@ -1092,7 +1033,6 @@
             { name: 'ReadingProgress', mod: ReadingProgress },
             { name: 'TOC', mod: TOC },
             { name: 'BackToTop', mod: BackToTop },
-            { name: 'CodeCopy', mod: CodeCopy },
             { name: 'ImageLightbox', mod: ImageLightbox },
             { name: 'PopupManager', mod: PopupManager },
             { name: 'SmoothScroll', mod: SmoothScroll },
@@ -1107,6 +1047,12 @@
             }
         });
 
+        if (DOM.postContent && window.ResizeObserver) {
+            new ResizeObserver(() => {
+                ReadingProgress.cacheLayout();
+                if (TOC.headingData) TOC.cacheHeadingPositions();
+            }).observe(DOM.postContent);
+        }
         // 非关键模块延迟初始化
         scheduleIdleTask(() => {
             GitHubAlerts.init();
@@ -1120,7 +1066,6 @@
         ReadingProgress.destroy();
         BackToTop.destroy();
         TOC.destroy();
-        CodeCopy.destroy();
         ImageLightbox.destroy();
         MermaidRenderer.destroy();
         GitHubAlerts.destroy();

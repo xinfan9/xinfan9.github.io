@@ -5,14 +5,11 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta http-equiv="Content-Language" content="zh-CN">
-	<title>文本检索 - xinfan9's blog</title>
+	<title>文本检索：从词频到倒排索引 - xinfan9's blog</title>
 
 	<link rel="icon" href="/styles/images/favicon.jpg">
 
 	<!-- Preconnect for CDN -->
-	
-	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	
 
 
@@ -22,25 +19,25 @@
 	</style>
 
 	
-	<link rel="prefetch" as="image" href="/styles/images/api/background.webp">
 
 	<!-- Clarity Blog Theme -->
-	<link rel="stylesheet" href="/assets/css/clarity-blog.css?v=1796369087">
+	<link rel="stylesheet" href="/assets/css/clarity.css?v=1797060210">
 
-	<!-- Prism.js Theme (non-blocking, only needed for code blocks) -->
 	
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" media="print" onload="this.media='all'" onerror="console.warn('Prism CSS load failed')">
+	<link rel="stylesheet" href="/assets/css/reader.css?v=1797060210">
 	
+	<script defer src="/assets/js/reader.js?v=1797060210"></script>
 	
+
 	<link rel="canonical" href="https://xinfang.site/2026/10/26/%E6%90%9C%E7%B4%A2/%E6%96%87%E6%9C%AC%E6%A3%80%E7%B4%A2/">
 	<link rel="alternate" type="application/rss+xml" title="xinfan9's blog" href="https://xinfang.site/feed.xml">
 	
-	<meta name="description" content="TF （词频）
+	<meta name="description" content="先手算一个词对相关性的贡献，再沿写入、查询和排序三个阶段看搜索引擎怎样找到候选文档。
 ">
 
 	<!-- Open Graph for social sharing -->
-	<meta property="og:title" content="文本检索">
-	<meta property="og:description" content="TF （词频）
+	<meta property="og:title" content="文本检索：从词频到倒排索引">
+	<meta property="og:description" content="先手算一个词对相关性的贡献，再沿写入、查询和排序三个阶段看搜索引擎怎样找到候选文档。
 ">
 	<meta property="og:url" content="https://xinfang.site/2026/10/26/%E6%90%9C%E7%B4%A2/%E6%96%87%E6%9C%AC%E6%A3%80%E7%B4%A2/">
 	<meta property="og:site_name" content="xinfan9's blog">
@@ -55,8 +52,8 @@
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="文本检索">
-	<meta name="twitter:description" content="TF （词频）
+	<meta name="twitter:title" content="文本检索：从词频到倒排索引">
+	<meta name="twitter:description" content="先手算一个词对相关性的贡献，再沿写入、查询和排序三个阶段看搜索引擎怎样找到候选文档。
 ">
 	<meta name="twitter:image" content="https://xinfang.site/styles/images/favicon.jpg">
 	
@@ -77,30 +74,10 @@
 		})();
 	</script>
 	
-	<!-- Prism.js only on post pages with code blocks -->
-	
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
-	
-
-	<!-- Mermaid.js for diagram rendering (conditional) -->
-	
-
-	<!-- MathJax for LaTeX rendering (conditional) -->
-	
-	<script>
-		MathJax = {
-			tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
-			svg: { fontCache: 'global' },
-			startup: { typeset: true }
-		};
-	</script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" defer></script>
 	
 
 	<!-- Blog Interactive Features -->
-	<script src="/assets/js/blog.js?v=1796369087" defer></script>
-
+	
 	<!-- JSON-LD Structured Data -->
 	
 	<script type="application/ld+json">
@@ -108,7 +85,7 @@
 		"@context": "https://schema.org",
 		"@type": "BlogPosting",
 		"inLanguage": "zh-CN",
-		"headline": "文本检索",
+		"headline": "文本检索：从词频到倒排索引",
 		"image": "https://xinfang.site/styles/images/favicon.jpg",
 		"datePublished": "2026-10-26T09:32:23+08:00",
 		"dateModified": "2026-10-26T09:32:23+08:00",
@@ -128,415 +105,246 @@
 			"@type": "WebPage",
 			"@id": "https://xinfang.site/2026/10/26/%E6%90%9C%E7%B4%A2/%E6%96%87%E6%9C%AC%E6%A3%80%E7%B4%A2/"
 		},
-		"keywords": "检索",
-		"articleBody": "TF （词频）\n",
-		"description": "TF （词频）\n"
+		"keywords": "信息检索",
+		"articleBody": "先手算一个词对相关性的贡献，再沿写入、查询和排序三个阶段看搜索引擎怎样找到候选文档。\n",
+		"description": "先手算一个词对相关性的贡献，再沿写入、查询和排序三个阶段看搜索引擎怎样找到候选文档。\n"
 	}
 	</script>
 	
 </head>
 
-  <body class="index">
 
-    <!-- Reading Progress Bar -->
-<div class="reading-progress" id="reading-progress"></div>
+  <body class="reader-view">
 
-<!-- Page Background -->
-<div class="post-background"></div>
-
-<div class="post-layout">
-  <!-- Left: TOC -->
-  <aside class="post-toc-sidebar" id="post-toc-sidebar" role="navigation" aria-label="文章目录">
-    <div class="toc-panel">
-      <div class="toc-title">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
-        目录
-      </div>
-      <ul class="toc-list" id="toc-list"></ul>
-    </div>
-  </aside>
-
-  <!-- Center: Article -->
-  <main class="post-main">
-    <div class="panel docs-content">
-      <div class="wrapper">
-        <header class="post-header" role="banner">
-          <a href="https://xinfang.site/" class="back-home-link">
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            返回主页
-          </a>
-          <h1 class="post-title">文本检索</h1>
-          <div class="post-meta-info">
-            <time class="meta-item meta-date" datetime="2026-10-26T09:32:23+08:00">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              2026-10-26
-            </time>
-            
-            <time class="meta-item meta-update" datetime="2026-10-27T11:42:36+08:00">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 2.2"/></svg>
-              2026-10-27
-            </time>
-            
-            <span class="meta-item meta-author">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-              xinfan9
-            </span>
-            
-            <span class="meta-item meta-words">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-              1285 字
-            </span>
-            
-            <span class="meta-item meta-reading">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              约 13 分钟
-            </span>
-          </div>
-        </header>
-        <article class="post-content" role="article">
-          <h2 id="tf-词频">TF （词频）</h2>
-
+    
+<main id="write" class="post-content" data-pdf="./article.pdf" data-figure="" data-site="/" data-category="信息检索" data-date="2026-10-26">
+  
+    <header class="paper-header"><h1 class="paper-title">文本检索：从词频到倒排索引</h1><nav aria-label="目录" class="paper-toc"><a href="#tf-词频">TF （词频）</a><a href="#idf-逆文档频率">IDF（逆文档频率）</a><a href="#bm25">BM25</a><a href="#倒排索引">倒排索引</a></nav></header><p>先手算一个词对相关性的贡献，再沿写入、查询和排序三个阶段看搜索引擎怎样找到候选文档。</p>
+<h2 id="tf-词频">TF （词频）</h2>
 <p>TF（Term Frequency，词频）就是某个词在文档里出现多少次，常见有两种写法：</p>
-
 <ol>
-  <li>原始词频（BM25 使用的是原始词频）</li>
+<li>原始词频（BM25 使用的是原始词频）</li>
 </ol>
-
-<div class="kdmath">$$
-TF(t, D) = \text{词 } t \text{ 在文档 } D \text{ 中出现的次数}
-$$</div>
-
-<ol>
-  <li>归一化词频</li>
+<div class="md-math-block"><mjx-container class="MathJax" jax="SVG" display="true" style="direction: ltr; display: block; text-align: center; margin: 1em 0; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="39.338ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 17387.2 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D447" d="M40 437Q21 437 21 445Q21 450 37 501T71 602L88 651Q93 669 101 677H569H659Q691 677 697 676T704 667Q704 661 687 553T668 444Q668 437 649 437Q640 437 637 437T631 442L629 445Q629 451 635 490T641 551Q641 586 628 604T573 629Q568 630 515 631Q469 631 457 630T439 622Q438 621 368 343T298 60Q298 48 386 46Q418 46 427 45T436 36Q436 31 433 22Q429 4 424 1L422 0Q419 0 415 0Q410 0 363 1T228 2Q99 2 64 0H49Q43 6 43 9T45 27Q49 40 55 46H83H94Q174 46 189 55Q190 56 191 56Q196 59 201 76T241 233Q258 301 269 344Q339 619 339 625Q339 630 310 630H279Q212 630 191 624Q146 614 121 583T67 467Q60 445 57 441T43 437H40Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(704,0)"><path data-c="1D439" d="M48 1Q31 1 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H742Q749 676 749 669Q749 664 736 557T722 447Q720 440 702 440H690Q683 445 683 453Q683 454 686 477T689 530Q689 560 682 579T663 610T626 626T575 633T503 634H480Q398 633 393 631Q388 629 386 623Q385 622 352 492L320 363H375Q378 363 398 363T426 364T448 367T472 374T489 386Q502 398 511 419T524 457T529 475Q532 480 548 480H560Q567 475 567 470Q567 467 536 339T502 207Q500 200 482 200H470Q463 206 463 212Q463 215 468 234T473 274Q473 303 453 310T364 317H309L277 190Q245 66 245 60Q245 46 334 46H359Q365 40 365 39T363 19Q359 6 353 0H336Q295 2 185 2Q120 2 86 2T48 1Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1453,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(1842,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(2203,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(2647.7,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(3475.7,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(4142.4,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z" style="stroke-width: 3;"></path></g><g data-mml-node="mtext" transform="translate(5198.2,0)"><text data-variant="normal" transform="scale(1,-1)" font-size="884px" font-family="serif">词</text><path data-c="A0" d="" transform="translate(1000,0)" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(6448.2,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mtext" transform="translate(6809.2,0)"><path data-c="A0" d="" style="stroke-width: 3;"></path><text data-variant="normal" transform="translate(250,0) scale(1,-1)" font-size="884px" font-family="serif">在</text><text data-variant="normal" transform="translate(1250,0) scale(1,-1)" font-size="884px" font-family="serif">文</text><text data-variant="normal" transform="translate(2250,0) scale(1,-1)" font-size="884px" font-family="serif">档</text><path data-c="A0" d="" transform="translate(3250,0)" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(10309.2,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z" style="stroke-width: 3;"></path></g><g data-mml-node="mtext" transform="translate(11137.2,0)"><path data-c="A0" d="" style="stroke-width: 3;"></path><text data-variant="normal" transform="translate(250,0) scale(1,-1)" font-size="884px" font-family="serif">中</text><text data-variant="normal" transform="translate(1250,0) scale(1,-1)" font-size="884px" font-family="serif">出</text><text data-variant="normal" transform="translate(2250,0) scale(1,-1)" font-size="884px" font-family="serif">现</text><text data-variant="normal" transform="translate(3250,0) scale(1,-1)" font-size="884px" font-family="serif">的</text><text data-variant="normal" transform="translate(4250,0) scale(1,-1)" font-size="884px" font-family="serif">次</text><text data-variant="normal" transform="translate(5250,0) scale(1,-1)" font-size="884px" font-family="serif">数</text></g></g></g></svg><mjx-assistive-mml unselectable="on" display="block" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; overflow: hidden; width: 100%;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>T</mi><mi>F</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>D</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>词&nbsp;</mtext><mi>t</mi><mtext>&nbsp;在文档&nbsp;</mtext><mi>D</mi><mtext>&nbsp;中出现的次数</mtext></math></mjx-assistive-mml></mjx-container></div><ol start="2">
+<li>归一化词频</li>
 </ol>
-
-<div class="kdmath">$$
-TF(t, D) = \frac{\text{词 } t \text{ 的出现次数}}{\text{文档总词数}}
-$$</div>
-
-<h2 id="idf逆文档频率">IDF（逆文档频率）</h2>
-
+<div class="md-math-block"><mjx-container class="MathJax" jax="SVG" display="true" style="direction: ltr; display: block; text-align: center; margin: 1em 0; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -2.059ex;" xmlns="http://www.w3.org/2000/svg" width="28.279ex" height="5.285ex" role="img" focusable="false" viewBox="0 -1426 12499.2 2336" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D447" d="M40 437Q21 437 21 445Q21 450 37 501T71 602L88 651Q93 669 101 677H569H659Q691 677 697 676T704 667Q704 661 687 553T668 444Q668 437 649 437Q640 437 637 437T631 442L629 445Q629 451 635 490T641 551Q641 586 628 604T573 629Q568 630 515 631Q469 631 457 630T439 622Q438 621 368 343T298 60Q298 48 386 46Q418 46 427 45T436 36Q436 31 433 22Q429 4 424 1L422 0Q419 0 415 0Q410 0 363 1T228 2Q99 2 64 0H49Q43 6 43 9T45 27Q49 40 55 46H83H94Q174 46 189 55Q190 56 191 56Q196 59 201 76T241 233Q258 301 269 344Q339 619 339 625Q339 630 310 630H279Q212 630 191 624Q146 614 121 583T67 467Q60 445 57 441T43 437H40Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(704,0)"><path data-c="1D439" d="M48 1Q31 1 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H742Q749 676 749 669Q749 664 736 557T722 447Q720 440 702 440H690Q683 445 683 453Q683 454 686 477T689 530Q689 560 682 579T663 610T626 626T575 633T503 634H480Q398 633 393 631Q388 629 386 623Q385 622 352 492L320 363H375Q378 363 398 363T426 364T448 367T472 374T489 386Q502 398 511 419T524 457T529 475Q532 480 548 480H560Q567 475 567 470Q567 467 536 339T502 207Q500 200 482 200H470Q463 206 463 212Q463 215 468 234T473 274Q473 303 453 310T364 317H309L277 190Q245 66 245 60Q245 46 334 46H359Q365 40 365 39T363 19Q359 6 353 0H336Q295 2 185 2Q120 2 86 2T48 1Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1453,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(1842,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(2203,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(2647.7,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(3475.7,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(4142.4,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z" style="stroke-width: 3;"></path></g><g data-mml-node="mfrac" transform="translate(5198.2,0)"><g data-mml-node="mrow" transform="translate(220,676)"><g data-mml-node="mtext"><text data-variant="normal" transform="scale(1,-1)" font-size="884px" font-family="serif">词</text><path data-c="A0" d="" transform="translate(1000,0)" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(1250,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mtext" transform="translate(1611,0)"><path data-c="A0" d="" style="stroke-width: 3;"></path><text data-variant="normal" transform="translate(250,0) scale(1,-1)" font-size="884px" font-family="serif">的</text><text data-variant="normal" transform="translate(1250,0) scale(1,-1)" font-size="884px" font-family="serif">出</text><text data-variant="normal" transform="translate(2250,0) scale(1,-1)" font-size="884px" font-family="serif">现</text><text data-variant="normal" transform="translate(3250,0) scale(1,-1)" font-size="884px" font-family="serif">次</text><text data-variant="normal" transform="translate(4250,0) scale(1,-1)" font-size="884px" font-family="serif">数</text></g></g><g data-mml-node="mtext" transform="translate(1150.5,-710)"><text data-variant="normal" transform="scale(1,-1)" font-size="884px" font-family="serif">文</text><text data-variant="normal" transform="translate(1000,0) scale(1,-1)" font-size="884px" font-family="serif">档</text><text data-variant="normal" transform="translate(2000,0) scale(1,-1)" font-size="884px" font-family="serif">总</text><text data-variant="normal" transform="translate(3000,0) scale(1,-1)" font-size="884px" font-family="serif">词</text><text data-variant="normal" transform="translate(4000,0) scale(1,-1)" font-size="884px" font-family="serif">数</text></g><rect width="7061" height="60" x="120" y="220"></rect></g></g></g></svg><mjx-assistive-mml unselectable="on" display="block" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; overflow: hidden; width: 100%;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>T</mi><mi>F</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>D</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mtext>词&nbsp;</mtext><mi>t</mi><mtext>&nbsp;的出现次数</mtext></mrow><mtext>文档总词数</mtext></mfrac></math></mjx-assistive-mml></mjx-container></div><h2 id="idf-逆文档频率">IDF（逆文档频率）</h2>
 <p>逆文档频率也叫<strong>稀有词权重</strong>，表示越少文档包含这个词，权重越高。</p>
-
-<div class="kdmath">$$
-IDF(t) = \ln\left(1 + \frac{N - n(t) + 0.5}{n(t) + 0.5}\right)
-$$</div>
-
-<ul>
-  <li>$N$：文档总数。</li>
-  <li>$n(t)$：包含词 $t$ 的文档数。</li>
+<div class="md-math-block"><mjx-container class="MathJax" jax="SVG" display="true" style="direction: ltr; display: block; text-align: center; margin: 1em 0; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -2.172ex;" xmlns="http://www.w3.org/2000/svg" width="35.155ex" height="5.475ex" role="img" focusable="false" viewBox="0 -1460 15538.6 2420" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D43C" d="M43 1Q26 1 26 10Q26 12 29 24Q34 43 39 45Q42 46 54 46H60Q120 46 136 53Q137 53 138 54Q143 56 149 77T198 273Q210 318 216 344Q286 624 286 626Q284 630 284 631Q274 637 213 637H193Q184 643 189 662Q193 677 195 680T209 683H213Q285 681 359 681Q481 681 487 683H497Q504 676 504 672T501 655T494 639Q491 637 471 637Q440 637 407 634Q393 631 388 623Q381 609 337 432Q326 385 315 341Q245 65 245 59Q245 52 255 50T307 46H339Q345 38 345 37T342 19Q338 6 332 0H316Q279 2 179 2Q143 2 113 2T65 2T43 1Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(504,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(1332,0)"><path data-c="1D439" d="M48 1Q31 1 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H742Q749 676 749 669Q749 664 736 557T722 447Q720 440 702 440H690Q683 445 683 453Q683 454 686 477T689 530Q689 560 682 579T663 610T626 626T575 633T503 634H480Q398 633 393 631Q388 629 386 623Q385 622 352 492L320 363H375Q378 363 398 363T426 364T448 367T472 374T489 386Q502 398 511 419T524 457T529 475Q532 480 548 480H560Q567 475 567 470Q567 467 536 339T502 207Q500 200 482 200H470Q463 206 463 212Q463 215 468 234T473 274Q473 303 453 310T364 317H309L277 190Q245 66 245 60Q245 46 334 46H359Q365 40 365 39T363 19Q359 6 353 0H336Q295 2 185 2Q120 2 86 2T48 1Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(2081,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(2470,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(2831,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(3497.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(4553.6,0)"><path data-c="6C" d="M42 46H56Q95 46 103 60V68Q103 77 103 91T103 124T104 167T104 217T104 272T104 329Q104 366 104 407T104 482T104 542T103 586T103 603Q100 622 89 628T44 637H26V660Q26 683 28 683L38 684Q48 685 67 686T104 688Q121 689 141 690T171 693T182 694H185V379Q185 62 186 60Q190 52 198 49Q219 46 247 46H263V0H255L232 1Q209 2 183 2T145 3T107 3T57 1L34 0H26V46H42Z" style="stroke-width: 3;"></path><path data-c="6E" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q450 438 463 329Q464 322 464 190V104Q464 66 466 59T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z" transform="translate(278,0)" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(5387.6,0)"><path data-c="2061" d="" style="stroke-width: 3;"></path></g><g data-mml-node="mrow" transform="translate(5554.2,0)"><g data-mml-node="mo" transform="translate(0 -0.5)"><path data-c="28" d="M701 -940Q701 -943 695 -949H664Q662 -947 636 -922T591 -879T537 -818T475 -737T412 -636T350 -511T295 -362T250 -186T221 17T209 251Q209 962 573 1361Q596 1386 616 1405T649 1437T664 1450H695Q701 1444 701 1441Q701 1436 681 1415T629 1356T557 1261T476 1118T400 927T340 675T308 359Q306 321 306 250Q306 -139 400 -430T690 -924Q701 -936 701 -940Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(736,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1458.2,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mfrac" transform="translate(2458.4,0)"><g data-mml-node="mrow" transform="translate(220,710)"><g data-mml-node="mi"><path data-c="1D441" d="M234 637Q231 637 226 637Q201 637 196 638T191 649Q191 676 202 682Q204 683 299 683Q376 683 387 683T401 677Q612 181 616 168L670 381Q723 592 723 606Q723 633 659 637Q635 637 635 648Q635 650 637 660Q641 676 643 679T653 683Q656 683 684 682T767 680Q817 680 843 681T873 682Q888 682 888 672Q888 650 880 642Q878 637 858 637Q787 633 769 597L620 7Q618 0 599 0Q585 0 582 2Q579 5 453 305L326 604L261 344Q196 88 196 79Q201 46 268 46H278Q284 41 284 38T282 19Q278 6 272 0H259Q228 2 151 2Q123 2 100 2T63 2T46 1Q31 1 31 10Q31 14 34 26T39 40Q41 46 62 46Q130 49 150 85Q154 91 221 362L289 634Q287 635 234 637Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1110.2,0)"><path data-c="2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(2110.4,0)"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(2710.4,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(3099.4,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(3460.4,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(4071.7,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(5071.9,0)"><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" style="stroke-width: 3;"></path><path data-c="2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z" transform="translate(500,0)" style="stroke-width: 3;"></path><path data-c="35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z" transform="translate(778,0)" style="stroke-width: 3;"></path></g></g><g data-mml-node="mrow" transform="translate(1275.2,-710)"><g data-mml-node="mi"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(600,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(989,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1350,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1961.2,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(2961.4,0)"><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" style="stroke-width: 3;"></path><path data-c="2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z" transform="translate(500,0)" style="stroke-width: 3;"></path><path data-c="35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z" transform="translate(778,0)" style="stroke-width: 3;"></path></g></g><rect width="6549.9" height="60" x="120" y="220"></rect></g><g data-mml-node="mo" transform="translate(9248.3,0) translate(0 -0.5)"><path data-c="29" d="M34 1438Q34 1446 37 1448T50 1450H56H71Q73 1448 99 1423T144 1380T198 1319T260 1238T323 1137T385 1013T440 864T485 688T514 485T526 251Q526 134 519 53Q472 -519 162 -860Q139 -885 119 -904T86 -936T71 -949H56Q43 -949 39 -947T34 -937Q88 -883 140 -813Q428 -430 428 251Q428 453 402 628T338 922T245 1146T145 1309T46 1425Q44 1427 42 1429T39 1433T36 1436L34 1438Z" style="stroke-width: 3;"></path></g></g></g></g></svg><mjx-assistive-mml unselectable="on" display="block" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; overflow: hidden; width: 100%;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>I</mi><mi>D</mi><mi>F</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>ln</mi><mo data-mjx-texclass="NONE">⁡</mo><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>N</mi><mo>−</mo><mi>n</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mn>0.5</mn></mrow><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mn>0.5</mn></mrow></mfrac><mo data-mjx-texclass="CLOSE">)</mo></mrow></math></mjx-assistive-mml></mjx-container></div><ul>
+<li><span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="2.009ex" height="1.545ex" role="img" focusable="false" viewBox="0 -683 888 683" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D441" d="M234 637Q231 637 226 637Q201 637 196 638T191 649Q191 676 202 682Q204 683 299 683Q376 683 387 683T401 677Q612 181 616 168L670 381Q723 592 723 606Q723 633 659 637Q635 637 635 648Q635 650 637 660Q641 676 643 679T653 683Q656 683 684 682T767 680Q817 680 843 681T873 682Q888 682 888 672Q888 650 880 642Q878 637 858 637Q787 633 769 597L620 7Q618 0 599 0Q585 0 582 2Q579 5 453 305L326 604L261 344Q196 88 196 79Q201 46 268 46H278Q284 41 284 38T282 19Q278 6 272 0H259Q228 2 151 2Q123 2 100 2T63 2T46 1Q31 1 31 10Q31 14 34 26T39 40Q41 46 62 46Q130 49 150 85Q154 91 221 362L289 634Q287 635 234 637Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math></mjx-assistive-mml></mjx-container></span>：文档总数。</li>
+<li><span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="3.934ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 1739 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(600,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(989,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1350,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container></span>：包含词 <span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="0.817ex" height="1.441ex" role="img" focusable="false" viewBox="0 -626 361 637" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math></mjx-assistive-mml></mjx-container></span> 的文档数。</li>
 </ul>
-
 <h2 id="bm25">BM25</h2>
-
-<div class="kdmath">$$
-BM25(D, Q) = \sum_{t \in Q} IDF(t) \cdot \frac{f(t, D) \cdot (k_1 + 1)}{f(t, D) + k_1\left(1 - b + b \cdot \frac{|D|}{\text{avgdl}}\right)}
-$$</div>
-
-<ul>
-  <li>$f(t, D)$：词 $t$ 在当前文档出现的次数。</li>
-  <li>
-    <table>
-      <tbody>
-        <tr>
-          <td>$</td>
-          <td>D</td>
-          <td>$：当前文档的词数。</td>
-        </tr>
-      </tbody>
-    </table>
-  </li>
-  <li>$\text{avgdl}$：所有文档的平均词数。</li>
-  <li>$k_1$：控制词频收益的饱和速度，常用 1.2～2.0。</li>
-  <li>$b$：控制长度校正，常用 0.75；0 表示不校正。</li>
+<div class="md-math-block"><mjx-container class="MathJax" jax="SVG" display="true" style="direction: ltr; display: block; text-align: center; margin: 1em 0; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -3.98ex;" xmlns="http://www.w3.org/2000/svg" width="59.086ex" height="7.283ex" role="img" focusable="false" viewBox="0 -1460 26116.2 3219" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D435" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(759,0)"><path data-c="1D440" d="M289 629Q289 635 232 637Q208 637 201 638T194 648Q194 649 196 659Q197 662 198 666T199 671T201 676T203 679T207 681T212 683T220 683T232 684Q238 684 262 684T307 683Q386 683 398 683T414 678Q415 674 451 396L487 117L510 154Q534 190 574 254T662 394Q837 673 839 675Q840 676 842 678T846 681L852 683H948Q965 683 988 683T1017 684Q1051 684 1051 673Q1051 668 1048 656T1045 643Q1041 637 1008 637Q968 636 957 634T939 623Q936 618 867 340T797 59Q797 55 798 54T805 50T822 48T855 46H886Q892 37 892 35Q892 19 885 5Q880 0 869 0Q864 0 828 1T736 2Q675 2 644 2T609 1Q592 1 592 11Q592 13 594 25Q598 41 602 43T625 46Q652 46 685 49Q699 52 704 61Q706 65 742 207T813 490T848 631L654 322Q458 10 453 5Q451 4 449 3Q444 0 433 0Q418 0 415 7Q413 11 374 317L335 624L267 354Q200 88 200 79Q206 46 272 46H282Q288 41 289 37T286 19Q282 3 278 1Q274 0 267 0Q265 0 255 0T221 1T157 2Q127 2 95 1T58 0Q43 0 39 2T35 11Q35 13 38 25T43 40Q45 46 65 46Q135 46 154 86Q158 92 223 354T289 629Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(1810,0)"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" style="stroke-width: 3;"></path><path data-c="35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z" transform="translate(500,0)" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(2810,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(3199,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(4027,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(4471.7,0)"><path data-c="1D444" d="M399 -80Q399 -47 400 -30T402 -11V-7L387 -11Q341 -22 303 -22Q208 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435Q740 255 592 107Q529 47 461 16L444 8V3Q444 2 449 -24T470 -66T516 -82Q551 -82 583 -60T625 -3Q631 11 638 11Q647 11 649 2Q649 -6 639 -34T611 -100T557 -165T481 -194Q399 -194 399 -87V-80ZM636 468Q636 523 621 564T580 625T530 655T477 665Q429 665 379 640Q277 591 215 464T153 216Q153 110 207 59Q231 38 236 38V46Q236 86 269 120T347 155Q372 155 390 144T417 114T429 82T435 55L448 64Q512 108 557 185T619 334T636 468ZM314 18Q362 18 404 39L403 49Q399 104 366 115Q354 117 347 117Q344 117 341 117T337 118Q317 118 296 98T274 52Q274 18 314 18Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(5262.7,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(5929.4,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z" style="stroke-width: 3;"></path></g><g data-mml-node="munder" transform="translate(6985.2,0)"><g data-mml-node="mo"><path data-c="2211" d="M60 948Q63 950 665 950H1267L1325 815Q1384 677 1388 669H1348L1341 683Q1320 724 1285 761Q1235 809 1174 838T1033 881T882 898T699 902H574H543H251L259 891Q722 258 724 252Q725 250 724 246Q721 243 460 -56L196 -356Q196 -357 407 -357Q459 -357 548 -357T676 -358Q812 -358 896 -353T1063 -332T1204 -283T1307 -196Q1328 -170 1348 -124H1388Q1388 -125 1381 -145T1356 -210T1325 -294L1267 -449L666 -450Q64 -450 61 -448Q55 -446 55 -439Q55 -437 57 -433L590 177Q590 178 557 222T452 366T322 544L56 909L55 924Q55 945 60 948Z" style="stroke-width: 3;"></path></g><g data-mml-node="TeXAtom" transform="translate(78.9,-1114.8) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(361,0)"><path data-c="2208" d="M84 250Q84 372 166 450T360 539Q361 539 377 539T419 540T469 540H568Q583 532 583 520Q583 511 570 501L466 500Q355 499 329 494Q280 482 242 458T183 409T147 354T129 306T124 272V270H568Q583 262 583 250T568 230H124V228Q124 207 134 177T167 112T231 48T328 7Q355 1 466 0H570Q583 -10 583 -20Q583 -32 568 -40H471Q464 -40 446 -40T417 -41Q262 -41 172 45Q84 127 84 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(1028,0)"><path data-c="1D444" d="M399 -80Q399 -47 400 -30T402 -11V-7L387 -11Q341 -22 303 -22Q208 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435Q740 255 592 107Q529 47 461 16L444 8V3Q444 2 449 -24T470 -66T516 -82Q551 -82 583 -60T625 -3Q631 11 638 11Q647 11 649 2Q649 -6 639 -34T611 -100T557 -165T481 -194Q399 -194 399 -87V-80ZM636 468Q636 523 621 564T580 625T530 655T477 665Q429 665 379 640Q277 591 215 464T153 216Q153 110 207 59Q231 38 236 38V46Q236 86 269 120T347 155Q372 155 390 144T417 114T429 82T435 55L448 64Q512 108 557 185T619 334T636 468ZM314 18Q362 18 404 39L403 49Q399 104 366 115Q354 117 347 117Q344 117 341 117T337 118Q317 118 296 98T274 52Q274 18 314 18Z" style="stroke-width: 3;"></path></g></g></g><g data-mml-node="mi" transform="translate(8595.9,0)"><path data-c="1D43C" d="M43 1Q26 1 26 10Q26 12 29 24Q34 43 39 45Q42 46 54 46H60Q120 46 136 53Q137 53 138 54Q143 56 149 77T198 273Q210 318 216 344Q286 624 286 626Q284 630 284 631Q274 637 213 637H193Q184 643 189 662Q193 677 195 680T209 683H213Q285 681 359 681Q481 681 487 683H497Q504 676 504 672T501 655T494 639Q491 637 471 637Q440 637 407 634Q393 631 388 623Q381 609 337 432Q326 385 315 341Q245 65 245 59Q245 52 255 50T307 46H339Q345 38 345 37T342 19Q338 6 332 0H316Q279 2 179 2Q143 2 113 2T65 2T43 1Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(9099.9,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(9927.9,0)"><path data-c="1D439" d="M48 1Q31 1 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H742Q749 676 749 669Q749 664 736 557T722 447Q720 440 702 440H690Q683 445 683 453Q683 454 686 477T689 530Q689 560 682 579T663 610T626 626T575 633T503 634H480Q398 633 393 631Q388 629 386 623Q385 622 352 492L320 363H375Q378 363 398 363T426 364T448 367T472 374T489 386Q502 398 511 419T524 457T529 475Q532 480 548 480H560Q567 475 567 470Q567 467 536 339T502 207Q500 200 482 200H470Q463 206 463 212Q463 215 468 234T473 274Q473 303 453 310T364 317H309L277 190Q245 66 245 60Q245 46 334 46H359Q365 40 365 39T363 19Q359 6 353 0H336Q295 2 185 2Q120 2 86 2T48 1Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(10676.9,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(11065.9,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(11426.9,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(12038.1,0)"><path data-c="22C5" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mfrac" transform="translate(12538.3,0)"><g data-mml-node="mrow" transform="translate(3217.9,710)"><g data-mml-node="mi"><path data-c="1D453" d="M118 -162Q120 -162 124 -164T135 -167T147 -168Q160 -168 171 -155T187 -126Q197 -99 221 27T267 267T289 382V385H242Q195 385 192 387Q188 390 188 397L195 425Q197 430 203 430T250 431Q298 431 298 432Q298 434 307 482T319 540Q356 705 465 705Q502 703 526 683T550 630Q550 594 529 578T487 561Q443 561 443 603Q443 622 454 636T478 657L487 662Q471 668 457 668Q445 668 434 658T419 630Q412 601 403 552T387 469T380 433Q380 431 435 431Q480 431 487 430T498 424Q499 420 496 407T491 391Q489 386 482 386T428 385H372L349 263Q301 15 282 -47Q255 -132 212 -173Q175 -205 139 -205Q107 -205 81 -186T55 -132Q55 -95 76 -78T118 -61Q162 -61 162 -103Q162 -122 151 -136T127 -157L118 -162Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(550,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(939,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1300,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(1744.7,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(2572.7,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(3183.9,0)"><path data-c="22C5" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(3684.1,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(4073.1,0)"><g data-mml-node="mi"><path data-c="1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(554,-150) scale(0.707)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g></g><g data-mml-node="mo" transform="translate(5252.9,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(6253.1,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(6753.1,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g></g><g data-mml-node="mrow" transform="translate(220,-1109.5)"><g data-mml-node="mi"><path data-c="1D453" d="M118 -162Q120 -162 124 -164T135 -167T147 -168Q160 -168 171 -155T187 -126Q197 -99 221 27T267 267T289 382V385H242Q195 385 192 387Q188 390 188 397L195 425Q197 430 203 430T250 431Q298 431 298 432Q298 434 307 482T319 540Q356 705 465 705Q502 703 526 683T550 630Q550 594 529 578T487 561Q443 561 443 603Q443 622 454 636T478 657L487 662Q471 668 457 668Q445 668 434 658T419 630Q412 601 403 552T387 469T380 433Q380 431 435 431Q480 431 487 430T498 424Q499 420 496 407T491 391Q489 386 482 386T428 385H372L349 263Q301 15 282 -47Q255 -132 212 -173Q175 -205 139 -205Q107 -205 81 -186T55 -132Q55 -95 76 -78T118 -61Q162 -61 162 -103Q162 -122 151 -136T127 -157L118 -162Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(550,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(939,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1300,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(1744.7,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(2572.7,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(3183.9,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="msub" transform="translate(4184.1,0)"><g data-mml-node="mi"><path data-c="1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(554,-150) scale(0.707)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g></g><g data-mml-node="mrow" transform="translate(5308.3,0)"><g data-mml-node="mo" transform="translate(0 -0.5)"><path data-c="28" d="M180 96T180 250T205 541T266 770T353 944T444 1069T527 1150H555Q561 1144 561 1141Q561 1137 545 1120T504 1072T447 995T386 878T330 721T288 513T272 251Q272 133 280 56Q293 -87 326 -209T399 -405T475 -531T536 -609T561 -640Q561 -643 555 -649H527Q483 -612 443 -568T353 -443T266 -270T205 -41Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(597,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1319.2,0)"><path data-c="2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(2319.4,0)"><path data-c="1D44F" d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(2970.7,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(3970.9,0)"><path data-c="1D44F" d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(4622.1,0)"><path data-c="22C5" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mfrac" transform="translate(5122.3,0)"><g data-mml-node="mrow" transform="translate(565.8,516.4) scale(0.707)"><g data-mml-node="mo" transform="translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(278,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1106,0) translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z" style="stroke-width: 3;"></path></g></g><g data-mml-node="mtext" transform="translate(220,-345) scale(0.707)"><path data-c="61" d="M137 305T115 305T78 320T63 359Q63 394 97 421T218 448Q291 448 336 416T396 340Q401 326 401 309T402 194V124Q402 76 407 58T428 40Q443 40 448 56T453 109V145H493V106Q492 66 490 59Q481 29 455 12T400 -6T353 12T329 54V58L327 55Q325 52 322 49T314 40T302 29T287 17T269 6T247 -2T221 -8T190 -11Q130 -11 82 20T34 107Q34 128 41 147T68 188T116 225T194 253T304 268H318V290Q318 324 312 340Q290 411 215 411Q197 411 181 410T156 406T148 403Q170 388 170 359Q170 334 154 320ZM126 106Q126 75 150 51T209 26Q247 26 276 49T315 109Q317 116 318 175Q318 233 317 233Q309 233 296 232T251 223T193 203T147 166T126 106Z" style="stroke-width: 3;"></path><path data-c="76" d="M338 431Q344 429 422 429Q479 429 503 431H508V385H497Q439 381 423 345Q421 341 356 172T288 -2Q283 -11 263 -11Q244 -11 239 -2Q99 359 98 364Q93 378 82 381T43 385H19V431H25L33 430Q41 430 53 430T79 430T104 429T122 428Q217 428 232 431H240V385H226Q187 384 184 370Q184 366 235 234L286 102L377 341V349Q377 363 367 372T349 383T335 385H331V431H338Z" transform="translate(500,0)" style="stroke-width: 3;"></path><path data-c="67" d="M329 409Q373 453 429 453Q459 453 472 434T485 396Q485 382 476 371T449 360Q416 360 412 390Q410 404 415 411Q415 412 416 414V415Q388 412 363 393Q355 388 355 386Q355 385 359 381T368 369T379 351T388 325T392 292Q392 230 343 187T222 143Q172 143 123 171Q112 153 112 133Q112 98 138 81Q147 75 155 75T227 73Q311 72 335 67Q396 58 431 26Q470 -13 470 -72Q470 -139 392 -175Q332 -206 250 -206Q167 -206 107 -175Q29 -140 29 -75Q29 -39 50 -15T92 18L103 24Q67 55 67 108Q67 155 96 193Q52 237 52 292Q52 355 102 398T223 442Q274 442 318 416L329 409ZM299 343Q294 371 273 387T221 404Q192 404 171 388T145 343Q142 326 142 292Q142 248 149 227T179 192Q196 182 222 182Q244 182 260 189T283 207T294 227T299 242Q302 258 302 292T299 343ZM403 -75Q403 -50 389 -34T348 -11T299 -2T245 0H218Q151 0 138 -6Q118 -15 107 -34T95 -74Q95 -84 101 -97T122 -127T170 -155T250 -167Q319 -167 361 -139T403 -75Z" transform="translate(1028,0)" style="stroke-width: 3;"></path><path data-c="64" d="M376 495Q376 511 376 535T377 568Q377 613 367 624T316 637H298V660Q298 683 300 683L310 684Q320 685 339 686T376 688Q393 689 413 690T443 693T454 694H457V390Q457 84 458 81Q461 61 472 55T517 46H535V0Q533 0 459 -5T380 -11H373V44L365 37Q307 -11 235 -11Q158 -11 96 50T34 215Q34 315 97 378T244 442Q319 442 376 393V495ZM373 342Q328 405 260 405Q211 405 173 369Q146 341 139 305T131 211Q131 155 138 120T173 59Q203 26 251 26Q322 26 373 103V342Z" transform="translate(1528,0)" style="stroke-width: 3;"></path><path data-c="6C" d="M42 46H56Q95 46 103 60V68Q103 77 103 91T103 124T104 167T104 217T104 272T104 329Q104 366 104 407T104 482T104 542T103 586T103 603Q100 622 89 628T44 637H26V660Q26 683 28 683L38 684Q48 685 67 686T104 688Q121 689 141 690T171 693T182 694H185V379Q185 62 186 60Q190 52 198 49Q219 46 247 46H263V0H255L232 1Q209 2 183 2T145 3T107 3T57 1L34 0H26V46H42Z" transform="translate(2084,0)" style="stroke-width: 3;"></path></g><rect width="1870.2" height="60" x="120" y="220"></rect></g><g data-mml-node="mo" transform="translate(7232.5,0) translate(0 -0.5)"><path data-c="29" d="M35 1138Q35 1150 51 1150H56H69Q113 1113 153 1069T243 944T330 771T391 541T416 250T391 -40T330 -270T243 -443T152 -568T69 -649H56Q43 -649 39 -647T35 -637Q65 -607 110 -548Q283 -316 316 56Q324 133 324 251Q324 368 316 445Q278 877 48 1123Q36 1137 35 1138Z" style="stroke-width: 3;"></path></g></g></g><rect width="13337.9" height="60" x="120" y="220"></rect></g></g></g></svg><mjx-assistive-mml unselectable="on" display="block" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; overflow: hidden; width: 100%;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>B</mi><mi>M</mi><mn>25</mn><mo stretchy="false">(</mo><mi>D</mi><mo>,</mo><mi>Q</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo data-mjx-texclass="OP">∑</mo><mrow data-mjx-texclass="ORD"><mi>t</mi><mo>∈</mo><mi>Q</mi></mrow></munder><mi>I</mi><mi>D</mi><mi>F</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>⋅</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>D</mi><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><msub><mi>k</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>D</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>k</mi><mn>1</mn></msub><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo>+</mo><mi>b</mi><mo>⋅</mo><mfrac><mrow><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi>D</mi><mo data-mjx-texclass="ORD" stretchy="false">|</mo></mrow><mtext>avgdl</mtext></mfrac><mo data-mjx-texclass="CLOSE">)</mo></mrow></mrow></mfrac></math></mjx-assistive-mml></mjx-container></div><ul>
+<li><span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="6.701ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2961.7 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D453" d="M118 -162Q120 -162 124 -164T135 -167T147 -168Q160 -168 171 -155T187 -126Q197 -99 221 27T267 267T289 382V385H242Q195 385 192 387Q188 390 188 397L195 425Q197 430 203 430T250 431Q298 431 298 432Q298 434 307 482T319 540Q356 705 465 705Q502 703 526 683T550 630Q550 594 529 578T487 561Q443 561 443 603Q443 622 454 636T478 657L487 662Q471 668 457 668Q445 668 434 658T419 630Q412 601 403 552T387 469T380 433Q380 431 435 431Q480 431 487 430T498 424Q499 420 496 407T491 391Q489 386 482 386T428 385H372L349 263Q301 15 282 -47Q255 -132 212 -173Q175 -205 139 -205Q107 -205 81 -186T55 -132Q55 -95 76 -78T118 -61Q162 -61 162 -103Q162 -122 151 -136T127 -157L118 -162Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(550,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(939,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1300,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(1744.7,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(2572.7,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>D</mi><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container></span>：词 <span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="0.817ex" height="1.441ex" role="img" focusable="false" viewBox="0 -626 361 637" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math></mjx-assistive-mml></mjx-container></span> 在当前文档出现的次数。</li>
+<li><span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.564ex;" xmlns="http://www.w3.org/2000/svg" width="3.131ex" height="2.26ex" role="img" focusable="false" viewBox="0 -749.5 1384 999" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo" transform="translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z" style="stroke-width: 3;"></path></g><g data-mml-node="mi" transform="translate(278,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z" style="stroke-width: 3;"></path></g><g data-mml-node="mo" transform="translate(1106,0) translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi>D</mi><mo data-mjx-texclass="ORD" stretchy="false">|</mo></math></mjx-assistive-mml></mjx-container></span>：当前文档的词数。</li>
+<li><span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.466ex;" xmlns="http://www.w3.org/2000/svg" width="5.344ex" height="2.036ex" role="img" focusable="false" viewBox="0 -694 2362 900" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><path data-c="61" d="M137 305T115 305T78 320T63 359Q63 394 97 421T218 448Q291 448 336 416T396 340Q401 326 401 309T402 194V124Q402 76 407 58T428 40Q443 40 448 56T453 109V145H493V106Q492 66 490 59Q481 29 455 12T400 -6T353 12T329 54V58L327 55Q325 52 322 49T314 40T302 29T287 17T269 6T247 -2T221 -8T190 -11Q130 -11 82 20T34 107Q34 128 41 147T68 188T116 225T194 253T304 268H318V290Q318 324 312 340Q290 411 215 411Q197 411 181 410T156 406T148 403Q170 388 170 359Q170 334 154 320ZM126 106Q126 75 150 51T209 26Q247 26 276 49T315 109Q317 116 318 175Q318 233 317 233Q309 233 296 232T251 223T193 203T147 166T126 106Z" style="stroke-width: 3;"></path><path data-c="76" d="M338 431Q344 429 422 429Q479 429 503 431H508V385H497Q439 381 423 345Q421 341 356 172T288 -2Q283 -11 263 -11Q244 -11 239 -2Q99 359 98 364Q93 378 82 381T43 385H19V431H25L33 430Q41 430 53 430T79 430T104 429T122 428Q217 428 232 431H240V385H226Q187 384 184 370Q184 366 235 234L286 102L377 341V349Q377 363 367 372T349 383T335 385H331V431H338Z" transform="translate(500,0)" style="stroke-width: 3;"></path><path data-c="67" d="M329 409Q373 453 429 453Q459 453 472 434T485 396Q485 382 476 371T449 360Q416 360 412 390Q410 404 415 411Q415 412 416 414V415Q388 412 363 393Q355 388 355 386Q355 385 359 381T368 369T379 351T388 325T392 292Q392 230 343 187T222 143Q172 143 123 171Q112 153 112 133Q112 98 138 81Q147 75 155 75T227 73Q311 72 335 67Q396 58 431 26Q470 -13 470 -72Q470 -139 392 -175Q332 -206 250 -206Q167 -206 107 -175Q29 -140 29 -75Q29 -39 50 -15T92 18L103 24Q67 55 67 108Q67 155 96 193Q52 237 52 292Q52 355 102 398T223 442Q274 442 318 416L329 409ZM299 343Q294 371 273 387T221 404Q192 404 171 388T145 343Q142 326 142 292Q142 248 149 227T179 192Q196 182 222 182Q244 182 260 189T283 207T294 227T299 242Q302 258 302 292T299 343ZM403 -75Q403 -50 389 -34T348 -11T299 -2T245 0H218Q151 0 138 -6Q118 -15 107 -34T95 -74Q95 -84 101 -97T122 -127T170 -155T250 -167Q319 -167 361 -139T403 -75Z" transform="translate(1028,0)" style="stroke-width: 3;"></path><path data-c="64" d="M376 495Q376 511 376 535T377 568Q377 613 367 624T316 637H298V660Q298 683 300 683L310 684Q320 685 339 686T376 688Q393 689 413 690T443 693T454 694H457V390Q457 84 458 81Q461 61 472 55T517 46H535V0Q533 0 459 -5T380 -11H373V44L365 37Q307 -11 235 -11Q158 -11 96 50T34 215Q34 315 97 378T244 442Q319 442 376 393V495ZM373 342Q328 405 260 405Q211 405 173 369Q146 341 139 305T131 211Q131 155 138 120T173 59Q203 26 251 26Q322 26 373 103V342Z" transform="translate(1528,0)" style="stroke-width: 3;"></path><path data-c="6C" d="M42 46H56Q95 46 103 60V68Q103 77 103 91T103 124T104 167T104 217T104 272T104 329Q104 366 104 407T104 482T104 542T103 586T103 603Q100 622 89 628T44 637H26V660Q26 683 28 683L38 684Q48 685 67 686T104 688Q121 689 141 690T171 693T182 694H185V379Q185 62 186 60Q190 52 198 49Q219 46 247 46H263V0H255L232 1Q209 2 183 2T145 3T107 3T57 1L34 0H26V46H42Z" transform="translate(2084,0)" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext>avgdl</mtext></math></mjx-assistive-mml></mjx-container></span>：所有文档的平均词数。</li>
+<li><span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.339ex;" xmlns="http://www.w3.org/2000/svg" width="2.166ex" height="1.91ex" role="img" focusable="false" viewBox="0 -694 957.6 844" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z" style="stroke-width: 3;"></path></g><g data-mml-node="mn" transform="translate(554,-150) scale(0.707)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" style="stroke-width: 3;"></path></g></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>k</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container></span>：控制词频收益的饱和速度，常用 1.2～2.0。</li>
+<li><span class="md-inline-math"><mjx-container class="MathJax" jax="SVG" style="direction: ltr; position: relative;"><svg style="overflow: visible; min-height: 1px; min-width: 1px; vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="0.971ex" height="1.595ex" role="img" focusable="false" viewBox="0 -694 429 705" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44F" d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z" style="stroke-width: 3;"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline" style="top: 0px; left: 0px; clip: rect(1px, 1px, 1px, 1px); -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: absolute; padding: 1px 0px 0px 0px; border: 0px; display: block; width: auto; overflow: hidden;"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi></math></mjx-assistive-mml></mjx-container></span>：控制长度校正，常用 0.75；0 表示不校正。</li>
 </ul>
-
-<p>两个关键点：<br />
-词频会饱和：出现 20 次的贡献，不是出现 2 次的 10 倍。<br />
+<p>两个关键点：<br>
+词频会饱和：出现 20 次的贡献，不是出现 2 次的 10 倍。<br>
 长文档会被校正：长文档天然容易包含更多查询词，不能因此占便宜。</p>
-
-<h1 id="倒排索引">倒排索引</h1>
-
-<h2 id="一倒排索引的核心数据结构">一、倒排索引的核心数据结构</h2>
-
+<h2 id="倒排索引">倒排索引</h2>
+<h3 id="一-倒排索引的核心数据结构">一、倒排索引的核心数据结构</h3>
 <p>倒排索引本质是 <strong>term → 文档列表</strong> 的映射，Lucene 里分三层：</p>
-
 <ul>
-  <li><strong>Term Index（词项索引，.tip 文件）</strong>：FST（Finite State Transducer）结构，把 term 前缀共享压缩在内存里，作用类似 B+树的非叶子层——先在内存定位 term 大致在 .tim 的哪个 block，避免全量 term dict 进内存。</li>
-  <li><strong>Term Dictionary（词典，.tim 文件）</strong>：排序后的 term 列表（按 UTF-8 字节序），分 block 存储，block 内做前缀公共压缩 + 差值编码。</li>
-  <li><strong>Posting List（倒排链）</strong>：每个 term 对应一组文档，每个 posting 包含：
-    <ul>
-      <li>docID（delta 编码 + PackedInt/BLOCK 压缩，默认每 128 个 docID 一个 block）</li>
-      <li>term freq（出现次数，用于打分）</li>
-      <li>position / offset（可选，用于短语查询、高亮，存 .pos）</li>
-      <li>跳表（Skip List）：posting list 太长，做 block 级跳跃指针，支持 O(log n) 的交集跳转和 WAND 剪枝</li>
-    </ul>
-  </li>
+<li><strong>Term Index（词项索引，.tip 文件）</strong>：FST（Finite State Transducer）结构，把 term 前缀共享压缩在内存里，作用类似 B+树的非叶子层——先在内存定位 term 大致在 .tim 的哪个 block，避免全量 term dict 进内存。</li>
+<li><strong>Term Dictionary（词典，.tim 文件）</strong>：排序后的 term 列表（按 UTF-8 字节序），分 block 存储，block 内做前缀公共压缩 + 差值编码。</li>
+<li><strong>Posting List（倒排链）</strong>：每个 term 对应一组文档，每个 posting 包含：
+<ul>
+<li>docID（delta 编码 + PackedInt/BLOCK 压缩，默认每 128 个 docID 一个 block）</li>
+<li>term freq（出现次数，用于打分）</li>
+<li>position / offset（可选，用于短语查询、高亮，存 .pos）</li>
+<li>跳表（Skip List）：posting list 太长，做 block 级跳跃指针，支持 O(log n) 的交集跳转和 WAND 剪枝</li>
 </ul>
-
+</li>
+</ul>
 <p>配套还有<strong>正排结构</strong>：Stored Fields（.fdx/.fdt，原文存储，行存）和 DocValues（列存，用于排序、聚合、脚本取值，避免回表）。</p>
-
-<h2 id="二索引写入流程">二、索引写入流程</h2>
-
+<h3 id="二-索引写入流程">二、索引写入流程</h3>
 <p>一次文档写入的完整链路：</p>
-
 <ol>
-  <li><strong>Analysis 分词</strong>：文档经过 Analyzer（分词器 + 小写化 + 停用词等 filter），产出 term 序列。ES 默认 standard 分词，中文常见 ik。</li>
-  <li><strong>IndexWriter 写入内存 buffer</strong>：Lucene 的 indexing buffer，同时按 field 结构写入（倒排、DocValues、Stored 各自的内存结构）。写入同时记 <strong>translog</strong>（ES 层的事务日志，保证 crash 不丢数据——注意这是 ES 的机制，Lucene 本身没有）。</li>
-  <li><strong>Refresh → 生成 segment</strong>：buffer 刷成一个新的 <strong>segment（段）</strong>，写入文件系统缓存并打开索引句柄，此时文档<strong>可被搜索</strong>——这就是 ES 的“近实时”（默认 1s，NRT）。段是<strong>不可变的</strong>（immutable），删除不真删，只在 .liv（liveDocs 位图）里打删除标记，等 merge 时物理消除。</li>
-  <li><strong>Flush / commit</strong>：segment fsync 到磁盘，清空 translog。</li>
-  <li><strong>Merge（段合并）</strong>：小段太多会拖垮检索（每次查询要打开所有段），由 <strong>TieredMergePolicy</strong> 按段大小分层合并；删除的文档在合并时被真正丢弃。merge 在后台线程做，是 IO/CPU 大户，ES 的 force merge 就是手动触发合并。</li>
+<li><strong>Analysis 分词</strong>：文档经过 Analyzer（分词器 + 小写化 + 停用词等 filter），产出 term 序列。ES 默认 standard 分词，中文常见 ik。</li>
+<li><strong>IndexWriter 写入内存 buffer</strong>：Lucene 的 indexing buffer，同时按 field 结构写入（倒排、DocValues、Stored 各自的内存结构）。写入同时记 <strong>translog</strong>（ES 层的事务日志，保证 crash 不丢数据——注意这是 ES 的机制，Lucene 本身没有）。</li>
+<li><strong>Refresh → 生成 segment</strong>：buffer 刷成一个新的 <strong>segment（段）</strong>，写入文件系统缓存并打开索引句柄，此时文档<strong>可被搜索</strong>——这就是 ES 的“近实时”（默认 1s，NRT）。段是<strong>不可变的</strong>（immutable），删除不真删，只在 .liv（liveDocs 位图）里打删除标记，等 merge 时物理消除。</li>
+<li><strong>Flush / commit</strong>：segment fsync 到磁盘，清空 translog。</li>
+<li><strong>Merge（段合并）</strong>：小段太多会拖垮检索（每次查询要打开所有段），由 <strong>TieredMergePolicy</strong> 按段大小分层合并；删除的文档在合并时被真正丢弃。merge 在后台线程做，是 IO/CPU 大户，ES 的 force merge 就是手动触发合并。</li>
 </ol>
-
 <p><strong>不可变性是 Lucene 设计的基石</strong>：不需要锁就能并发读、内核 page cache 天然充当索引缓存、压缩率可以做得很激进（数据不变可以全量预计算编码）——代价就是更新=标记删除+重写，靠 merge 收敛。</p>
-
-<h2 id="三检索执行流程">三、检索执行流程</h2>
-
+<h3 id="三-检索执行流程">三、检索执行流程</h3>
 <ol>
-  <li><strong>查询解析</strong>：query DSL → Query 对象（TermQuery/BoolQuery/PhraseQuery…）。</li>
-  <li><strong>词典查找</strong>：经 FST 定位到 term，拿到 posting list 的文件偏移，读出倒排链。</li>
-  <li><strong>倒排合并</strong>：多个 term / 多个子句的文档集合做交并：
-    <ul>
-      <li>跳表 + 按 docID 长度排序（最短链驱动）加速交集</li>
-      <li>粗排 TopK 用 <strong>WAND / Block-Max WAND</strong>（Lucene 的 BS1/BS2 scorer）跳过不可能进 Top K 的文档，避免全量打分</li>
-    </ul>
-  </li>
-  <li><strong>打分</strong>：默认 <strong>BM25</strong>（ES 5.x 后取代 TF-IDF）。核心改进：词频饱和（k1 参数，TF 线性增长改为对数饱和）、字段长度归一化（b 参数，短字段加权，惩罚长字段）、IDF 项。BM25 现在是 Lucene 的默认 Similarity。</li>
-  <li><strong>短语/位置查询</strong>：读 .pos 里的 position 列表，做位置对齐匹配（slop 控制）。</li>
-  <li><strong>取回字段</strong>：TopK 文档回 Stored Fields 取 _source，或走 DocValues 做排序聚合。</li>
+<li><strong>查询解析</strong>：query DSL → Query 对象（TermQuery/BoolQuery/PhraseQuery…）。</li>
+<li><strong>词典查找</strong>：经 FST 定位到 term，拿到 posting list 的文件偏移，读出倒排链。</li>
+<li><strong>倒排合并</strong>：多个 term / 多个子句的文档集合做交并：
+<ul>
+<li>跳表 + 按 docID 长度排序（最短链驱动）加速交集</li>
+<li>粗排 TopK 用 <strong>WAND / Block-Max WAND</strong>（Lucene 的 BS1/BS2 scorer）跳过不可能进 Top K 的文档，避免全量打分</li>
+</ul>
+</li>
+<li><strong>打分</strong>：默认 <strong>BM25</strong>（ES 5.x 后取代 TF-IDF）。核心改进：词频饱和（k1 参数，TF 线性增长改为对数饱和）、字段长度归一化（b 参数，短字段加权，惩罚长字段）、IDF 项。BM25 现在是 Lucene 的默认 Similarity。</li>
+<li><strong>短语/位置查询</strong>：读 .pos 里的 position 列表，做位置对齐匹配（slop 控制）。</li>
+<li><strong>取回字段</strong>：TopK 文档回 Stored Fields 取 _source，或走 DocValues 做排序聚合。</li>
 </ol>
-
-<h2 id="高频问题">高频问题</h2>
-
+<h3 id="高频问题">高频问题</h3>
 <p><strong>ES 侧机制类：</strong></p>
-
 <ul>
-  <li><strong>refresh / flush / translog / merge 四者的区别和作用</strong>——最高频，几乎必考。重点讲清“可搜索≠落盘”，refresh 决定可见性，translog 决定持久性。</li>
-  <li><strong>写入后为什么搜不到 / near-real-time 原理</strong>：refresh_interval 机制。</li>
-  <li><strong>segment 不可变的优劣</strong>：缓存友好、无锁并发、压缩激进 vs 更新代价、小段开销、依赖 merge。</li>
-  <li><strong>深分页问题</strong>：from+size 每个分片要取 from+size 条在协调节点归并排序（二次排序，堆内存爆炸）；ES 用 max_result_window 默认 10000 兜底；替代方案 <strong>search_after</strong>（基于上一页排序值的游标，只能顺序翻）和 <strong>scroll</strong>（快照式批量导出，非实时）。</li>
-  <li><strong>query context vs filter context</strong>：query 要算分走 BM25；filter 不算分，结果可缓存（位图/bkd 缓存），bool 里的 filter/must_not 属于后者——考点是“哪些查询条件应该放 filter”。</li>
+<li><strong>refresh / flush / translog / merge 四者的区别和作用</strong>——最高频，几乎必考。重点讲清“可搜索≠落盘”，refresh 决定可见性，translog 决定持久性。</li>
+<li><strong>写入后为什么搜不到 / near-real-time 原理</strong>：refresh_interval 机制。</li>
+<li><strong>segment 不可变的优劣</strong>：缓存友好、无锁并发、压缩激进 vs 更新代价、小段开销、依赖 merge。</li>
+<li><strong>深分页问题</strong>：from+size 每个分片要取 from+size 条在协调节点归并排序（二次排序，堆内存爆炸）；ES 用 max_result_window 默认 10000 兜底；替代方案 <strong>search_after</strong>（基于上一页排序值的游标，只能顺序翻）和 <strong>scroll</strong>（快照式批量导出，非实时）。</li>
+<li><strong>query context vs filter context</strong>：query 要算分走 BM25；filter 不算分，结果可缓存（位图/bkd 缓存），bool 里的 filter/must_not 属于后者——考点是“哪些查询条件应该放 filter”。</li>
 </ul>
-
 <p><strong>Lucene 数据结构类（区分资深的分水岭）：</strong></p>
-
 <ul>
-  <li><strong>FST 原理</strong>：前缀+后缀共享的有限状态机，内存占用极小（可比 term 总量小一个量级），O(len(term)) 查找。追问通常是“为什么不用 B+树/哈希”——哈希不支持前缀/范围查询且内存大；B+树节点冗余大。</li>
-  <li><strong>posting list 压缩</strong>：delta 编码 + FOR（Frame of Reference，按 block 用最小位数存储）+ 跳表。</li>
-  <li><strong>DocValues 为什么存在</strong>：倒排做不了排序/聚合（回表太慢），列存一次性顺序读。顺带会问 <strong>BKD-Tree</strong>（数值/地理范围查询的 multidimensional 结构，替代早期的 precision tree）。</li>
-  <li><strong>删除文档的可见性</strong>：.liv 位图，merge 才物理删除；所以大量删除重建场景（如你做全量索引切换）会主动 force merge。</li>
+<li><strong>FST 原理</strong>：前缀+后缀共享的有限状态机，内存占用极小（可比 term 总量小一个量级），O(len(term)) 查找。追问通常是“为什么不用 B+树/哈希”——哈希不支持前缀/范围查询且内存大；B+树节点冗余大。</li>
+<li><strong>posting list 压缩</strong>：delta 编码 + FOR（Frame of Reference，按 block 用最小位数存储）+ 跳表。</li>
+<li><strong>DocValues 为什么存在</strong>：倒排做不了排序/聚合（回表太慢），列存一次性顺序读。顺带会问 <strong>BKD-Tree</strong>（数值/地理范围查询的 multidimensional 结构，替代早期的 precision tree）。</li>
+<li><strong>删除文档的可见性</strong>：.liv 位图，merge 才物理删除；所以大量删除重建场景（如你做全量索引切换）会主动 force merge。</li>
 </ul>
-
 <p><strong>打分类：</strong></p>
-
 <ul>
-  <li><strong>BM25 vs TF-IDF</strong>：词频饱和、长度归一、IDF 平滑，三个公式差异要能写出来。</li>
-  <li><strong>相关性与性能矛盾</strong>：WAND 剪枝原理（跳过 even 打最优分也进不了 TopK 的文档）。</li>
+<li><strong>BM25 vs TF-IDF</strong>：词频饱和、长度归一、IDF 平滑，三个公式差异要能写出来。</li>
+<li><strong>相关性与性能矛盾</strong>：WAND 剪枝原理（跳过 even 打最优分也进不了 TopK 的文档）。</li>
 </ul>
-
 <p><strong>分布式类（ES 特有）：</strong></p>
-
 <ul>
-  <li><strong>分片路由</strong>：shard = hash(routing) % num_primary_shards，所以主分片数建好后不能改。</li>
-  <li><strong>写入一致性</strong>：primary→replica 流程、wait_for_active_shards、translog 在 replica 上也写。</li>
-  <li><strong>段合并与 replica 一致性</strong>：各分片独立 merge，段结构不必一致，但文档集合语义一致。</li>
+<li><strong>分片路由</strong>：shard = hash(routing) % num_primary_shards，所以主分片数建好后不能改。</li>
+<li><strong>写入一致性</strong>：primary→replica 流程、wait_for_active_shards、translog 在 replica 上也写。</li>
+<li><strong>段合并与 replica 一致性</strong>：各分片独立 merge，段结构不必一致，但文档集合语义一致。</li>
 </ul>
-
-<h2 id="一b树-vs-fst-具体区别">一、B+树 vs FST 具体区别</h2>
-
+<h3 id="一-b-树-vs-fst-具体区别">一、B+树 vs FST 具体区别</h3>
 <p>先给结论：<strong>它们不是同一竞争维度的选择——B+树为“可变有序数据”设计，FST 为“静态只读词典”设计。Lucene 选 FST 的前提是段不可变，词典一次构建、永不修改，才敢用构建时代价换取极致的查询性能和内存占用。</strong></p>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">维度</th>
-      <th style="text-align: left">B+树</th>
-      <th style="text-align: left">FST</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">本质</td>
-      <td style="text-align: left">多路平衡搜索树：内部节点做路由，叶子存 key+数据指针，叶子间链表相连</td>
-      <td style="text-align: left">最小化有限状态转换器：term 的公共<strong>前缀</strong>共享路径，公共<strong>后缀</strong>共享终止子图</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">可变性</td>
-      <td style="text-align: left">支持原地增删改（节点分裂/合并、页内挪动）</td>
-      <td style="text-align: left">构建后<strong>不可变</strong>，更新只能重建</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">空间</td>
-      <td style="text-align: left">每 key 在多层节点冗余出现，节点间靠指针连接，空间 ≈ 数据量×系数</td>
-      <td style="text-align: left">前后缀全共享 + 转移边带输出值，空间可<strong>小于原始 term 集合本身</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">查找复杂度</td>
-      <td style="text-align: left">O(log N)，树高通常 3~4（磁盘友好，节点对齐页）</td>
-      <td style="text-align: left">O(len(term))，与 term 总量<strong>无关</strong>，只与查的词长度有关</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">前缀/模糊/范围</td>
-      <td style="text-align: left">范围查询强（叶子链表顺序扫），但前缀要定位下界后扫一段</td>
-      <td style="text-align: left">天然前缀树语义：前缀=状态节点，范围=有序遍历状态机，模糊/补全直接扩展（Lucene suggest 模块就是 FST）</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">数据布局</td>
-      <td style="text-align: left">节点=磁盘页，随机 IO 每层一次</td>
-      <td style="text-align: left">编码成紧凑字节数组，整体常驻<strong>内存</strong>，无指针</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">定位结果</td>
-      <td style="text-align: left">叶子节点存数据指针/行 ID</td>
-      <td style="text-align: left">FST 是 <strong>transducer</strong>：每条边带输出值，走完一条 term 路径累计的输出直接算出该 term 在 .tim 里的 block 偏移——<strong>不需要存任何显式指针</strong></td>
-    </tr>
-  </tbody>
-</table>
-
+<div class="scroll-table"><table>
+<thead>
+<tr>
+<th style="text-align:left">维度</th>
+<th style="text-align:left">B+树</th>
+<th style="text-align:left">FST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">本质</td>
+<td style="text-align:left">多路平衡搜索树：内部节点做路由，叶子存 key+数据指针，叶子间链表相连</td>
+<td style="text-align:left">最小化有限状态转换器：term 的公共<strong>前缀</strong>共享路径，公共<strong>后缀</strong>共享终止子图</td>
+</tr>
+<tr>
+<td style="text-align:left">可变性</td>
+<td style="text-align:left">支持原地增删改（节点分裂/合并、页内挪动）</td>
+<td style="text-align:left">构建后<strong>不可变</strong>，更新只能重建</td>
+</tr>
+<tr>
+<td style="text-align:left">空间</td>
+<td style="text-align:left">每 key 在多层节点冗余出现，节点间靠指针连接，空间 ≈ 数据量×系数</td>
+<td style="text-align:left">前后缀全共享 + 转移边带输出值，空间可<strong>小于原始 term 集合本身</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">查找复杂度</td>
+<td style="text-align:left">O(log N)，树高通常 3~4（磁盘友好，节点对齐页）</td>
+<td style="text-align:left">O(len(term))，与 term 总量<strong>无关</strong>，只与查的词长度有关</td>
+</tr>
+<tr>
+<td style="text-align:left">前缀/模糊/范围</td>
+<td style="text-align:left">范围查询强（叶子链表顺序扫），但前缀要定位下界后扫一段</td>
+<td style="text-align:left">天然前缀树语义：前缀=状态节点，范围=有序遍历状态机，模糊/补全直接扩展（Lucene suggest 模块就是 FST）</td>
+</tr>
+<tr>
+<td style="text-align:left">数据布局</td>
+<td style="text-align:left">节点=磁盘页，随机 IO 每层一次</td>
+<td style="text-align:left">编码成紧凑字节数组，整体常驻<strong>内存</strong>，无指针</td>
+</tr>
+<tr>
+<td style="text-align:left">定位结果</td>
+<td style="text-align:left">叶子节点存数据指针/行 ID</td>
+<td style="text-align:left">FST 是 <strong>transducer</strong>：每条边带输出值，走完一条 term 路径累计的输出直接算出该 term 在 .tim 里的 block 偏移——<strong>不需要存任何显式指针</strong></td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>FST 比 trie 强在哪（追问点）</strong>：trie 只共享前缀，后缀不共享；FST 构建时把所有 term 排序后做最小化（minimize），等价的后缀子图合并成一个。比如 <code>cat / can / dog</code> —— trie 里 <code>at</code> 和 <code>an</code> 是两条独立路径，FST 会把它们压缩共享。再加上 transducer 的边输出值复用（前缀 term 的输出可以由后缀 term 的输出差值表示），所以一个亿级 term 的词典，FST 可能只有几十 MB，放进内存毫无压力。</p>
-
 <p><strong>为什么哈希也不行（完整追问链）</strong>：哈希 O(1) 精确查询比 FST 快，但①不支持前缀/范围/通配/模糊，而搜索词典必须做 <code>ab*</code>、<code>ab..f</code> 这类查询；②哈希要存完整 term 字符串本体，内存是 FST 的一个量级以上；③哈希无序，merge 时无法做顺序归并。</p>
-
 <p><strong>面试一句话总结</strong>：“B+树是磁盘时代的动态索引，用树高换页级 IO；FST 是内存时代的静态词典，用不可变性换共享压缩和 O(L) 查找。Lucene 词典是只读的，天然适合 FST——这正是<strong>段不可变这个架构决策在数据结构层的投影</strong>。”</p>
-
-<h2 id="二按索引中某字段排序的实现">二、按索引中某字段排序的实现</h2>
-
+<h3 id="二-按索引中某字段排序的实现">二、按索引中某字段排序的实现</h3>
 <p>分三层回答，层层递进，这是面试官爱挖的链路：</p>
-
-<h3 id="1-检索时排序docvalues-列存核心机制">1. 检索时排序：DocValues 列存（核心机制）</h3>
-
+<h4 id="1-检索时排序-docvalues-列存-核心机制">1. 检索时排序：DocValues 列存（核心机制）</h4>
 <p>“排序依据的字段<strong>不走倒排</strong>，走 <strong>DocValues 列存</strong>——按 docID 顺序密排的字段值数组。流程是：倒排检索 + BM25/WAND 拿到候选 docID 流 → collector 维护一个 size=K 的优先队列（小顶堆）→ 每来一个 doc，用 docID 做偏移去 DocValues 里 O(1) 取该字段值 → 和堆顶比较决定是否换入。最终堆里就是 TopK。”</p>
-
 <p>关键细节（加分项）：</p>
-
 <ul>
-  <li><strong>text 字段不能直接排序</strong>：text 被分词成多个 term，一个 doc 有多个值无法比较。必须用它的 <strong>keyword 子字段</strong>（<code>field.keyword</code>），单值可排序。这是最常见的实操坑。</li>
-  <li>DocValues 三种物理编码，面试可提：<strong>SORTED</strong>（值去重按字典序编号，每 doc 存 ord——枚举型字段压缩率极高）、<strong>SORTED_NUMERIC</strong>（数值差值编码）、DENSE/GENERIC。为什么编码重要：排序字段相邻 doc 值往往相似，差值+block 压缩后顺序扫很快。</li>
-  <li><strong>排序字段要禁打分剪枝的联动</strong>：sort by field 时相关性分数不再决定 TopK，BM25 的 max_score 优化、track_total_hits 计数都会相应调整，<code>_score</code> 可能为 null。</li>
-  <li>老机制 <strong>fielddata</strong>（query 时从倒排反向构建 doc→value 映射，放 JVM 堆）：慢且吃堆内存，现已被 DocValues 取代——被问到 fielddata 就是送分题，答“DocValues 建段时预构建列存，fielddata 是查询时懒构建的堆内缓存”。</li>
+<li><strong>text 字段不能直接排序</strong>：text 被分词成多个 term，一个 doc 有多个值无法比较。必须用它的 <strong>keyword 子字段</strong>（<code>field.keyword</code>），单值可排序。这是最常见的实操坑。</li>
+<li>DocValues 三种物理编码，面试可提：<strong>SORTED</strong>（值去重按字典序编号，每 doc 存 ord——枚举型字段压缩率极高）、<strong>SORTED_NUMERIC</strong>（数值差值编码）、DENSE/GENERIC。为什么编码重要：排序字段相邻 doc 值往往相似，差值+block 压缩后顺序扫很快。</li>
+<li><strong>排序字段要禁打分剪枝的联动</strong>：sort by field 时相关性分数不再决定 TopK，BM25 的 max_score 优化、track_total_hits 计数都会相应调整，<code>_score</code> 可能为 null。</li>
+<li>老机制 <strong>fielddata</strong>（query 时从倒排反向构建 doc→value 映射，放 JVM 堆）：慢且吃堆内存，现已被 DocValues 取代——被问到 fielddata 就是送分题，答“DocValues 建段时预构建列存，fielddata 是查询时懒构建的堆内缓存”。</li>
 </ul>
-
-<h3 id="2-索引物理排序index-sorting进阶考点">2. 索引物理排序：index sorting（进阶考点）</h3>
-
+<h4 id="2-索引物理排序-index-sorting-进阶考点">2. 索引物理排序：index sorting（进阶考点）</h4>
 <p>“ES 6.0+/Lucene 6.5+ 支持 <strong>index.sort</strong>，在建索引时就把<strong>段内文档按指定字段物理排序</strong>——即 docID 的编号顺序 = 字段排序顺序。这不是查询时排序，而是让数据落盘时就‘排好’。”</p>
-
 <p>三个收益：</p>
-
 <ol>
-  <li><strong>查询提前终止</strong>：sort by 该字段时，段内文档已按此序排列，扫到前 K 个就能确认后面不可能更优，直接 <strong>truncate 提前结束整个段</strong>——查询从 O(命中数) 降到 O(K)，这是最大的性能收益；</li>
-  <li><strong>压缩率提升</strong>：DocValues 和 Stored Fields 中相邻 doc 值相似，差值编码效率大幅提高；</li>
-  <li>范围类 filter 配合 docID 有序可整段跳过。</li>
+<li><strong>查询提前终止</strong>：sort by 该字段时，段内文档已按此序排列，扫到前 K 个就能确认后面不可能更优，直接 <strong>truncate 提前结束整个段</strong>——查询从 O(命中数) 降到 O(K)，这是最大的性能收益；</li>
+<li><strong>压缩率提升</strong>：DocValues 和 Stored Fields 中相邻 doc 值相似，差值编码效率大幅提高；</li>
+<li>范围类 filter 配合 docID 有序可整段跳过。</li>
 </ol>
-
 <p>代价：flush 时要在内存 buffer 内对文档<strong>先排序再编码</strong>，写吞吐下降——所以它适合<strong>读多写少、且查询固定按某字段排序</strong>的场景（比如日志类索引按 timestamp 排序是教科书用法）。</p>
-
-<h3 id="3-分布式归并es-层收尾">3. 分布式归并（ES 层收尾）</h3>
-
+<h4 id="3-分布式归并-es-层收尾">3. 分布式归并（ES 层收尾）</h4>
 <p>“单分片内拿到 TopK 后，<strong>每个分片</strong>返回自己的 Top (from+size) 条（带着排序值和 _shard_doc tie-break），协调节点做<strong>归并排序</strong>取全局 TopK。这里有稳定性的坑：如果排序字段值相同，不同分片返回顺序不稳定会导致翻页重复/丢失，ES 内部用 <code>_shard_doc</code> 隐藏字段做确定性 tie-break——深分页讲 search_after 时把这点带上。”</p>
-
-<h3 id="面试综合陈述模板">面试综合陈述模板</h3>
-
+<h4 id="面试综合陈述模板">面试综合陈述模板</h4>
 <p>“字段排序分三个层面：<strong>微观</strong>上排序值存在 DocValues 列存里，检索时 collector 维护 TopK 堆，用 docID 直接偏移取列存值比较，text 字段要靠 keyword 子字段；<strong>中观</strong>上可以用 index.sort 让段内 docID 物理有序，换来提前终止和更高压缩率，代价是写入时排序；<strong>宏观</strong>上各分片本地 TopK 后由协调节点归并，同分片内 tie-break 保证稳定。整条链路体现的设计思想是：<strong>排序和检索解耦——倒排负责‘找谁’，列存负责‘怎么排’，物理预排负责‘排得快’</strong>。”</p>
-
 <p>两个问题都建议并入你的追问链：B+树 vs FST 挂在“词典结构为什么这样设计”的追问分支下，字段排序挂在“DocValues 存在的意义”分支下（第一问必然引出第二问）。需要我把这两节合入之前的面试文档吗？</p>
-
 <p>1m 8s</p>
-
 <p>如果有多个排序字段呢</p>
-
 <p>2026-10-26 15:27:39</p>
-
 <p>多字段排序是个很好的追问收口点，继续按机制层展开。</p>
-
-<h2 id="结论先行">结论先行</h2>
-
+<h3 id="结论先行">结论先行</h3>
 <p><strong>多字段排序 = 字典序（lexicographic）比较的复合比较器</strong>：按 sort 数组顺序逐字段比较，第一个字段分不出胜负才看第二个。实现上不是“排多次”，而是<strong>一个复合比较器一次遍历搞定</strong>。</p>
-
-<h2 id="一es-查询层的语义规则">一、ES 查询层的语义规则</h2>
-
-<pre><code>GET /idx/_search
+<h3 id="一-es-查询层的语义规则">一、ES 查询层的语义规则</h3>
+<pre id="code-1" class="md-fences short"><code class="language-text">GET /idx/_search
 { "sort": [
     { "category": "desc" },
     { "price": "asc" },
     "_score"
 ]}
-</code></pre>
-
-<p>规则要点：</p>
-
+</code></pre><p>规则要点：</p>
 <ul>
-  <li><strong>字典序语义</strong>：先按 category 降序；category 相同才比 price 升序；再相同才比 _score。sort 数组里<strong>前面的字段优先级高</strong>，与 SQL 的 <code>ORDER BY a, b</code> 一致；</li>
-  <li><code>_score</code> 可以混排在任意位置，实现“相关性为主、字段值做 tie-break”或“字段为主、相关性微调”两种模式；</li>
-  <li><strong>missing 值处理</strong>是实操坑：缺字段的 doc 用 <code>missing: "_last"</code>（默认）或 <code>_first</code> 决定它排哪头——因为底层比较器遇到缺失值必须返回一个确定的三值结果，这是多字段比较器必须显式定义的分支；</li>
-  <li>text 字段同样不能直接排序，走 <code>field.keyword</code> 子字段。</li>
+<li><strong>字典序语义</strong>：先按 category 降序；category 相同才比 price 升序；再相同才比 _score。sort 数组里<strong>前面的字段优先级高</strong>，与 SQL 的 <code>ORDER BY a, b</code> 一致；</li>
+<li><code>_score</code> 可以混排在任意位置，实现“相关性为主、字段值做 tie-break”或“字段为主、相关性微调”两种模式；</li>
+<li><strong>missing 值处理</strong>是实操坑：缺字段的 doc 用 <code>missing: "_last"</code>（默认）或 <code>_first</code> 决定它排哪头——因为底层比较器遇到缺失值必须返回一个确定的三值结果，这是多字段比较器必须显式定义的分支；</li>
+<li>text 字段同样不能直接排序，走 <code>field.keyword</code> 子字段。</li>
 </ul>
-
-<h2 id="二lucene-底层复合比较器">二、Lucene 底层：复合比较器</h2>
-
+<h3 id="二-lucene-底层-复合比较器">二、Lucene 底层：复合比较器</h3>
 <p>单字段排序时，collector 的 TopK 堆用该字段的单值比较器；多字段时 Lucene 把多个 FieldComparator <strong>串成复合比较器</strong>：</p>
-
 <ul>
-  <li>每个 doc 到来时，<strong>按序取每个字段的 DocValues 值</strong>（docID 做偏移，每字段一次 O(1) 取值，多字段就是 K 次顺序读，DocValues 列存本来就为这种顺序扫描优化）；</li>
-  <li>从第一个字段开始比较，<strong>遇分歧立即返回</strong>，后续字段不再取值——所以“前置字段区分度高”时，实际取值次数远少于字段数；</li>
-  <li>堆中每个条目存的是<strong>复合排序 key</strong>（各字段值组成的元组），进堆出堆都用这个 key 比较。</li>
+<li>每个 doc 到来时，<strong>按序取每个字段的 DocValues 值</strong>（docID 做偏移，每字段一次 O(1) 取值，多字段就是 K 次顺序读，DocValues 列存本来就为这种顺序扫描优化）；</li>
+<li>从第一个字段开始比较，<strong>遇分歧立即返回</strong>，后续字段不再取值——所以“前置字段区分度高”时，实际取值次数远少于字段数；</li>
+<li>堆中每个条目存的是<strong>复合排序 key</strong>（各字段值组成的元组），进堆出堆都用这个 key 比较。</li>
 </ul>
-
 <p>性能特征（追问点）：<strong>排序字段越多，每个候选 doc 的取值和比较成本越高</strong>，但仍是 O(命中 × 字段数)，且得益于提前分歧，实际开销取决于前置字段的区分度——面试可以点出“把高区分度字段放前面”既是语义优先级问题，也是性能优化。</p>
-
-<h2 id="三indexsort-的多字段物理预排进阶">三、index.sort 的多字段物理预排（进阶）</h2>
-
+<h3 id="三-index-sort-的多字段物理预排-进阶">三、index.sort 的多字段物理预排（进阶）</h3>
 <p><code>index.sort</code> 同样支持多字段：</p>
-
-<pre><code class="language-json">{ "index.sort.field": ["category", "price"],
-  "index.sort.order": ["desc", "asc"] }
-</code></pre>
-
-<p>关键机制：<strong>段内 docID 编号 = 多字段字典序排列结果</strong>，所以 docID 本身就是复合排序键的物化。</p>
-
+<pre id="code-2" class="md-fences short"><code class="language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">"index.sort.field"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">"category"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"price"</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"index.sort.order"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">"desc"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"asc"</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+</code></pre><p>关键机制：<strong>段内 docID 编号 = 多字段字典序排列结果</strong>，所以 docID 本身就是复合排序键的物化。</p>
 <p>有一个精巧细节（加分项）：<strong>升序和降序混排怎么物理实现？</strong> Lucene 用“值变换”技巧——降序字段在编码进 DocValues 保留的排序视图时对值做反转（数值取反/翻转符号位，字符串用降序的 ord），这样物理上始终按字节升序遍历就等于逻辑上的混合方向。也就是说底层统一成一种单调序，方向在编码层解决。</p>
-
 <p>多字段 index.sort 下的收益变化（要诚实）：</p>
-
 <ul>
-  <li>提前终止（early termination）依然成立，但只在<strong>查询的排序规则与 index.sort 的字段前缀完全一致</strong>时才能 truncate；如果查询按 (category, price) 排而物理序是 (category, price, timestamp)，前缀匹配仍可提前终止；如果查询按 price 排（跳过了前置字段），物理序无效，退回全扫+堆；</li>
-  <li>字段越多，写入时排序成本越高（flush 前要对全 buffer 文档做字典序排序），且前缀约束越强，查询必须“迁就”物理序——所以多字段 index.sort 实际上适合<strong>查询排序模式高度固定</strong>的业务。</li>
+<li>提前终止（early termination）依然成立，但只在<strong>查询的排序规则与 index.sort 的字段前缀完全一致</strong>时才能 truncate；如果查询按 (category, price) 排而物理序是 (category, price, timestamp)，前缀匹配仍可提前终止；如果查询按 price 排（跳过了前置字段），物理序无效，退回全扫+堆；</li>
+<li>字段越多，写入时排序成本越高（flush 前要对全 buffer 文档做字典序排序），且前缀约束越强，查询必须“迁就”物理序——所以多字段 index.sort 实际上适合<strong>查询排序模式高度固定</strong>的业务。</li>
 </ul>
-
-<h2 id="四分布式归并与稳定性">四、分布式归并与稳定性</h2>
-
+<h3 id="四-分布式归并与稳定性">四、分布式归并与稳定性</h3>
 <p>多字段让 tie（排序值完全相同）概率下降，但没有消除：各分片本地 TopK → 协调节点按同一复合比较器归并。跨分片 tie-break 依然靠 <code>_shard_doc</code> 保证确定性翻页。深分页 search_after 的游标值此时是<strong>多字段值元组</strong>——<code>search_after</code> 传的是上一页最后一条的各排序字段值数组（加 <code>_shard_doc</code>），这也是为什么 sort 字段里放一个唯一字段（如 _id 或时间戳）是最佳实践：让复合键全局唯一，彻底消除 tie。</p>
-
-<h2 id="五ha3-对照">五、HA3 对照</h2>
-
+<h3 id="五-ha3-对照">五、HA3 对照</h3>
 <p>正排 profile 多列 + 排序表达式：HA3 的 RankProfile 里 sort by 多个 attribute 本质也是复合比较，seeker 层预排/裁剪与物理序的联动思想同 index.sort——可以说“多字段字典序 + 列存取值 + 唯一键收尾 tie-break”是搜索系统通用三件套。</p>
-
-<h2 id="一句话总结挂到追问链">一句话总结（挂到追问链）</h2>
-
+<h3 id="一句话总结-挂到追问链">一句话总结（挂到追问链）</h3>
 <p>“多字段排序是复合比较器的字典序：排序数组顺序即优先级，取值按序、遇分歧即止，所以高区分度字段前置既是语义也是性能优化；index.sort 多字段让 docID 物理化复合序，方向混排靠值变换统一成单调序，但提前终止要求查询排序与物理序前缀匹配；收尾靠唯一字段（时间戳/_id）消除 tie，search_after 游标就是复合键元组。”</p>
-
 <p>这一节可以直接接在文档里“字段排序三层”之后作为第 4 层追问，需要我合入文档吗？</p>
-
 <p>29.9s</p>
-
 <p>详细介绍FST</p>
-
 <p>2026-10-26 15:28:15</p>
-
 <p>FST 值得单独深挖——它是 Lucene 面试里“数据结构分水岭”题的满分答案。我按<strong>演进 → 结构 → 构建 → Lucene 落地 → 能力边界</strong>五层讲透。</p>
-
-<h2 id="一定位fst-是什么">一、定位：FST 是什么</h2>
-
+<h3 id="一-定位-fst-是什么">一、定位：FST 是什么</h3>
 <p>一句话：<strong>FST（Finite State Transducer，最小化有限状态转换机）是一个“有序字符串 → 值”的映射函数</strong>。普通自动机（DFA）回答“这个字符串在不在集合里”，FST 还能回答“它在集合里的话，对应的输出值是什么”。</p>
-
 <p>Lucene 用它做 term → .tim 文件 block 偏移的映射——即<strong>用 FST 把整个词典编码成一块极小的、可全量放进内存的查找结构</strong>。</p>
-
 <p>理解 FST 要走两步演进：trie → DAWG → FST。</p>
-
-<h2 id="二从-trie-到-dawg后缀共享">二、从 Trie 到 DAWG：后缀共享</h2>
-
+<h3 id="二-从-trie-到-dawg-后缀共享">二、从 Trie 到 DAWG：后缀共享</h3>
 <p><strong>Trie 只共享前缀</strong>。存 <code>bat / cat / catnap</code>：</p>
-
-<pre><code>Trie（前缀共享）:
+<pre id="code-3" class="md-fences short"><code class="language-text">Trie（前缀共享）:
         root
        /    \
       b      c
@@ -550,13 +358,9 @@ $$</div>
                      p
                      |
                     (F)
-</code></pre>
-
-<p><code>bat</code> 和 <code>cat</code> 的公共后缀 &#8220;at&#8221; 在 trie 里是<strong>两份独立拷贝</strong>。词典越大，这种冗余越夸张。</p>
-
+</code></pre><p><code>bat</code> 和 <code>cat</code> 的公共后缀 "at" 在 trie 里是<strong>两份独立拷贝</strong>。词典越大，这种冗余越夸张。</p>
 <p><strong>DAWG（有向无环词图）= trie + 最小化</strong>：构建完成后把“结构完全相同”的子图合并。上图中 <code>cat</code> 路径上的 a→t 子图和 <code>bat</code> 路径上的 a→t 子图完全等价（都只通向终态），合并：</p>
-
-<pre><code>DAWG（前缀+后缀共享）:
+<pre id="code-4" class="md-fences short"><code class="language-text">DAWG（前缀+后缀共享）:
         root
        /    \
       b      c
@@ -571,25 +375,17 @@ $$</div>
                  p
                  |
                 (F)
-</code></pre>
-
-<p>&#8220;at&#8221; 只存一份。这就是<strong>最小化（minimization）</strong>：等价状态归一。对真实词典（亿级 term，大量后缀重叠，比如所有以 -ing/-tion 结尾的词），DAWG 可以把内存压到原始字符串的几分之一。</p>
-
-<h2 id="三fst给-dawg-装上输出">三、FST：给 DAWG 装上“输出”</h2>
-
+</code></pre><p>"at" 只存一份。这就是<strong>最小化（minimization）</strong>：等价状态归一。对真实词典（亿级 term，大量后缀重叠，比如所有以 -ing/-tion 结尾的词），DAWG 可以把内存压到原始字符串的几分之一。</p>
+<h3 id="三-fst-给-dawg-装上-输出">三、FST：给 DAWG 装上“输出”</h3>
 <p><strong>Transducer 与 DFA 的唯一区别：边（arc）上带输出值（output），终态可以带 final output。查一个 term，沿路径把所有边的输出累加，再加上终态的 final output，就是这个 term 的映射值。</strong></p>
-
 <p>例：把三个 term 映射到 .tim 中的 block 偏移（有序，输出单调递增）：</p>
-
 <ul>
-  <li>cat → 100</li>
-  <li>catnap → 112</li>
-  <li>dog → 200</li>
+<li>cat → 100</li>
+<li>catnap → 112</li>
+<li>dog → 200</li>
 </ul>
-
 <p>编码成 FST：</p>
-
-<pre><code>FST:
+<pre id="code-5" class="md-fences"><code class="language-text">FST:
         root
        /  \
    c[100]  d[200]
@@ -607,206 +403,73 @@ $$</div>
       p
       |
      (F)
-</code></pre>
-
-<p>查询走读（这是面试必演示的）：</p>
-
+</code></pre><p>查询走读（这是面试必演示的）：</p>
 <ul>
-  <li>查 <code>cat</code>：root &#8211;c(100)→ &#8211;a→ &#8211;t→ 到终态，路径输出和 = 100，终态 final output = 0，<strong>结果 100</strong> ✓</li>
-  <li>查 <code>catnap</code>：走到 t 之后继续 &#8211;n(12)→ a→ p→ 终态，100 + 12 = <strong>112</strong> ✓</li>
-  <li>查 <code>dog</code>：d(200)→o→g→终态，<strong>200</strong> ✓</li>
+<li>查 <code>cat</code>：root --c(100)→ --a→ --t→ 到终态，路径输出和 = 100，终态 final output = 0，<strong>结果 100</strong> ✓</li>
+<li>查 <code>catnap</code>：走到 t 之后继续 --n(12)→ a→ p→ 终态，100 + 12 = <strong>112</strong> ✓</li>
+<li>查 <code>dog</code>：d(200)→o→g→终态，<strong>200</strong> ✓</li>
 </ul>
-
 <p><strong>精妙之处（输出共享）</strong>：cat 和 catnap 共享整条 <code>cat</code> 路径，路径上的输出 100 只存一份；两者的差异 112−100=12 恰好放在分歧弧 <code>n</code> 上。这是 FST 的构建算法自动计算的——<strong>每个输出只在“必须区分的弧”上存一次，共享路径上零冗余</strong>。Lucene 利用了 term 输出（文件偏移）单调递增的性质进一步把输出编码成差值，进一步压缩。</p>
-
 <p>所以 FST 的空间可以<strong>小于所有 term 字符串本身</strong>：字符靠前后缀共享，输出靠分歧点共享，双维度去冗余。社区经典实测（Robert McCandlic，Lucene committer）：OpenStreetMap 900 万条街道名，FST 编码后约 10MB——比原文小一个量级，且查询速度与 HashMap 相当。</p>
-
-<h2 id="四构建算法有序插入--冻结--最小化">四、构建算法：有序插入 + 冻结 + 最小化</h2>
-
+<h3 id="四-构建算法-有序插入-冻结-最小化">四、构建算法：有序插入 + 冻结 + 最小化</h3>
 <p>FST 要求输入<strong>按字典序排序</strong>（Lucene 词典本来就排序，天然满足）。核心是 Daciuk 增量最小化算法：</p>
-
 <ol>
-  <li>逐个插入 term。插入新 term 时，先沿现有 FST 走出与<strong>前一个 term</strong> 的最长公共前缀；</li>
-  <li>公共前缀之后的旧节点<strong>冻结（freeze）</strong>：因为输入有序，后续任何 term 都不可能再从这些节点分叉出去（未来 term 与它们的关系最多是公共前缀）——所以它们定型，可进入最小化；</li>
-  <li>冻结的子图在<strong>注册表（registry，按结构哈希）</strong>里查找等价状态，找到就合并指针（“at” 合并就发生在这里）；新 term 的剩余字符追加新弧；</li>
-  <li>重复直到输入结束，最后全树冻结。</li>
+<li>逐个插入 term。插入新 term 时，先沿现有 FST 走出与<strong>前一个 term</strong> 的最长公共前缀；</li>
+<li>公共前缀之后的旧节点<strong>冻结（freeze）</strong>：因为输入有序，后续任何 term 都不可能再从这些节点分叉出去（未来 term 与它们的关系最多是公共前缀）——所以它们定型，可进入最小化；</li>
+<li>冻结的子图在**注册表（registry，按结构哈希）**里查找等价状态，找到就合并指针（“at” 合并就发生在这里）；新 term 的剩余字符追加新弧；</li>
+<li>重复直到输入结束，最后全树冻结。</li>
 </ol>
-
 <p>复杂度：构建 O(总输入字节数)（均摊），查找 O(len(term)) <strong>与词典规模无关</strong>——这是与 B+树 O(log N) 的本质差异，面试点出来很加分。</p>
-
 <p><strong>为什么必须排序</strong>：无序输入无法判定“这个节点不会再被扩展”，只能全量构建后离线最小化，内存峰值和构建时间都不可控。这也解释了 FST 只适合<strong>一次性构建、只读</strong>的场景——和 Lucene 段不可变完美咬合。</p>
-
-<h2 id="五lucene-中的落地">五、Lucene 中的落地</h2>
-
+<h3 id="五-lucene-中的落地">五、Lucene 中的落地</h3>
 <ul>
-  <li><strong>存哪</strong>：序列化进 .tip 文件，整体常驻内存（page cache + JVM 堆外/堆内按版本实现）。每个 field 一棵 FST。</li>
-  <li><strong>输出是什么</strong>：term 所在 .tim block 的文件偏移。定位 block 后，block 内 25~48 个 term 做前缀压缩 + 线性/二分扫描，找到精确 term 及其 posting list 指针。</li>
-  <li><strong>编码细节</strong>：每条弧 = label 字节 + 输出值（vlong 变长编码）+ 目标节点地址；节点内弧按 label 有序排列支持二分；root 弧单独缓存（几乎所有查询第一步走 root）。Lucene 还做“每弧最小字节数”打包（先统计 block 内弧的最大编码长度再统一定长）。</li>
-  <li><strong>不只是词典</strong>：Suggest 模块（自动补全/拼写纠错 AnalyzingSuggester）、正则/通配/模糊查询的 Levenshtein 自动机、多 term 交集（intersect 操作）都构建在自动机体系上——FST 是 Lucene 的基础设施而非单一 trick。</li>
+<li><strong>存哪</strong>：序列化进 .tip 文件，整体常驻内存（page cache + JVM 堆外/堆内按版本实现）。每个 field 一棵 FST。</li>
+<li><strong>输出是什么</strong>：term 所在 .tim block 的文件偏移。定位 block 后，block 内 25~48 个 term 做前缀压缩 + 线性/二分扫描，找到精确 term 及其 posting list 指针。</li>
+<li><strong>编码细节</strong>：每条弧 = label 字节 + 输出值（vlong 变长编码）+ 目标节点地址；节点内弧按 label 有序排列支持二分；root 弧单独缓存（几乎所有查询第一步走 root）。Lucene 还做“每弧最小字节数”打包（先统计 block 内弧的最大编码长度再统一定长）。</li>
+<li><strong>不只是词典</strong>：Suggest 模块（自动补全/拼写纠错 AnalyzingSuggester）、正则/通配/模糊查询的 Levenshtein 自动机、多 term 交集（intersect 操作）都构建在自动机体系上——FST 是 Lucene 的基础设施而非单一 trick。</li>
 </ul>
-
-<h2 id="六能力面与局限收口">六、能力面与局限（收口）</h2>
-
+<h3 id="六-能力面与局限-收口">六、能力面与局限（收口）</h3>
 <p><strong>能做</strong>：精确查找 O(L)；前缀查询（走到前缀末状态，其可达子图就是所有候选——autocomplete 天然实现）；范围查询（在状态机上按序枚举）；模糊/正则（把 pattern 编译成自动机与词典 FST 求交）；merge 时多路归并（自动机有序遍历）。</p>
-
 <p><strong>局限</strong>：不可变（更新=重建，依赖上层段机制规避）；构建需要输入有序且吃内存（构建期临时节点 + registry）；只适合“字符串键→小整数值”类负载（值域大则输出编码膨胀）。</p>
-
 <p><strong>面试陈述模板</strong>：“FST 是‘字符串→值’的静态映射函数，trie 提供前缀共享，最小化提供后缀共享，transducer 的弧输出提供值共享——三重去冗余让它比原始 term 集合还小，常驻内存做词典定位。构建依赖输入有序，用冻结+registry 增量最小化，O(n) 构建 O(L) 查询。它与段不可变互为因果：因为段不可变，词典可以一次构建只读；因为 FST 只读，Lucene 才敢把 refresh 做得这么轻。选它而不是 B+树，是因为 B+树的可变性在只读词典上是纯开销，而它换不来 FST 的前缀语义和量级压缩。”</p>
-
 <p><strong>追问链（挂文档里）</strong>：</p>
-
 <ul>
-  <li>为什么不用哈希 → 无前缀/范围/归并语义，且要存 term 本体</li>
-  <li>为什么不用 B+树 → 磁盘导向设计，节点冗余大，O(log N) 依赖规模</li>
-  <li>查找复杂度多少、和词典大小有关吗 → O(L) 与 N 无关，关键差异</li>
-  <li>怎么构建、为什么要求有序 → 冻结正确性依赖有序</li>
-  <li>内存为什么小 → 前缀/后缀/输出三重共享，附实测数字</li>
-  <li>FST 在 Lucene 还用在哪 → suggest、模糊/正则自动机、intersect</li>
-  <li>更新怎么办 → 不可变，段级重建 + merge 归并</li>
+<li>为什么不用哈希 → 无前缀/范围/归并语义，且要存 term 本体</li>
+<li>为什么不用 B+树 → 磁盘导向设计，节点冗余大，O(log N) 依赖规模</li>
+<li>查找复杂度多少、和词典大小有关吗 → O(L) 与 N 无关，关键差异</li>
+<li>怎么构建、为什么要求有序 → 冻结正确性依赖有序</li>
+<li>内存为什么小 → 前缀/后缀/输出三重共享，附实测数字</li>
+<li>FST 在 Lucene 还用在哪 → suggest、模糊/正则自动机、intersect</li>
+<li>更新怎么办 → 不可变，段级重建 + merge 归并</li>
 </ul>
-
 <p>这节是文档 1.2 的完整展开版，需要我合入面试文档（替换现有 FST 段落并追加追问链）吗？</p>
 
-        </article>
-      </div>
-    </div>
-  </main>
-
-  <!-- Right: Category Articles -->
-  <aside class="post-category-sidebar" role="navigation" aria-label="分类文章列表">
-    <div class="category-panel">
+  
+  <nav class="more-posts" aria-label="同专题阅读">
+    
+    
       
-      
-      <div class="category-sidebar-title">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-        检索
-      </div>
-      <ul class="category-article-list">
         
         
-        <li class="active">
-          <a href="/2026/10/26/%E6%90%9C%E7%B4%A2/%E6%96%87%E6%9C%AC%E6%A3%80%E7%B4%A2/" title="文本检索">
-            <span class="article-title">文本检索</span>
-            <span class="article-date">10-26</span>
-          </a>
-        </li>
+          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/FST5/">SQLite FTS5：从关键词到短语搜索 →</a>
         
-        <li class="">
-          <a href="/2026/10/25/%E6%90%9C%E7%B4%A2/%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/" title="排序算法">
-            <span class="article-title">排序算法</span>
-            <span class="article-date">10-25</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E6%8A%80%E8%83%BD%E5%8F%91%E7%8E%B0%E4%B8%8E%E6%A3%80%E7%B4%A2/" title="技能发现与检索">
-            <span class="article-title">技能发现与检索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E7%9F%AD%E8%AF%AD%E6%90%9C%E7%B4%A2/" title="短语搜索">
-            <span class="article-title">短语搜索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E8%AE%B0%E5%BF%86%E6%A3%80%E7%B4%A2/" title="记忆检索">
-            <span class="article-title">记忆检索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/FST5/" title="FST5">
-            <span class="article-title">FST5</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2/" title="向量检索">
-            <span class="article-title">向量检索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E5%9B%BE%E6%A3%80%E7%B4%A2/" title="图检索">
-            <span class="article-title">图检索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/08/21/agent/RAG/" title="RAG">
-            <span class="article-title">RAG</span>
-            <span class="article-date">08-21</span>
-          </a>
-        </li>
-        
-      </ul>
-      
-    </div>
-  </aside>
-</div>
-
-<!-- Theme Toggle Button -->
-<button type="button" class="theme-toggle" aria-label="Toggle Theme">
-  <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-  </svg>
-  <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="5"></circle>
-    <line x1="12" y1="1" x2="12" y2="3"></line>
-    <line x1="12" y1="21" x2="12" y2="23"></line>
-    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-    <line x1="1" y1="12" x2="3" y2="12"></line>
-    <line x1="21" y1="12" x2="23" y2="12"></line>
-    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-  </svg>
-</button>
-
-<!-- Back to Top Button -->
-<button type="button" class="back-to-top" aria-label="Back to Top">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="18 15 12 9 6 15"></polyline>
-  </svg>
-</button>
-
-
-    <!-- Site Footer -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-content">
-      <div class="footer-info">
-        <h4>xinfan9's blog</h4>
-        <p>Actually, less is more!</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/xinfan9/" target="_blank" title="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href="mailto:11411619@qq.com" title="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </a>
-        <a href="/feed.xml" title="RSS">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-        </a>
-      </div>
-      <div class="footer-copyright">
-        <p>&copy; 2026 xinfan9. Built with Jekyll.</p>
-      </div>
-    </div>
-  </div>
-</footer>
       
     
-    <!-- Global Buttons (for non-post pages) -->
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  </nav>
+</main>
+
     
   </body>
 </html>

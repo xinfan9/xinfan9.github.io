@@ -5,14 +5,11 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta http-equiv="Content-Language" content="zh-CN">
-	<title>RAG - xinfan9's blog</title>
+	<title>RAG 的索引与问答流程 - xinfan9's blog</title>
 
 	<link rel="icon" href="/styles/images/favicon.jpg">
 
 	<!-- Preconnect for CDN -->
-	
-	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	
 
 
@@ -22,25 +19,28 @@
 	</style>
 
 	
-	<link rel="prefetch" as="image" href="/styles/images/api/background.webp">
 
 	<!-- Clarity Blog Theme -->
-	<link rel="stylesheet" href="/assets/css/clarity-blog.css?v=1796369087">
+	<link rel="stylesheet" href="/assets/css/clarity.css?v=1797060210">
 
-	<!-- Prism.js Theme (non-blocking, only needed for code blocks) -->
 	
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" media="print" onload="this.media='all'" onerror="console.warn('Prism CSS load failed')">
+	<link rel="stylesheet" href="/assets/css/reader.css?v=1797060210">
 	
+	<link rel="stylesheet" href="/assets/css/figures.css?v=1797060210">
+	<script defer src="/assets/js/figures.js?v=1797060210"></script>
 	
+	<script defer src="/assets/js/reader.js?v=1797060210"></script>
+	
+
 	<link rel="canonical" href="https://xinfang.site/2026/08/21/agent/RAG/">
 	<link rel="alternate" type="application/rss+xml" title="xinfan9's blog" href="https://xinfang.site/feed.xml">
 	
-	<meta name="description" content="RAG（Retrieval-Augmented Generation）是一种结合了信息检索和文本生成的技术，在生成回答之前，系统去外部知识库检索相关内容，然后将检索到的信息作为上下文提供给大模型。
+	<meta name="description" content="把文档进入知识库和问题进入生成模型分成两条路径，可以分别定位资料缺失、召回不准和回答偏离证据的问题。
 ">
 
 	<!-- Open Graph for social sharing -->
-	<meta property="og:title" content="RAG">
-	<meta property="og:description" content="RAG（Retrieval-Augmented Generation）是一种结合了信息检索和文本生成的技术，在生成回答之前，系统去外部知识库检索相关内容，然后将检索到的信息作为上下文提供给大模型。
+	<meta property="og:title" content="RAG 的索引与问答流程">
+	<meta property="og:description" content="把文档进入知识库和问题进入生成模型分成两条路径，可以分别定位资料缺失、召回不准和回答偏离证据的问题。
 ">
 	<meta property="og:url" content="https://xinfang.site/2026/08/21/agent/RAG/">
 	<meta property="og:site_name" content="xinfan9's blog">
@@ -55,8 +55,8 @@
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="RAG">
-	<meta name="twitter:description" content="RAG（Retrieval-Augmented Generation）是一种结合了信息检索和文本生成的技术，在生成回答之前，系统去外部知识库检索相关内容，然后将检索到的信息作为上下文提供给大模型。
+	<meta name="twitter:title" content="RAG 的索引与问答流程">
+	<meta name="twitter:description" content="把文档进入知识库和问题进入生成模型分成两条路径，可以分别定位资料缺失、召回不准和回答偏离证据的问题。
 ">
 	<meta name="twitter:image" content="https://xinfang.site/styles/images/favicon.jpg">
 	
@@ -77,23 +77,10 @@
 		})();
 	</script>
 	
-	<!-- Prism.js only on post pages with code blocks -->
-	
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
-	
-
-	<!-- Mermaid.js for diagram rendering (conditional) -->
-	
-	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-	
-
-	<!-- MathJax for LaTeX rendering (conditional) -->
 	
 
 	<!-- Blog Interactive Features -->
-	<script src="/assets/js/blog.js?v=1796369087" defer></script>
-
+	
 	<!-- JSON-LD Structured Data -->
 	
 	<script type="application/ld+json">
@@ -101,7 +88,7 @@
 		"@context": "https://schema.org",
 		"@type": "BlogPosting",
 		"inLanguage": "zh-CN",
-		"headline": "RAG",
+		"headline": "RAG 的索引与问答流程",
 		"image": "https://xinfang.site/styles/images/favicon.jpg",
 		"datePublished": "2026-08-21T21:41:47+08:00",
 		"dateModified": "2026-08-21T21:41:47+08:00",
@@ -121,234 +108,177 @@
 			"@type": "WebPage",
 			"@id": "https://xinfang.site/2026/08/21/agent/RAG/"
 		},
-		"keywords": "检索",
-		"articleBody": "RAG（Retrieval-Augmented Generation）是一种结合了信息检索和文本生成的技术，在生成回答之前，系统去外部知识库检索相关内容，然后将检索到的信息作为上下文提供给大模型。\n",
-		"description": "RAG（Retrieval-Augmented Generation）是一种结合了信息检索和文本生成的技术，在生成回答之前，系统去外部知识库检索相关内容，然后将检索到的信息作为上下文提供给大模型。\n"
+		"keywords": "信息检索",
+		"articleBody": "把文档进入知识库和问题进入生成模型分成两条路径，可以分别定位资料缺失、召回不准和回答偏离证据的问题。\n",
+		"description": "把文档进入知识库和问题进入生成模型分成两条路径，可以分别定位资料缺失、召回不准和回答偏离证据的问题。\n"
 	}
 	</script>
 	
 </head>
 
-  <body class="index">
 
-    <!-- Reading Progress Bar -->
-<div class="reading-progress" id="reading-progress"></div>
+  <body class="reader-view">
 
-<!-- Page Background -->
-<div class="post-background"></div>
+    
+<main id="write" class="post-content" data-pdf="./article.pdf" data-figure="rag" data-site="/" data-category="信息检索" data-date="2026-08-21">
+  
+    <header class="paper-header"><h1 class="paper-title">RAG 的索引与问答流程</h1><nav aria-label="目录" class="paper-toc"><a href="#两条数据路径">两条数据路径</a><a href="#从用户请求到存储层">从用户请求到存储层</a><a href="#用三种问题检查回答">用三种问题检查回答</a></nav></header><p>把文档进入知识库和问题进入生成模型分成两条路径，可以分别定位资料缺失、召回不准和回答偏离证据的问题。</p>
+<div class="scroll-table demo-source"><table class="scenario-table">
+<thead>
+<tr>
+<th>场景 · 图书馆问答如何找到依据</th>
+<th>输入</th>
+<th>提取条件</th>
+<th>检索资料</th>
+<th>核对证据</th>
+<th>回答策略</th>
+<th>结果</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接命中</td>
+<td>总馆周六几点开门？</td>
+<td>总馆 · 周六</td>
+<td>周末时间表</td>
+<td>09:00–17:00</td>
+<td>引用原文</td>
+<td>09:00</td>
+<td>示例时间表明确列出周六开放时段，可以附上对应行。</td>
+</tr>
+<tr>
+<td>缺少条件</td>
+<td>周六几点开门？</td>
+<td>馆名缺失</td>
+<td>总馆与分馆</td>
+<td>时间不同</td>
+<td>追问地点</td>
+<td>需要澄清</td>
+<td>两条记录都相关，先确认读者想去哪一个馆。</td>
+</tr>
+<tr>
+<td>资料空缺</td>
+<td>元旦总馆开放吗？</td>
+<td>总馆 · 元旦</td>
+<td>仅常规安排</td>
+<td>无节日公告</td>
+<td>标明缺口</td>
+<td>无法确认</td>
+<td>常规开放时间无法证明节假日安排，需要获取当年的公告。</td>
+</tr>
+<tr>
+<td>版本冲突</td>
+<td>总馆周六几点闭馆？</td>
+<td>总馆 · 周六</td>
+<td>两版时间表</td>
+<td>18:00 与 17:00</td>
+<td>检查生效日</td>
+<td>17:00</td>
+<td>在这组示例里，新版已经生效，旧记录只用来说明变更。</td>
+</tr>
+</tbody>
+</table></div><div class="print-scenarios"><div><b>直接命中　·　09:00</b><div>总馆周六几点开门？  →  总馆 · 周六  →  周末时间表  →  09:00–17:00  →  引用原文</div>示例时间表明确列出周六开放时段，可以附上对应行。</div><div><b>缺少条件　·　需要澄清</b><div>周六几点开门？  →  馆名缺失  →  总馆与分馆  →  时间不同  →  追问地点</div>两条记录都相关，先确认读者想去哪一个馆。</div><div><b>资料空缺　·　无法确认</b><div>元旦总馆开放吗？  →  总馆 · 元旦  →  仅常规安排  →  无节日公告  →  标明缺口</div>常规开放时间无法证明节假日安排，需要获取当年的公告。</div><div><b>版本冲突　·　17:00</b><div>总馆周六几点闭馆？  →  总馆 · 周六  →  两版时间表  →  18:00 与 17:00  →  检查生效日</div>在这组示例里，新版已经生效，旧记录只用来说明变更。</div></div>
+<h2 id="两条数据路径">两条数据路径</h2>
+<p>检索增强生成（RAG）在回答之前先查找相关资料，再把证据交给语言模型。用下面三条虚构的开放记录分别测试建库和问答。假设查询日期是 2026 年 12 月，旧版已失效，节日安排另行公告。</p>
+<div class="scroll-table"><table>
+<thead>
+<tr>
+<th>馆藏记录</th>
+<th>周六开放时间</th>
+<th>版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总馆</td>
+<td>09:00–17:00</td>
+<td>现行</td>
+</tr>
+<tr>
+<td>分馆</td>
+<td>10:00–16:00</td>
+<td>现行</td>
+</tr>
+<tr>
+<td>总馆</td>
+<td>09:00–18:00</td>
+<td>旧版</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="建库时">建库时</h3>
+<ol>
+<li>导入文件，保留文档名称、更新时间和页码。</li>
+<li>按自然段或表格行切分，同时保留能解释这些片段的标题。</li>
+<li>建立可搜索的索引，记录每个片段来自哪里。</li>
+</ol>
+<h3 id="提问时">提问时</h3>
+<ol>
+<li>用问题检索相关片段，检查时间、地点和适用范围。</li>
+<li>将问题和证据一起放入模型上下文。</li>
+<li>生成有依据的回答，并附上可以回查的出处。</li>
+</ol>
+<p><img src="/post-images/%E6%A3%80%E7%B4%A2/2026-08-21-RAG.assets/image-20260813103401221.webp" alt="RAG 的索引与问答流程"></p>
+<h2 id="从用户请求到存储层">从用户请求到存储层</h2>
+<div class="md-diagram-panel"><div class="md-diagram-panel-preview mermaid" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 276 610.6875" style="max-width: 276px;" class="flowchart" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid-1797060260104"><style>#mermaid-1797060260104{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-1797060260104 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-1797060260104 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-1797060260104 .error-icon{fill:#552222;}#mermaid-1797060260104 .error-text{fill:#552222;stroke:#552222;}#mermaid-1797060260104 .edge-thickness-normal{stroke-width:1px;}#mermaid-1797060260104 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1797060260104 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1797060260104 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-1797060260104 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1797060260104 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1797060260104 .marker{fill:#333333;stroke:#333333;}#mermaid-1797060260104 .marker.cross{stroke:#333333;}#mermaid-1797060260104 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1797060260104 p{margin:0;}#mermaid-1797060260104 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#mermaid-1797060260104 .cluster-label text{fill:#333;}#mermaid-1797060260104 .cluster-label span{color:#333;}#mermaid-1797060260104 .cluster-label span p{background-color:transparent;}#mermaid-1797060260104 .label text,#mermaid-1797060260104 span{fill:#333;color:#333;}#mermaid-1797060260104 .node rect,#mermaid-1797060260104 .node circle,#mermaid-1797060260104 .node ellipse,#mermaid-1797060260104 .node polygon,#mermaid-1797060260104 .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#mermaid-1797060260104 .rough-node .label text,#mermaid-1797060260104 .node .label text,#mermaid-1797060260104 .image-shape .label,#mermaid-1797060260104 .icon-shape .label{text-anchor:middle;}#mermaid-1797060260104 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-1797060260104 .rough-node .label,#mermaid-1797060260104 .node .label,#mermaid-1797060260104 .image-shape .label,#mermaid-1797060260104 .icon-shape .label{text-align:center;}#mermaid-1797060260104 .node.clickable{cursor:pointer;}#mermaid-1797060260104 .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#mermaid-1797060260104 .arrowheadPath{fill:#333333;}#mermaid-1797060260104 .edgePath .path{stroke:#333333;stroke-width:2.0px;}#mermaid-1797060260104 .flowchart-link{stroke:#333333;fill:none;}#mermaid-1797060260104 .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#mermaid-1797060260104 .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#mermaid-1797060260104 .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#mermaid-1797060260104 .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#mermaid-1797060260104 .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#mermaid-1797060260104 .cluster text{fill:#333;}#mermaid-1797060260104 .cluster span{color:#333;}#mermaid-1797060260104 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1797060260104 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#mermaid-1797060260104 rect.text{fill:none;stroke-width:0;}#mermaid-1797060260104 .icon-shape,#mermaid-1797060260104 .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#mermaid-1797060260104 .icon-shape p,#mermaid-1797060260104 .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#mermaid-1797060260104 .icon-shape rect,#mermaid-1797060260104 .image-shape rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#mermaid-1797060260104 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-1797060260104 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-1797060260104 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid-1797060260104_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid-1797060260104_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid-1797060260104_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid-1797060260104_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid-1797060260104_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid-1797060260104_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid-1797060260104_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M138,65.188L138,69.354C138,73.521,138,81.854,138,89.521C138,97.188,138,104.188,138,107.688L138,111.188"></path><path marker-end="url(#mermaid-1797060260104_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_0" d="M138,199.563L138,203.729C138,207.896,138,216.229,138,223.896C138,231.563,138,238.563,138,242.063L138,245.563"></path><path marker-end="url(#mermaid-1797060260104_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_0" d="M138,333.938L138,338.104C138,342.271,138,350.604,138,358.271C138,365.938,138,372.938,138,376.438L138,379.938"></path><path marker-end="url(#mermaid-1797060260104_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_0" d="M138,468.313L138,472.479C138,476.646,138,484.979,138,492.646C138,500.313,138,507.313,138,510.813L138,514.313"></path></g><g class="edgeLabels"><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g></g><g class="nodes"><g transform="translate(138, 36.59375)" id="flowchart-A-0" class="node default"><rect height="57.1875" width="252.09375" y="-28.59375" x="-126.046875" style="" class="basic label-container"></rect><g transform="translate(-96.046875, -13.59375)" style="" class="label"><rect></rect><foreignObject height="27.1875" width="192.09375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>用户层: RAGTool 统一接口</p></span></div></foreignObject></g></g><g transform="translate(138, 157.375)" id="flowchart-B-1" class="node default"><rect height="84.375" width="260" y="-42.1875" x="-130" style="" class="basic label-container"></rect><g transform="translate(-100, -27.1875)" style="" class="label"><rect></rect><foreignObject height="54.375" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>应用层: 智能问答、搜索、管理</p></span></div></foreignObject></g></g><g transform="translate(138, 291.75)" id="flowchart-C-3" class="node default"><rect height="84.375" width="260" y="-42.1875" x="-130" style="" class="basic label-container"></rect><g transform="translate(-100, -27.1875)" style="" class="label"><rect></rect><foreignObject height="54.375" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>处理层: 文档解析、分块、向量化</p></span></div></foreignObject></g></g><g transform="translate(138, 426.125)" id="flowchart-D-5" class="node default"><rect height="84.375" width="260" y="-42.1875" x="-130" style="" class="basic label-container"></rect><g transform="translate(-100, -27.1875)" style="" class="label"><rect></rect><foreignObject height="54.375" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>存储层: 向量数据库、文档存储</p></span></div></foreignObject></g></g><g transform="translate(138, 560.5)" id="flowchart-E-7" class="node default"><rect height="84.375" width="260" y="-42.1875" x="-130" style="" class="basic label-container"></rect><g transform="translate(-100, -27.1875)" style="" class="label"><rect></rect><foreignObject height="54.375" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>基础层: 嵌入模型、LLM、数据库</p></span></div></foreignObject></g></g></g></g></g></svg></div></div><h2 id="用三种问题检查回答">用三种问题检查回答</h2>
+<div class="scroll-table"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先检查哪里</th>
+<th>验证方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完全找不到资料</td>
+<td>文档导入与切分</td>
+<td>查看时间表中的目标行是否进入索引</td>
+</tr>
+<tr>
+<td>引用了错误的时间</td>
+<td>召回和排序</td>
+<td>对照返回片段中的星期和馆名</td>
+</tr>
+<tr>
+<td>引用正确，答案错误</td>
+<td>生成与核对</td>
+<td>检查回答中的时间是否能在原文逐项找到</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，“周六开放”不能直接推出“节假日开放”。如果资料没有覆盖问题中的日期，就把这个缺口明确告诉读者。</p>
 
-<div class="post-layout">
-  <!-- Left: TOC -->
-  <aside class="post-toc-sidebar" id="post-toc-sidebar" role="navigation" aria-label="文章目录">
-    <div class="toc-panel">
-      <div class="toc-title">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
-        目录
-      </div>
-      <ul class="toc-list" id="toc-list"></ul>
-    </div>
-  </aside>
-
-  <!-- Center: Article -->
-  <main class="post-main">
-    <div class="panel docs-content">
-      <div class="wrapper">
-        <header class="post-header" role="banner">
-          <a href="https://xinfang.site/" class="back-home-link">
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            返回主页
-          </a>
-          <h1 class="post-title">RAG</h1>
-          <div class="post-meta-info">
-            <time class="meta-item meta-date" datetime="2026-08-21T21:41:47+08:00">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              2026-08-21
-            </time>
-            
-            <time class="meta-item meta-update" datetime="2026-08-21T21:41:47+08:00">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 2.2"/></svg>
-              2026-08-21
-            </time>
-            
-            <span class="meta-item meta-author">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-              xinfan9
-            </span>
-            
-            <span class="meta-item meta-words">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-              26 字
-            </span>
-            
-            <span class="meta-item meta-reading">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              约 1 分钟
-            </span>
-          </div>
-        </header>
-        <article class="post-content" role="article">
-          <p>RAG（<code>Retrieval-Augmented Generation</code>）是一种结合了信息检索和文本生成的技术，在生成回答之前，系统去外部知识库检索相关内容，然后将检索到的信息作为上下文提供给大模型。</p>
-
-<p>它的基本工作流程为：</p>
-
-<ul>
-  <li>数据处理流程：系统通过数据提取、文本分割、向量化将外部知识整合成知识库。</li>
-  <li>查询与生成流程：系统响应用户提问，从数据库中检索相关信息，注入prompt，生成答案。</li>
-</ul>
-
-<p><img src="/post-images/检索/2026-08-21-RAG.assets/image-20260813103401221.webp" alt="image-20260813103401221" /></p>
-
-<h1 id="rag的核心架构">RAG的核心架构</h1>
-
-<pre><code class="language-mermaid">flowchart TD
-    A["用户层: RAGTool 统一接口"] --&gt; B["应用层: 智能问答、搜索、管理"]
-    B --&gt; C["处理层: 文档解析、分块、向量化"]
-    C --&gt; D["存储层: 向量数据库、文档存储"]
-    D --&gt; E["基础层: 嵌入模型、LLM、数据库"]
-
-</code></pre>
-
-
-        </article>
-      </div>
-    </div>
-  </main>
-
-  <!-- Right: Category Articles -->
-  <aside class="post-category-sidebar" role="navigation" aria-label="分类文章列表">
-    <div class="category-panel">
-      
-      
-      <div class="category-sidebar-title">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-        检索
-      </div>
-      <ul class="category-article-list">
-        
-        
-        <li class="">
-          <a href="/2026/10/26/%E6%90%9C%E7%B4%A2/%E6%96%87%E6%9C%AC%E6%A3%80%E7%B4%A2/" title="文本检索">
-            <span class="article-title">文本检索</span>
-            <span class="article-date">10-26</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/25/%E6%90%9C%E7%B4%A2/%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/" title="排序算法">
-            <span class="article-title">排序算法</span>
-            <span class="article-date">10-25</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E6%8A%80%E8%83%BD%E5%8F%91%E7%8E%B0%E4%B8%8E%E6%A3%80%E7%B4%A2/" title="技能发现与检索">
-            <span class="article-title">技能发现与检索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E7%9F%AD%E8%AF%AD%E6%90%9C%E7%B4%A2/" title="短语搜索">
-            <span class="article-title">短语搜索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E8%AE%B0%E5%BF%86%E6%A3%80%E7%B4%A2/" title="记忆检索">
-            <span class="article-title">记忆检索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/FST5/" title="FST5">
-            <span class="article-title">FST5</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2/" title="向量检索">
-            <span class="article-title">向量检索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="">
-          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E5%9B%BE%E6%A3%80%E7%B4%A2/" title="图检索">
-            <span class="article-title">图检索</span>
-            <span class="article-date">10-22</span>
-          </a>
-        </li>
-        
-        <li class="active">
-          <a href="/2026/08/21/agent/RAG/" title="RAG">
-            <span class="article-title">RAG</span>
-            <span class="article-date">08-21</span>
-          </a>
-        </li>
-        
-      </ul>
-      
-    </div>
-  </aside>
-</div>
-
-<!-- Theme Toggle Button -->
-<button type="button" class="theme-toggle" aria-label="Toggle Theme">
-  <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-  </svg>
-  <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="5"></circle>
-    <line x1="12" y1="1" x2="12" y2="3"></line>
-    <line x1="12" y1="21" x2="12" y2="23"></line>
-    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-    <line x1="1" y1="12" x2="3" y2="12"></line>
-    <line x1="21" y1="12" x2="23" y2="12"></line>
-    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-  </svg>
-</button>
-
-<!-- Back to Top Button -->
-<button type="button" class="back-to-top" aria-label="Back to Top">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="18 15 12 9 6 15"></polyline>
-  </svg>
-</button>
-
-
-    <!-- Site Footer -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-content">
-      <div class="footer-info">
-        <h4>xinfan9's blog</h4>
-        <p>Actually, less is more!</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/xinfan9/" target="_blank" title="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href="mailto:11411619@qq.com" title="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </a>
-        <a href="/feed.xml" title="RSS">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-        </a>
-      </div>
-      <div class="footer-copyright">
-        <p>&copy; 2026 xinfan9. Built with Jekyll.</p>
-      </div>
-    </div>
-  </div>
-</footer>
+  
+  <nav class="more-posts" aria-label="同专题阅读">
+    
+    
       
     
-    <!-- Global Buttons (for non-post pages) -->
+      
+    
+      
+    
+      
+    
+      
+        
+          
+          <a href="/2026/10/25/%E6%90%9C%E7%B4%A2/%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/">← 用 RRF 融合多路检索结果</a>
+        
+        
+          <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E6%8A%80%E8%83%BD%E5%8F%91%E7%8E%B0%E4%B8%8E%E6%A3%80%E7%B4%A2/">技能发现：关键词、语义与图关系 →</a>
+        
+      
+    
+      
+    
+      
+    
+  </nav>
+</main>
+
     
   </body>
 </html>
