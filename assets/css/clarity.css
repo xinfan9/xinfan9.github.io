@@ -32,6 +32,8 @@
   --item-hover-bg-color:#edf2f8;
   --select-text-bg-color:#cfe5ff;
   --monospace:var(--font-mono);
+  --mermaid-theme:default;
+  --mermaid-flowchart-curve:basis;
   --radius-sm:6px;
   --radius-md:8px;
   --radius-lg:12px;
@@ -149,8 +151,39 @@ body {
 }
 #write img { max-width:100%; height:auto; border-radius:3px; }
 #write .md-math-block { margin:1em 0; padding:.5em 0; }
-#write .md-diagram-panel-preview { background:white; color:#182437; border:1px solid var(--border-light); border-radius:7px; text-align:center; }
+#write .md-diagram-panel-preview { background:white; color:#182437; text-align:center; border-radius:6px; }
 #write .md-diagram-panel-preview svg { max-width:100%; }
+/* Mermaid keeps its own geometry and authored classDef / style overrides.
+   The same flowchart selectors work in Typora, exported SVG and the viewer. */
+#write svg[aria-roledescription^="flowchart"] {
+  --chart-line:#394358;
+  --chart-ink:#17243a;
+  --chart-group:#f7f9fc;
+  font-family:var(--font-sans);
+}
+#write svg[aria-roledescription^="flowchart"] .cluster > rect {
+  fill:var(--chart-group); stroke:#66748b; stroke-width:1.35px;
+}
+#write svg[aria-roledescription^="flowchart"] .node > :is(rect,polygon,path,circle,ellipse) {
+  fill:var(--chart-fill,#fff); stroke:var(--chart-line); stroke-width:1.45px;
+}
+#write svg[aria-roledescription^="flowchart"] .node.input { --chart-fill:#e5f1ff; }
+#write svg[aria-roledescription^="flowchart"] .node.process { --chart-fill:#fff3dc; }
+#write svg[aria-roledescription^="flowchart"] .node.search { --chart-fill:#f3eafd; }
+#write svg[aria-roledescription^="flowchart"] .node.rank { --chart-fill:#e9ecff; }
+#write svg[aria-roledescription^="flowchart"] .node.store { --chart-fill:#fce7ed; }
+#write svg[aria-roledescription^="flowchart"] .node.result { --chart-fill:#e7f6ec; }
+#write svg[aria-roledescription^="flowchart"] :is(text,tspan,.nodeLabel,.edgeLabel,.cluster-label) {
+  color:var(--chart-ink); fill:var(--chart-ink);
+}
+#write svg[aria-roledescription^="flowchart"] .cluster-label { font-weight:600; }
+#write svg[aria-roledescription^="flowchart"] .flowchart-link { stroke:var(--chart-line); stroke-width:1.5px; }
+#write svg[aria-roledescription^="flowchart"] marker path { fill:var(--chart-line); stroke:var(--chart-line); }
+#write svg[aria-roledescription^="flowchart"] .edgeLabel :is(rect,span,p) { fill:white; background:white; opacity:1; }
+#write svg[aria-roledescription^="flowchart"] .edgeLabel text {
+  paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round;
+}
+#write svg[aria-roledescription^="flowchart"] foreignObject p { margin:0; line-height:inherit; }
 #write .md-toc { margin:1.25em 0; padding:0 1em; border-left:2px solid var(--border-color); }
 #write .footnotes { margin-top:2em; border-top:1px solid var(--border-color); font-size:.9em; }
 #write .md-tag { color:var(--text-muted); }
@@ -172,6 +205,9 @@ body {
   #write table :is(th,td) { padding:.45em .55em; }
 }
 @media print {
+  #write .diagram-reference { display:none; }
+  #write .md-diagram-panel { break-inside:avoid; }
+  #write .md-diagram-panel-preview > svg { max-height:218mm; height:auto; }
   html { font-size:14px; }
   body { background:white; color:#222; }
   #write { max-width:none; padding:0; }

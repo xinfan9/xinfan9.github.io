@@ -197,7 +197,7 @@
   dialog.setAttribute('aria-label','放大图片');
   dialog.addEventListener('click',() => dialog.close());
   document.body.append(dialog);
-  for (const img of root.querySelectorAll('img,.mermaid > svg')) {
+  for (const img of root.querySelectorAll('img')) {
     img.tabIndex = 0;
     img.setAttribute('role','button');
     img.setAttribute('aria-label','放大查看 ' + (img.alt || '图表'));
@@ -212,6 +212,70 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoom(); }
     });
   }
+  // Keep the original SVG and its IDs together, including arrows and clip paths.
+  // Delegate events so charts rendered later in a plain Jekyll preview work too.
+  function showDiagram(svg, event) {
+    const box = svg.viewBox.baseVal;
+    if (!box?.width || !box.height) return;
+    const rect = svg.getBoundingClientRect();
+    const tapped = event.type === 'click' && event.detail > 0;
+    const x = tapped ? (event.clientX - rect.left) / rect.width : 0.5;
+    const y = tapped ? (event.clientY - rect.top) / rect.height : 0;
+    const viewer = el('dialog','diagram-view');
+    viewer.setAttribute('aria-label','查看 Mermaid 图表');
+    const toolbar = el('div','diagram-tools');
+    const canvas = el('div','diagram-canvas');
+    canvas.tabIndex = 0;
+    const size = el('output');
+    const less = button('−', () => resize(scale / 1.25));
+    const more = button('+', () => resize(scale * 1.25));
+    less.setAttribute('aria-label','缩小图表');
+    more.setAttribute('aria-label','放大图表');
+    const fit = () => Math.min(canvas.clientWidth / box.width, canvas.clientHeight / box.height);
+    toolbar.append(less, size, more, button('适应窗口', () => resize(fit())), button('关闭', () => viewer.close()));
+    const spacer = el('div');
+    spacer.style.height = rect.height + 'px';
+    svg.replaceWith(spacer);
+    canvas.append(svg);
+    viewer.append(toolbar, canvas);
+    root.append(viewer);
+    let scale = 1;
+    function resize(next) {
+      const x = (canvas.scrollLeft + canvas.clientWidth / 2) / canvas.scrollWidth;
+      const y = (canvas.scrollTop + canvas.clientHeight / 2) / canvas.scrollHeight;
+      scale = Math.min(4, Math.max(Math.min(fit(), 0.25), next));
+      canvas.style.setProperty('--diagram-width', (box.width * scale) + 'px');
+      size.textContent = Math.round(scale * 100) + '%';
+      less.disabled = scale <= Math.min(fit(), 0.25);
+      more.disabled = scale >= 4;
+      canvas.scrollLeft = x * canvas.scrollWidth - canvas.clientWidth / 2;
+      canvas.scrollTop = y * canvas.scrollHeight - canvas.clientHeight / 2;
+    }
+    function restore() {
+      if (!viewer.isConnected) return;
+      window.removeEventListener('beforeprint', restore);
+      spacer.replaceWith(svg);
+      viewer.remove();
+      svg.focus({preventScroll:true});
+    }
+    viewer.addEventListener('close',restore);
+    viewer.addEventListener('click',e => { if (e.target === viewer) viewer.close(); });
+    window.addEventListener('beforeprint',restore);
+    viewer.showModal();
+    resize(1);
+    canvas.scrollTo(x * canvas.scrollWidth - canvas.clientWidth / 2, y * canvas.scrollHeight - canvas.clientHeight / 2);
+    canvas.focus();
+  }
+  function openChart(e) {
+    const svg = e.target.closest('.mermaid > svg');
+    if (!svg || e.target.closest('a')) return;
+    e.preventDefault();
+    showDiagram(svg,e);
+  }
+  root.addEventListener('click',openChart);
+  root.addEventListener('keydown',e => {
+    if (e.key === 'Enter' || e.key === ' ') openChart(e);
+  });
   window.addEventListener('beforeprint', () => {
     for (const item of root.querySelectorAll('details:not([open])')) {
       item.dataset.printOpened = '1';
@@ -230,7 +294,7 @@
 
   root.querySelectorAll('pre > code').forEach((code, index) => {
     const pre = code.parentElement;
-    if (pre.closest('.code-frame') || code.classList.contains('language-mermaid')) return;
+    if (pre.closest('.code-frame') || code.matches('.language-mermaid, pre.language-mermaid > code')) return;
     const language = [...code.classList].find(c => c.startsWith('language-'))?.slice(9) || 'text';
     const frame = document.createElement('div');
     frame.className = 'code-frame';

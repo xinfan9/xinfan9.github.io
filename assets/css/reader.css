@@ -100,7 +100,37 @@ html:not([data-theme="dark"]) .read-actions button:first-of-type svg:last-child 
 .reader-view #write .md-diagram-panel { margin:1.5em 0; }
 .reader-view #write .mermaid svg { cursor:zoom-in; }
 .reader-view #write .md-diagram-panel-preview { padding:12px; overflow:auto; }
-.reader-view #write .md-diagram-panel-preview svg { max-height:70vh; }
+@media screen and (max-width:680px) {
+  .reader-view #write .mermaid { padding:8px 0; }
+  .reader-view #write .mermaid:has(> svg)::after {
+    content:"点按图中任意位置放大"; display:block; margin-top:8px; font-size:12px; color:#526680;
+  }
+}
+.reader-view #write .diagram-reference summary { cursor:pointer; font-size:.9em; color:var(--text-secondary); }
+.diagram-view {
+  width:min(96vw,1440px); height:92vh; height:92dvh; max-width:96vw; max-height:96vh;
+  padding:0; border:0; border-radius:10px; background:white; color:#19283b; color-scheme:light;
+}
+.diagram-view[open] { display:flex; flex-direction:column; }
+.diagram-view::backdrop { background:#0d1117cc; }
+.diagram-tools {
+  display:flex; align-items:center; gap:4px; padding:7px; background:#f8fafc;
+  border-bottom:1px solid #e2e8f0; font:14px/1.5 var(--font-sans);
+}
+.diagram-tools button {
+  font:inherit; border:0; border-radius:5px; background:transparent; color:inherit;
+  min-width:36px; min-height:36px; cursor:pointer;
+}
+.diagram-tools button[aria-label] { font-size:20px; }
+.diagram-tools button:last-child { margin-left:auto; }
+.diagram-tools button:hover { background:#e5effb; }
+.diagram-tools button:disabled { opacity:.4; }
+.diagram-tools output { font:13px var(--font-mono); width:4em; text-align:center; }
+.diagram-canvas { flex:1; overflow:auto; overscroll-behavior:contain; display:flex; }
+.diagram-canvas svg {
+  width:var(--diagram-width); height:auto; flex:none; margin:auto; align-self:flex-start;
+  max-width:none !important; max-height:none !important;
+}
 .reader-view #write .md-inline-math { padding:0; }
 .reader-view .md-inline-math mjx-container { display:inline-block; max-width:100%; overflow-x:auto; vertical-align:middle; }
 .reader-view .md-inline-math mjx-container svg { max-width:none; }
