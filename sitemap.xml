@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://xinfang.site/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -615,7 +615,7 @@
   
   <url>
     <loc>https://xinfang.site/library/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -624,7 +624,7 @@
   
   <url>
     <loc>https://xinfang.site/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -635,7 +635,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/02/21/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%BD%92%E7%BA%B3%E5%81%8F%E5%A5%BD/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -644,7 +644,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/02/26/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%80%A7%E8%83%BD%E5%BA%A6%E9%87%8F/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -653,7 +653,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/02/24/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E7%BB%8F%E9%AA%8C%E8%AF%AF%E5%B7%AE%E4%B8%8E%E8%BF%87%E6%8B%9F%E5%90%88/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -662,7 +662,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/02/22/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%9F%BA%E6%9C%AC%E6%9C%AF%E8%AF%AD/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -671,7 +671,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/03/19/celery/Celery%E4%BB%8B%E7%BB%8D/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -680,7 +680,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/03/20/celery/Backends%E5%92%8CBrokers/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -689,7 +689,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/03/21/celery/RabbitMQ/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -698,7 +698,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/03/22/celery/Redis/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -707,7 +707,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/03/23/celery/SQS/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -716,7 +716,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/03/24/celery/Kafka/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -725,7 +725,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/03/25/celery/Google-Pub%E5%92%8CSub/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -734,7 +734,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/03/18/celery/%E7%89%88%E6%9D%83/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -743,7 +743,7 @@
   
   <url>
     <loc>https://xinfang.site/2025/11/18/%E7%90%86%E8%B4%A2/%E7%AC%91%E5%82%B2%E7%89%9B%E7%86%8A/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -752,7 +752,7 @@
   
   <url>
     <loc>https://xinfang.site/2026/04/02/%E5%B0%8F%E5%B7%A5%E5%85%B7/OpenClaw/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -761,7 +761,7 @@
   
   <url>
     <loc>https://xinfang.site/2026/08/21/agent/Agent-RL/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -770,7 +770,7 @@
   
   <url>
     <loc>https://xinfang.site/2026/10/22/%E6%90%9C%E7%B4%A2/%E7%9F%AD%E8%AF%AD%E6%90%9C%E7%B4%A2/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -779,7 +779,7 @@
   
   <url>
     <loc>https://xinfang.site/2026/10/22/%E6%90%9C%E7%B4%A2/%E5%9B%BE%E6%A3%80%E7%B4%A2/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -788,7 +788,7 @@
   
   <url>
     <loc>https://xinfang.site/2026/10/15/%E5%B0%8F%E5%B7%A5%E5%85%B7/AI-coding/</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -797,7 +797,7 @@
   
   <url>
     <loc>https://xinfang.site/redirects.json</loc>
-    <lastmod>2026-12-14T18:06:32+08:00</lastmod>
+    <lastmod>2026-12-14T18:38:13+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

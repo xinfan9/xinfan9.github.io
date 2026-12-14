@@ -2,26 +2,27 @@ const W=1672, H=941;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 // x, y, hit width, hit height, magnification, action, label
 const objects=[
-  [625,170,625,227,1.95,'ocean','水族窗 · 看鲸鱼'],
+  [625,170,625,227,1.95,'ocean','水族窗 · 看鱼群'],
   [154,185,246,119,2.4,'light','台灯 · 切换灯光'],
   [785,768,0,0,2.45,'saved'],
   [190,425,0,0,1.65,'settings'],
   [229,384,344,214,2.16,'projects','电脑 · 我的项目'],
-  [231,708,381,146,2.2,'search','键盘 · 搜索项目和笔记'],
-  [556,579,146,116,3.22,'contact','电话 · 联系我'],
+  [617,633,381,146,2.2,'search','键盘 · 搜索项目和笔记'],
+  [172,590,127,95,3.22,'contact','电话 · 联系我'],
   [625,413,82,154,3.1,'timer','沙漏 · 番茄钟与秒表'],
   [522,436,113,108,3.3,'calendar','台历 · 查看日历'],
-  [258,581,146,64,3.4,'clock','电子钟 · 查看日历'],
+  [311,580,144,63,3.4,'clock','电子钟 · 查看日历'],
   [522,436,0,0,2.8,'archive'],
   [795,432,162,116,3.65,'tracks','收音机 · 海底电台'],
   [1119,380,0,0,2.05,'profile'],
-  [809,770,245,155,3.3,'library','翻开书本 · 知识库']
+  [1180,336,213,184,1.12,'gesture','耳机 · 切换陪伴动作 (R)'],
+  [776,754,346,120,3.3,'library','翻开书本 · 知识库']
 ];
 
 export function camera(reduced, busy, hint) {
   const stage=document.querySelector('#stage'), world=document.querySelector('#world');
   const back=document.querySelector('#return');
-  const sea=world.querySelector('.sea');
+  const sea=world.querySelector('#aquatic');
   const group=document.querySelector('#objects');
   const smallClock=document.querySelector('.clock');
   const [clockX,,clockWidth]=objects.find(o=>o[5]==='clock');
@@ -49,7 +50,7 @@ export function camera(reduced, busy, hint) {
     fit=Math.max(width/W,height/H)*1.014;
     // Keep the keyboard and the reader together on tablet and desktop screens.
     if(ratio>=1.1) fit=Math.min(fit,width/1320);
-    const x=ratio>=1.1 ? Math.min(W/2,12+width/(2*fit)) : W/2+clamp(1.5-ratio,0,1)*208;
+    const x=ratio>=1.1 ? Math.min(W/2,12+width/(2*fit)) : W/2+clamp(1.5-ratio,0,1)*111;
     home=normalize({x,y:Math.max(H/2,839-height/(2*fit)),z:1});
     if(!target || target.z===1) current=target=home;
     else current=target=normalize(target);
@@ -86,7 +87,7 @@ export function camera(reduced, busy, hint) {
       const z=clamp(Math.min(width/925,height/570)/fit,1.05,1.65);
       go({x:0,y:542,z});
     }
-    if(name==='ocean') go({x:651,y:180,z:width/height<1?1.64:2.23});
+    if(name==='ocean') go({x:615,y:180,z:width/height<1?1.36:2.23});
   }
   function focus(name) {
     resetHover();
@@ -94,7 +95,8 @@ export function camera(reduced, busy, hint) {
     // Give the full width of the TKL board to the left of the search dialog.
     if(name==='search' && width>820) {
       const available=width*.94-parseFloat(getComputedStyle(document.querySelector('#panel')).width);
-      go({x:0,y,z:Math.min(zoom,(available-20)/(fit*436))},810);
+      const z=Math.min(zoom,(available-28)/(fit*410));
+      go({x:x+(width-available)/(2*fit*z),y,z},810);
       return;
     }
     const z=Math.min(zoom,Math.max(1.55,zoom*width/height*.73));
@@ -117,7 +119,7 @@ export function camera(reduced, busy, hint) {
       hoverTimer=setTimeout(()=>{
         if(!el.matches(':hover')||pointers.size||busy()) return;
         hint(el);
-        if(reduced()||act==='ocean'||act==='light') return;
+        if(reduced()||act==='gesture'||act==='ocean'||act==='light') return;
         hover=target;
         go({x:target.x+(x-target.x)*.052,y:target.y+(y-target.y)*.052,z:target.z*1.055},420);
         back.hidden=hover.z<=1.02;

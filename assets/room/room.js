@@ -1,9 +1,10 @@
-import {camera} from './camera.js';
+import {camera} from './camera.js?v=reef1';
 import {library} from './library.js';
-import {aquarium} from './aquarium.js';
+import {aquarium} from './aquarium.js?v=reef1';
 import {deskCalendar} from './calendar.js';
-import {deskKeyboard} from './keyboard.js';
-import {player, clock} from './sound.js';
+import {companion} from './companion.js?v=reef1';
+import {deskKeyboard} from './keyboard.js?v=reef1';
+import {player, clock} from './sound.js?v=reef1';
 
 const $ = s=>document.querySelector(s);
 const body=document.body, panel=$('#panel'), views=$('#views'), hintBox=$('#hint');
@@ -37,7 +38,8 @@ function settings() {
   if(reduced()) rails.pauseAnimations();
   else rails.unpauseAnimations();
   animateScene?.(!reduced());
-  animateKeys(!reduced());
+  keyboard.enable(!reduced());
+  reader.enable(!reduced());
   const lamp=$('.object[data-act=light]');
   lamp.setAttribute('aria-label',night.checked?'台灯 · 调亮书房':'台灯 · 调暗书房');
   lamp.setAttribute('aria-pressed',night.checked);
@@ -62,10 +64,11 @@ function hint(el) {
   hintBox.style.top=Math.max(6,Math.min(innerHeight-h-6,y))+'px';
 }
 const cam=camera(reduced,busy,hint);
-const animateKeys=deskKeyboard(busy);
+const keyboard=deskKeyboard(busy);
+const reader=companion(keyboard,busy);
 const books=library({get,set,notice,open});
 const sound=player({notice,get,set});
-const timer=clock({notice,get,set});
+const timer=clock({notice,get,set,onPhase:reader.phase});
 const showCalendar=deskCalendar();
 const headings={library:'知识库',projects:'我的项目',search:'搜索项目和笔记',archive:'文章归档',saved:'我的收藏',profile:'关于我',timer:'沙漏计时',calendar:'日历',settings:'书房设置',tracks:'海底电台',contact:'联系我'};
 function menu(show) {
@@ -128,7 +131,7 @@ function hide(){
   hint();
 }
 const actions={
-  ...sound, ...timer, ...books, close, hide,
+  ...sound, ...timer, ...books, close, hide, gesture:reader.next,
   views:()=>menu(views.hidden),
   clock:()=>open('calendar'),
   home:()=>cam.view('home'),desk:()=>cam.view('desk'),ocean:()=>cam.view('ocean'),
@@ -187,11 +190,11 @@ document.addEventListener('keydown',e=>{
     if(active==='library'&&k==='/') {e.preventDefault(); act('search')}
     return;
   }
-  const name={'1':'home','2':'desk','3':'ocean',m:'play',h:'hide',t:'timer',c:'calendar',p:'projects',b:'library','/':'search'}[k];
+  const name={'1':'home','2':'desk','3':'ocean',m:'play',r:'gesture',h:'hide',t:'timer',c:'calendar',p:'projects',b:'library','/':'search'}[k];
   if(name && !e.repeat) {e.preventDefault(); act(name)}
   else cam.move(({arrowleft:'a',arrowright:'d',arrowup:'w',arrowdown:'s'})[k]||k);
 });
-try {animateScene=aquarium($('#aquatic'))} catch {motion.checked=true; motion.disabled=true}
+animateScene=aquarium($('#aquatic'));
 settings();
 body.classList.add('ready');
 books.hashPage();
