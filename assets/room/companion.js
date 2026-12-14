@@ -13,10 +13,15 @@ function offset([x,y],dx,dy,angle=0) {
   return [x+dx*cos(angle)-dy*sin(angle),y+dx*sin(angle)+dy*cos(angle)];
 }
 
+const sheet=new Image();
+sheet.src=new URL('gestures.webp',import.meta.url).href;
+const loaded=()=>sheet.complete&&sheet.naturalWidth>0;
+
 function illustrator(canvas) {
-  const ratio=Math.min(devicePixelRatio,1.6);
+  const ratio=Math.min(Math.max(devicePixelRatio,1.25),1.6);
   canvas.width=1100*ratio; canvas.height=700*ratio;
   const c=canvas.getContext('2d');
+  c.imageSmoothingQuality='high';
   c.scale(ratio,ratio);
   c.translate(-300,-180);
   c.lineCap=c.lineJoin='round';
@@ -76,144 +81,42 @@ function illustrator(canvas) {
     }
     c.restore();
   }
-  // Coordinates in the hand plane, measured from the cuff towards the fingers.
-  // Each row follows one digit from the knuckle through the two joints to the pad.
-  // The left hand shows its back, the right hand is seen from its thumb side.
-  const poses={
-    trace:[
-      [68,-14, 96,-17, 112,-15, 126,-14],
-      [68,-3, 91,-5, 108,2, 119,3],
-      [62,6, 81,7, 95,15, 105,16],
-      [51,14, 67,16, 77,23, 86,25],
-      [31,-10, 52,-18, 68,-20, 80,-21]
-    ],
-    rest:[
-      [55,-16, 78,-19, 90,-17, 99,-15],
-      [63,-8, 91,-10, 106,-5, 115,-4],
-      [68,2, 96,1, 112,7, 123,7],
-      [65,11, 90,12, 104,18, 116,19],
-      [19,8, 40,19, 60,28, 75,30]
-    ],
-    pinch:[
-      [63,-17, 91,-14, 103,2, 107,17],
-      [59,-5, 86,0, 94,13, 94,24],
-      [54,6, 74,11, 80,23, 79,31],
-      [44,14, 59,20, 63,29, 61,36],
-      [31,-4, 60,10, 84,19, 101,23]
-    ],
-    phones:[
-      [56,-16, 76,-17, 84,-11, 87,-5],
-      [65,-5, 92,-6, 105,2, 110,11],
-      [69,7, 99,9, 114,20, 119,31],
-      [66,19, 91,25, 103,37, 105,46],
-      [28,11, 47,34, 59,48, 73,58]
-    ],
-    leftKeys:[
-      [64,-19, 94,-17, 109,-4, 115,11],
-      [61,-7, 89,-3, 100,11, 102,22],
-      [53,4, 77,8, 87,20, 89,29],
-      [42,11, 60,17, 68,28, 69,35],
-      [24,-10, 45,-18, 65,-17, 81,-14]
-    ],
-    rightKeys:[
-      [46,-14, 66,-21, 77,-12, 82,-2],
-      [55,-10, 81,-16, 95,-5, 99,7],
-      [61,-3, 91,-8, 106,5, 110,16],
-      [65,6, 97,4, 112,15, 116,24],
-      [28,4, 44,15, 61,23, 76,28]
-    ],
-    pencil:[
-      [66,-18, 95,-9, 103,8, 101,22],
-      [65,-5, 87,6, 91,23, 81,29],
-      [60,5, 78,16, 77,30, 66,34],
-      [50,13, 64,22, 62,33, 54,37],
-      [25,2, 47,12, 69,14, 91,14]
-    ],
-    handle:[
-      [65,-17, 91,-15, 94,-4, 86,2],
-      [66,-6, 89,-3, 89,9, 79,14],
-      [59,5, 81,9, 79,21, 69,25],
-      [50,14, 67,18, 68,28, 57,29],
-      [24,0, 45,-7, 66,-17, 84,-20]
-    ]
+  // Each drawing pivots about its wrist crease inside the sleeve.
+  //                 crop x, y,   w,   h, wrist x, y, scale
+  const cels={
+    trace:         [20,  60, 590,250, 524, 178,.272],
+    rest:          [640, 60, 600,255,1146, 159,.244],
+    leftKeys:      [20, 350, 590,250, 524, 475,.266],
+    rightKeys:     [650,340, 580,265,1146, 466,.242],
+    pinch:         [32, 625, 580,290, 524, 803,.264],
+    pencil:        [675,620, 560,308,1140, 815,.242],
+    phones:        [45, 930, 570,320, 524,1130,.262],
+    handle:        [760,940, 476,300,1140,1126,.241]
   };
-  const outline='#764053';
-  // Draw a tapered, softly rounded finger. Only the outer edges are inked,
-  // leaving the root continuous with the back of the hand.
-  function digit([x,y,u,v,s,t,a,b],width,tone,thumb=false,curl=0) {
-    const base=atan2(v-y,u-x), end=atan2(b-t,a-s), mid=atan2(t-y,s-x);
-    const side=(i,j,r,ang)=>[i-r*sin(ang),j+r*cos(ang)];
-    const edge=k=>[side(x,y,k*width,base),side(u,v,k*width*.89,mid),
-      side(s,t,k*width*.72,end),side(a,b,k*width*.61,end)];
-    const [h,j,d,n]=edge(-1),[l,k,e,m]=edge(1);
-    const smooth=(a,b,c)=>`L${between(b,a,.24)}Q${b} ${between(b,c,.26)}`;
-    const profile=`M${h}${smooth(h,j,d)}${smooth(j,d,n)}L${n}Q${offset([a,b],width*1.02,0,end)} ${m}${smooth(m,e,k)}${smooth(e,k,l)}L${l}`;
-    const shape=fill(profile,tone);
-    c.save();c.clip(shape);
-    fill(`M${x} ${y+2}Q${u} ${v+width*.36} ${s} ${t+1}L${a} ${b}L${m}L${e}L${k}L${l}Z`,'#bb5a5d31');
-    line(`M${between(h,j,.35)}L${j}L${d}`,'#fff1caca',2.9);
-    line(`M${between(j,k,.22)}l-1.6 2.1`,'#b458535c',.88);
-    c.globalAlpha=.44*(1-curl);
-    c.translate(a,b);c.rotate(end);c.scale(width/7,width/7);
-    fill('M-8 -2.6Q-5 -4 .5 -3L1.5 -1Q1 2 -7 1Q-9 0 -8 -2.6','#ffd5c1','#cd797577',.8);
-    line('M-5 -2L-1 -2.3','#fff6d9',1.15);
-    c.restore();
-    const ink=gradient(x,y,x+(thumb?20:10),y,thumb?'#92495200':'#92495275',outline);
-    line(profile,ink,thumb?1.3:1.15);
+  const cuff=new Path2D('M-260 -260H-3V-22Q10 0 -3 22V260H-260Z');
+  // Keep the whole reading scene visible on slow or failed image loads.
+  function restingHand(pointing) {
+    const skin=gradient(0,-22,0,32,'#ffdfba','#f9c1a2','#ca8375');
+    const edge='#995958';
+    if(pointing) {
+      fill('M10 -15Q-15 -13 -58 -24Q-67 -26 -79 -19L-99 -8L-106 9L-130 22Q-136 29 -125 30L-94 19L-78 27L-34 26L-8 15H10Z',skin,edge);
+      line('M-106 9L-81 -3L-53 -8M-94 19L-61 8L-45 7M-81 15L-77 23',edge,1);
+    } else {
+      fill('M10 -15L-55 -17L-84 -14L-99 -6L-112 6L-118 16L-117 21Q-122 24 -114 27L-109 30L-78 17L-46 13L-69 23Q-80 32 -67 33L-31 28Q-24 28 -9 17L10 14Z',skin,edge);
+      line('M-114 27L-84 10L-58 4M-117 21L-89 4L-62 -4M-46 13L-29 10',edge,1);
+    }
   }
-
-  function hand(wrist,elbow,rotation,near,name,amount,press=0,prop) {
-    const world=prop && c.getTransform();
-    function insertProp() {
-      c.save();c.setTransform(world);prop();c.restore();
-    }
-    c.save();c.translate(...wrist);c.rotate(rotation);
-    const scale=near?1:.91;
-    c.scale(-scale,scale);
-    const rest=near?poses.trace:poses.rest;
-    const fingers=rest.map((f,i)=>f.map((p,j)=>mix(p,poses[name][i][j],amount)));
-    const index=near?0:3;
-    if(press) {
-      const f=fingers[index];
-      f[3]+=3*press; f[5]+=7*press; f[7]+=10*press;
-    }
-    const tone=gradient(7,-25,10,40,'#ffedc4','#ffd4aa','#ffc19c','#ec9c83','#d68078');
-    const grip=name==='pencil'||name==='handle';
-    const widths=[7.5,7.3,6.8,5.7].map((w,i,list)=>{
-      const reverse=list[3-i];
-      return near?mix(w,reverse,name==='phones'?amount:0):mix(reverse,w,grip?amount:0);
-    });
-    const thumb=fingers[4];
-    if(amount<1) {
-      for(const finger of fingers)shadow(finger[6]-4,finger[7]+4,17,5.5,.18*(1-amount));
-    }
-    if(near)digit(thumb,9.4,gradient(0,-53,0,35,'#ffe1b5','#f1a784','#bf6871'),true);
-    // The sheet lies on the thumb, underneath the pinching index finger.
-    if(near && prop)insertProp();
-    // Both ends of the wrist follow the opening of the sleeve as it turns.
-    const angle=atan2(elbow[1]-wrist[1],elbow[0]-wrist[0])-rotation;
-    const top=[-18*sin(angle),-18*cos(angle)],bottom=[-top[0],-top[1]];
-    const upper=fingers[0],lower=fingers[3];
-    const root=(f,w)=>offset(f,0,w,atan2(f[3]-f[1],f[2]-f[0]));
-    const hi=root(upper,-widths[0]),lo=root(lower,widths[3]);
-    const back=`M${top}C18 -16 ${hi[0]-15} ${hi[1]-3} ${hi}`;
-    const heel=`C${lo[0]-18} ${lo[1]+1} 19 16 ${bottom}`;
-    const web=fingers.slice(0,4).map(([x,y])=>`L${x+7} ${y}`).join('');
-    const palm=fill(`${back}${web}L${lo}${heel}Q${-10*cos(angle)} ${10*sin(angle)} ${top}Z`,tone);
-    c.save();c.clip(palm);
-    fill('M-16 -23Q8 -7 24 -2L43 3L36 4L65 13L78 40L-16 30Z','#d6756d21');
-    fill('M-15 -18Q7 -15 10 -1L16 10L12 8L14 27L-14 22Z','#773c6747');
-    line(`M10 -18Q30 -20 ${hi}`,'#fff6d9',3);
-    line('M21 -6Q31 -5 46 -10M37 5L54 5','#fff0d180',1.7);
-    c.restore();
-    line(back,outline,1.35);
-    line(`M${lo}${heel}`,outline,1.35);
-    // The pencil rests on the middle finger and passes under the index.
-    for(let i=3;i>=0;i--) {
-      if(i===0 && !near && prop)insertProp();
-      digit(fingers[i],widths[i],tone,false,grip&&i>0?amount:0);
-    }
-    if(!near)digit(thumb,9.2,tone,true);
+  function hand(wrist,elbow,angle,name) {
+    const [x,y,w,h,ox,oy,scale]=cels[name];
+    const forearm=atan2(elbow[1]-wrist[1],elbow[0]-wrist[0]);
+    c.save();c.translate(...wrist);c.rotate(forearm);
+    // The lip of the cuff covers the cut end of the wrist even during flexion.
+    c.clip(cuff);
+    c.rotate(angle-forearm);
+    if(loaded()) {
+      c.scale(scale,scale);
+      c.drawImage(sheet,x,y,w,h,x-ox,y-oy,w,h);
+    } else restingHand(name==='trace');
     c.restore();
   }
   function arm(shoulder,elbow,wrist,near) {
@@ -309,14 +212,14 @@ export function companion(keyboard,busy) {
     if(action==='type') {
       beats=[];stroke=0;
       for(let t=.16,i=0;t<.84;t+=.027+random()*.029,i++) {
-        const ch=pick(i%2?'IOPJKLNM':'WERSDFXCV');
+        const ch=pick(i%2?'IOPJKLNM':'QWEASDZX');
         beats.push({t,code:'Key'+ch,which:i%2});
       }
       beats.push({t:.86,code:'Enter',which:1});
     }
   }
   function next() {
-    if(!enabled)return;
+    if(!enabled||!loaded())return;
     const names=choices[mode],n=names[(names.indexOf(pending||action||previous)+1)%names.length];
     queue=[];
     if(!action)start(n);
@@ -369,7 +272,7 @@ export function companion(keyboard,busy) {
     const writing=action==='write'?envelope(t,.16,.28,.73,.84):0;
     const nib=between([582,790],[699-64*ink+sin(time*28)*3,756+cos(time*25)*3],writing,32);
     const penAngle=mix(-1.34,.58+sin(time*23)*.05,writing);
-    const penGrip=offset(nib,0,-40,penAngle);
+    const penGrip=offset(nib,0,-31,penAngle);
     const press=[0,0];
     if(action==='type') {
       for(const b of beats) {
@@ -380,50 +283,60 @@ export function companion(keyboard,busy) {
         hands[which]=code;keyboard.press(code);
       }
     }
+    // Flex the wrist just before the switch closes. Keep the fingertip
+    // registered to the key cap using its position in each painted cel.
+    const strikeAngle=[-.39,.145];
     function onKeys(i) {
       const next=beats.slice(stroke).find(b=>b.which===i);
       const key=keyboard.centre(hands[i]);
-      const target=next?between(key,keyboard.centre(next.code),ramp(t,next.t-.039,next.t-.008),5):key;
-      return offset(target,i?115:106,i?-26:-35);
+      const target=next?between(key,keyboard.centre(next.code),ramp(t,next.t-.039,next.t-.008),4):key;
+      return offset(target,i?125:110,i?-25:-23,strikeAngle[i]);
     }
-    // Lock the finger pads to the moving props from pickup through release.
     const takePen=action==='write'?envelope(t,0,.16,.84,1):0;
     const takeCup=action==='sip'?envelope(t,0,.17,.84,1):0;
-    const pageAngle=.04+.37*sin(PI*turn);
-    const cupAngle=.06+lift*1.16;
-    const farAngle=mix(-.028*(1-typing)+.098*takePen,cupAngle,takeCup);
-    const nearAngle=-.029*(1-typing-page-listen)+pageAngle*page+listen*1.21;
-    // A short sweep along the line, with the far hand resting on the margin.
-    const trace=sin(time*1.14)*5;
-    let far=[742,710],near=[986+trace,754-trace*.1];
-    far=between(far,onKeys(0),typing,28);
-    // Let the sheet settle on the left before resting the right hand on it.
+    const pageAngle=.07+.32*sin(PI*turn);
+    const cupAngle=.04+lift*.76+drinking*.24;
+    const farAngle=.03*write+cupAngle*takeCup+typing*(strikeAngle[0]+.075*(1-press[0]));
+    const nearAngle=.13*(1-typing-page-listen)+pageAngle*page+listen*1.22+typing*(strikeAngle[1]+.073*(1-press[1]));
+
+    // Use the natural change of direction at the top of the reach for the
+    // in-between drawing. Keep each grasp locked from pickup through release.
+    const farPose=takePen>.66?'pencil':takeCup>.68?'handle':
+      Math.max(takeCup,takePen,typing)>.35?'rightKeys':'rest';
+    const nearPose=page>.66?'pinch':listen>.58?'phones':
+      Math.max(page,typing,listen)>.35?'leftKeys':'trace';
+    const trace=sin(time*1.14)*7;
+    let far=[742,707],near=[982+trace,750-trace*.1];
+    far=between(far,onKeys(0),typing,30);
     const clearPage=page*(1-ramp(turn,.32,.66));
-    far=between(far,[750,742],page,18);
+    far=between(far,[750,739],page,16);
     far=between(far,[725,651],clearPage,8);
-    near=between(near,offset(corner,106,-19,pageAngle),page,27);
-    far=between(far,offset(penGrip,86,-15,farAngle),takePen,42);
-    far=between(far,offset(offset(cup,67,-3,mugTilt),68,0,cupAngle),takeCup,42);
+    near=between(near,offset(corner,115,-14,pageAngle),page,27);
+    far=between(far,offset(penGrip,98,-12,farAngle),takePen,42);
+    far=between(far,offset(offset(cup,70,-2,mugTilt),71,4,cupAngle),takeCup,42);
     near=between(near,onKeys(1),typing,44);
-    near=between(near,offset(ear,54,83),listen,34);
-    const farElbow=between([899+dx*.62,680+dy],[1030,659],lift);
-    farElbow[0]+=-21*page-45*typing-126*takeCup*(1-lift)+22*takePen;
-    farElbow[1]-=90*typing+19*clearPage;
+    near=between(near,offset(ear,34,90),listen,34);
+    const farElbow=between([907+dx*.62,685+dy],[1070,665],lift);
+    farElbow[0]+=-21*page-98*typing-126*takeCup*(1-lift)+31*takePen;
+    farElbow[1]-=101*typing+19*clearPage;
     const nearElbow=between([1170+dx,789+dy],[1296,652],listen);
     nearElbow[0]-=163*typing+page*(64+124*(1-turn));
-    nearElbow[1]-=49*typing+page*(39+74*sin(PI*turn));
+    nearElbow[1]-=64*typing+page*(39+74*sin(PI*turn));
 
-    draw.shadow(far[0]-57,far[1]+21,87,17,.2*(1-lift)*(1-clearPage));
-    draw.shadow(near[0]-66,near[1]+18,91,17,.21*(1-listen)*(1-page));
+    draw.shadow(far[0]-62,far[1]+22,88,20,.25*(1-lift)*(1-clearPage));
+    draw.shadow(near[0]-65,near[1]+18,90,17,.23*(1-listen)*(1-page));
+    if(farPose==='rest')draw.shadow(far[0]-96,far[1]+25,36,8,.25*(1-clearPage));
+    if(nearPose==='trace')draw.shadow(near[0]-113,near[1]+13,29,5,.31);
+    if(typing) {
+      for(const i of [0,1])draw.shadow(...keyboard.centre(hands[i]),25,6,typing*(.13+.24*press[i]));
+    }
     draw.arm([947+dx,532+dy],farElbow,far,false);
     draw.mug(cup,mugTilt,time);
-    const pencil=()=>draw.pen(nib,penAngle);
-    if(!takePen)pencil();
-    draw.hand(far,farElbow,farAngle,false,takePen?'pencil':takeCup?'handle':'rightKeys',
-      Math.max(takePen,takeCup,typing),press[0],takePen?pencil:null);
+    draw.pen(nib,penAngle);
+    draw.hand(far,farElbow,farAngle,farPose);
+    if(page)draw.leaf(turn);
     draw.arm([1220+dx,544+dy],nearElbow,near,true);
-    draw.hand(near,nearElbow,nearAngle,true,page?'pinch':listen?'phones':'leftKeys',
-      Math.max(page,listen,typing),press[1],page?()=>draw.leaf(turn):null);
+    draw.hand(near,nearElbow,nearAngle,nearPose);
   }
   let visible=true;
   function frame(now) {
@@ -436,13 +349,14 @@ export function companion(keyboard,busy) {
   }
   function update() {
     cancelAnimationFrame(id);
-    if(enabled&&visible&&!document.hidden) {
+    if(enabled&&visible&&!document.hidden&&loaded()) {
       last=performance.now();id=requestAnimationFrame(frame);
     }
   }
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()});
   observer.observe(el('writing-desk'));
   document.addEventListener('visibilitychange',update);
+  sheet.addEventListener('load',()=>{pose();update()},{once:true});
   return {next,enable(on) {
     enabled=on;
     if(!on) {time=0;pending='';start('');pause=1.35;nextBlink=1.2}
