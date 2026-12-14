@@ -2,7 +2,7 @@ import {camera} from './camera.js?v=reef1';
 import {library} from './library.js';
 import {aquarium} from './aquarium.js?v=reef1';
 import {deskCalendar} from './calendar.js';
-import {companion} from './companion.js?v=reef1';
+import {companion} from './companion.js?v=hands1';
 import {deskKeyboard} from './keyboard.js?v=reef1';
 import {player, clock} from './sound.js?v=reef1';
 
