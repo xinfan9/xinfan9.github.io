@@ -10,30 +10,49 @@ export function aquarium(canvas) {
   c.lineCap=c.lineJoin='round';
   const wrap=(v,n)=>(v%n+n)%n;
   const clamp=(v,low,high)=>Math.min(high,Math.max(low,v));
-  function gradient(y1,y2,...colors) {
-    const g=c.createLinearGradient(0,y1,0,y2);
-    colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));
-    return g;
+  function brush(c) {
+    function gradient(y1,y2,...colors) {
+      const g=c.createLinearGradient(0,y1,0,y2);
+      colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));
+      return g;
+    }
+    function shape(d,fill,stroke,w=1) {
+      const path=new Path2D(d);
+      if(fill){c.fillStyle=fill;c.fill(path)}
+      if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(path)}
+      return path;
+    }
+    function oval(x,y,w,h,color) {
+      c.beginPath(); c.ellipse(x,y,w,h,0,0,tau); c.fillStyle=color; c.fill();
+    }
+    return {gradient,shape,oval};
   }
-  function shape(d,fill,stroke,w=1) {
-    const path=new Path2D(d);
-    if(fill){c.fillStyle=fill;c.fill(path)}
-    if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(path)}
-    return path;
+  const {gradient,shape,oval}=brush(c);
+  // Draw artwork once at high resolution. Keep pose and tail beats independent.
+  function sprite(x,y,w,h,paint) {
+    const tile=document.createElement('canvas');
+    tile.width=w*2;tile.height=h*2;
+    const ctx=tile.getContext('2d');
+    ctx.scale(2,2);ctx.translate(-x,-y);
+    ctx.lineCap=ctx.lineJoin='round';
+    paint(ctx,brush(ctx));
+    return tile;
   }
-  function oval(x,y,w,h,color) {
-    c.beginPath(); c.ellipse(x,y,w,h,0,0,tau); c.fillStyle=color; c.fill();
-  }
+  const glint=sprite(-11,-11,22,22,(ctx,{oval})=>{
+    oval(0,0,10,10,'#b6ffff26');
+    ctx.lineWidth=1.2;ctx.strokeStyle='#beffffa0';ctx.stroke();
+    oval(-2.4,-5.5,3.2,1.8,'#f8ffffc9');
+  });
   function bubble(x,y,r) {
-    oval(x,y,r,r,'#b6ffff26');
-    c.lineWidth=r*.12;c.strokeStyle='#beffffa0';c.stroke();
-    oval(x-.24*r,y-.55*r,r*.32,r*.18,'#f8ffffc9');
+    const size=1.1*r;
+    c.drawImage(glint,x-size,y-size,2*size,2*size);
   }
+  const shaft=gradient(-35,377,'#a2ffff23','#81fbff00');
   const dust=Array.from({length:175},()=>[170+random()*1300,random()*H,.45+random()**3*1.7,random()*tau]);
   function water(t) {
     for(let i=0;i<7;i++) {
       const x=190+210*i+32*sin(i*2+t*.17);
-      c.fillStyle=gradient(-35,377,'#a2ffff23','#81fbff00');
+      c.fillStyle=shaft;
       c.beginPath(); c.moveTo(x,-35);c.lineTo(x+31,-35);c.lineTo(x-135,402);c.lineTo(x-209,402);c.fill();
     }
     for(const [u,v,r,k] of dust) {
@@ -54,29 +73,38 @@ export function aquarium(canvas) {
     ['#fff099','#ffe035','#f57b21','#ac406b'],
     ['#ffd6f1','#ff83af','#a141cb','#4e369c']
   ];
+  const sprites=palettes.map((tone,color)=>{
+    const tail=sprite(-21,-15,28,30,(ctx,{gradient,shape})=>{
+      const fin=gradient(-20,18,...tone);
+      shape('M4 -2Q-11 -13 -19 -12Q-13 0 -18 13Q-7 10 3 3Z',fin,tone[3],1.1);
+    });
+    const fish=sprite(-22,-21,48,42,(c,{gradient,shape,oval})=>{
+      const fin=gradient(-20,18,...tone);
+      shape('M-15 -4Q-15 -21 2 -18L10 -9L-1 9Q-5 21 -15 16L-10 6Z',fin,tone[3]);
+      const body=shape('M-19 -2Q-3 -23 18 -8Q29 1 13 9Q-3 18 -19 3Z',gradient(-14,13,...tone),tone[3],1.2);
+      c.save();c.clip(body);
+      shape('M-25 1Q2 14 26 0L18 12H-18Z','#fffbc9b5');
+      if(color===0||color===1) {
+        for(const dx of [-12,4]){
+          c.save();c.translate(dx,0);
+          shape('M0 -13Q-7 0 0 13',null,'#381d63',7);
+          shape('M0 -13Q-7 0 0 13',null,'#fffcdb',4);
+          c.restore();
+        }
+      } else shape('M-19 0Q-8 -4 3 -4L-4 0L3 2Q-7 4 -19 0','#fffce0af');
+      c.restore();
+      shape('M-10 -8Q-2 -15 11 -10',null,'#fffac9',1.6);
+      oval(11,-3,5,5.5,'#fff7b1');oval(12,-3,3.9,4.2,'#271747');oval(13,-4,1.55,1.55,'#fff');
+      shape('M16 3Q19 5 22 2',null,tone[3],1.2);
+    });
+    return {tail,fish};
+  });
   function minnow(x,y,size,dir,color,phase,tilt=0) {
+    const {tail,fish}=sprites[color];
     c.save();c.translate(x,y);c.scale(dir*size,size);c.rotate(tilt);
-    const tone=palettes[color];
-    const fin=gradient(-20,18,...tone);
-    c.save();c.translate(-16,0);c.scale(.8+.28*sin(phase),1);
-    shape('M4 -2Q-11 -13 -19 -12Q-13 0 -18 13Q-7 10 3 3Z',fin,tone[3],1.1);
-    c.restore();
-    shape('M-15 -4Q-15 -21 2 -18L10 -9L-1 9Q-5 21 -15 16L-10 6Z',fin,tone[3]);
-    const body=shape('M-19 -2Q-3 -23 18 -8Q29 1 13 9Q-3 18 -19 3Z',gradient(-14,13,...tone),tone[3],1.2);
-    c.save();c.clip(body);
-    shape('M-25 1Q2 14 26 0L18 12H-18Z','#fffbc9b5');
-    if(color===0||color===1) {
-      for(const dx of [-12,4]){
-        c.save();c.translate(dx,0);
-        shape('M0 -13Q-7 0 0 13',null,'#381d63',7);
-        shape('M0 -13Q-7 0 0 13',null,'#fffcdb',4);
-        c.restore();
-      }
-    } else shape('M-19 0Q-8 -4 3 -4L-4 0L3 2Q-7 4 -19 0','#fffce0af');
-    c.restore();
-    shape('M-10 -8Q-2 -15 11 -10',null,'#fffac9',1.6);
-    oval(11,-3,5,5.5,'#fff7b1');oval(12,-3,3.9,4.2,'#271747');oval(13,-4,1.55,1.55,'#fff');
-    shape('M16 3Q19 5 22 2',null,tone[3],1.2);
+    const beat=.8+.28*sin(phase);
+    c.drawImage(tail,-16-21*beat,-15,28*beat,30);
+    c.drawImage(fish,-22,-21,48,42);
     c.restore();
   }
 
@@ -207,7 +235,7 @@ export function aquarium(canvas) {
       }
     }
   }
-  let id,last,enabled;
+  let id=null,last,enabled,visible=true;
   function frame(now) {
     if(now-last>=32) {
       const dt=Math.min(.09,(now-last)/1000);
@@ -216,10 +244,22 @@ export function aquarium(canvas) {
     id=requestAnimationFrame(frame);
   }
   function update() {
-    cancelAnimationFrame(id);
-    paint(elapsed);
-    if(enabled&&!document.hidden) {last=performance.now();id=requestAnimationFrame(frame)}
+    if(enabled && visible && !document.hidden) {
+      if(id!==null) return;
+      last=performance.now();
+      id=requestAnimationFrame(frame);
+    } else if(id!==null) {
+      cancelAnimationFrame(id);
+      id=null;
+    }
+  }
+  if('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      update();
+    }).observe(canvas);
   }
   document.addEventListener('visibilitychange',update);
+  paint(0);
   return on=>{enabled=on;update()};
 }

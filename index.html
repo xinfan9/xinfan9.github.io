@@ -23,8 +23,8 @@
 	
 
 	
-	<link rel="stylesheet" href="/assets/room/room.css?v=1797259856">
-	<script type="module" src="/assets/room/room.js?v=1797259856"></script>
+	<link rel="stylesheet" href="/assets/room/room.css?v=1797261689">
+	<script type="module" src="/assets/room/room.js?v=1797261689"></script>
 	
 
 	<link rel="canonical" href="https://xinfang.site/">
@@ -112,8 +112,6 @@
   <symbol id="gear" viewBox="0 0 24 24"><path d="M9.6 3l.5-1h3.8l.8 3 1.8.8 2.7-1 2.3 3.4-2.1 2.3.1 2.6 2.1 2.1-2 3.5-3.1-.7-1.9 1.1-.7 2.9h-4l-.8-3-2-1-2.7.8-2.1-3.5 2.2-2.2v-2.4L2.5 8.5l2.2-3.6L7.6 6l1.6-1z"/><circle cx="12" cy="12" r="3.6"/></symbol>
   <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
   <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM16 9l6 6m0-6l-6 6"/></symbol>
-  <symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 6h3c6 0 8 12 13 12h3m-3-3 3 3-3 3M2 18h3c2 0 3.5-2 5-4M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
-  <symbol id="back" viewBox="0 0 24 24"><path d="M6 5v14m13-13-10 6 10 6z" fill="currentColor"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z" fill="currentColor"/></symbol>
   <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4" stroke-linecap="butt"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" stroke-width="3"/></symbol>
@@ -124,7 +122,7 @@
   </symbol>
   <symbol id="dots" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="4.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19.5" cy="12" r="1.9"/></g></symbol>
   <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 6l9 7 9-7"/></symbol>
-  <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/></symbol>
+  <symbol id="shelf-icon" viewBox="0 0 24 24"><path d="M3 19h18M4 16V5h4v11zm5 0V3h4v13zm5-10 3-1 4 10-3 1z"/></symbol>
   <symbol id="phone" viewBox="0 0 24 24"><path d="M6 3h2l2 5-2.5 2.5a16 16 0 0 0 6 6L16 14l5 2v2c0 2-1.5 3-3 3C11 21 3 13 3 6q0-3 3-3Z"/></symbol>
   <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
   <symbol id="network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10.5 8-4 7m7-7 4 7M8 18h8"/></symbol>
@@ -141,25 +139,89 @@
     <div class="world" id="world">
       <div class="sea" aria-hidden="true"><canvas id="aquatic"></canvas></div>
       <div class="interior" aria-hidden="true"></div>
-      <svg class="seat-lights" viewBox="0 0 1672 941" fill="none" stroke-linecap="round" aria-hidden="true">
-        <defs>
-          <linearGradient id="rail-spectrum" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-200" y2="400" spreadMethod="repeat">
-            <stop stop-color="#54faff"/>
-            <stop offset=".34" stop-color="#4cdfff"/>
-            <stop offset=".49" stop-color="#9189ff"/>
-            <stop offset=".67" stop-color="#ff8ad9"/>
-            <stop offset=".74" stop-color="#ffcbef"/>
-            <stop offset=".8" stop-color="#f8ffff"/>
-            <stop offset=".92" stop-color="#73fbff"/>
-            <stop offset="1" stop-color="#54faff"/>
-            <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 -500" dur="5.8s" repeatCount="indefinite"/>
-          </linearGradient>
-        </defs>
-        <g stroke="url(#rail-spectrum)">
-          <path stroke-width="7" d="M612 860 C592 799 583 757 623 705 C654 661 696 633 756 632 C813 629 895 668 913 630 C941 588 959 526 960 470 C961 415 956 370 982 325"/>
-          <path stroke-width="13" d="M1223 946 C1257 868 1320 792 1371 784 C1406 780 1452 793 1477 787 C1499 779 1509 731 1512 667 C1519 509 1522 365 1525 280 Q1529 210 1478 210"/>
-        </g>
-      </svg>
+      <svg class="bookcase" viewBox="0 0 310 164" aria-hidden="true">
+  <defs>
+    <linearGradient id="shelf-oak" x2=".18" y2="1">
+      <stop stop-color="#f8debd"/><stop offset=".27" stop-color="#d29b83"/>
+      <stop offset=".8" stop-color="#97636c"/><stop offset="1" stop-color="#673f55"/>
+    </linearGradient>
+    <linearGradient id="shelf-inside" x2="0" y2="1">
+      <stop stop-color="#160f34"/><stop offset=".58" stop-color="#3a3055"/><stop offset="1" stop-color="#905365"/>
+    </linearGradient>
+    <linearGradient id="spine-light">
+      <stop stop-color="#1a134bbb"/><stop offset=".13" stop-color="#fff2d565"/>
+      <stop offset=".34" stop-color="#fff2d518"/><stop offset=".81" stop-color="#20124a20"/><stop offset="1" stop-color="#191742a6"/>
+    </linearGradient>
+    <linearGradient id="shelf-sea" x2=".34" y2="1">
+      <stop stop-color="#ceffff"/><stop offset=".37" stop-color="#5dcbea"/>
+      <stop offset=".8" stop-color="#3971c4"/><stop offset="1" stop-color="#312e7c"/>
+    </linearGradient>
+    <g id="binding">
+      <rect width="23" height="100" rx="2.5" fill="currentColor"/>
+      <rect width="23" height="100" rx="2.5" fill="url(#spine-light)"/>
+      <path d="M3 6H20M3 9H20M3 88H20M3 94H20" stroke="#fff2be" opacity=".8"/>
+      <path d="M2 2H20" stroke="#ffe5c2" opacity=".6"/>
+    </g>
+  </defs>
+  <g transform="translate(3 1) skewY(1.5)">
+    <path d="M9 29 300 13 306 154 23 154Z" fill="#0c0b33" opacity=".44"/>
+    <path d="M0 16 20 3H301V130L282 145H0Z" fill="url(#shelf-oak)"/>
+    <path d="M10 23H275V130H10Z" fill="url(#shelf-inside)"/>
+    <path d="M10 23H275L264 34H28V120L10 132Z" fill="#201534"/>
+    <path d="M10 132 28 117H270L278 133Z" fill="#713f4f"/>
+    <path d="M278 22 301 5V131L278 145Z" fill="#533550"/>
+    <path d="M0 17 20 3H301L279 17Z" fill="#f7cdb4"/>
+    <path d="M1 17H279V144H1ZM11 25V132H269V25Z" fill="url(#shelf-oak)" fill-rule="evenodd"/>
+    <path d="M1 18H279M1 19V143M11 132H271" fill="none" stroke="#fff4d6" stroke-width="1.6"/>
+    <path d="M12 25H268" stroke="#ffc389" stroke-width="2" opacity=".75"/>
+    <g transform="translate(18 46) scale(.55 .85)" color="#dd8665"><use href="#binding"/></g>
+    
+    
+    
+    
+    <g transform="translate(31 36)" color="#2a739b">
+      <use href="#binding" transform="scale(1 .95)"/>
+      <text transform="translate(8.5 13) rotate(90)" fill="#ffefd6" font-family="Georgia, serif" font-weight="bold" font-size="9" textLength="66" lengthAdjust="spacingAndGlyphs">QuantClaw</text>
+    </g>
+    
+    
+    <g transform="translate(54 42)" color="#7061ad">
+      <use href="#binding" transform="scale(1 .89)"/>
+      <text transform="translate(8.5 13) rotate(90)" fill="#ffefd6" font-family="Georgia, serif" font-weight="bold" font-size="9" textLength="60" lengthAdjust="spacingAndGlyphs">AgentSmallWorld</text>
+    </g>
+    
+    
+    <g transform="translate(77 34)" color="#bb535b">
+      <use href="#binding" transform="scale(1 .97)"/>
+      <text transform="translate(8.5 13) rotate(90)" fill="#ffefd6" font-family="Georgia, serif" font-weight="bold" font-size="9" textLength="68" lengthAdjust="spacingAndGlyphs">pyleetcode</text>
+    </g>
+    
+    
+    <g transform="translate(100 46)" color="#307f86">
+      <use href="#binding" transform="scale(1 .85)"/>
+      <text transform="translate(8.5 13) rotate(90)" fill="#ffefd6" font-family="Georgia, serif" font-weight="bold" font-size="9" textLength="56" lengthAdjust="spacingAndGlyphs">Second Mind</text>
+    </g>
+    
+    <g color="#e0ac64" transform="translate(124 45) scale(.5 .86)"><use href="#binding"/></g>
+    <g color="#585083" transform="translate(136 50) skewX(14) scale(.75 .81)"><use href="#binding"/></g>
+    <g transform="translate(177 94)">
+      <rect y="18" width="83" height="19" rx="3" fill="#59325a"/>
+      <path d="M4 21H79V34H4Q0 28 4 21" fill="#e8b99e"/>
+      <path d="M3 25H80M3 30H80" stroke="#a97177"/>
+      <rect x="-4" width="79" height="18" rx="2" fill="#204776"/>
+      <path d="M-1 3H72M-2 13H73" stroke="#72a9c2"/>
+      <path d="M21 8H50" stroke="#ffe3a4" stroke-width="2"/>
+    </g>
+    <ellipse cx="213" cy="93" rx="36" ry="3.5" fill="#171237" opacity=".65"/>
+    <path d="M178 76C181 53 208 53 223 66Q242 81 244 58Q233 59 231 46Q242 46 246 54Q254 42 263 47Q260 57 249 59Q248 90 217 92C192 96 176 87 178 76" fill="url(#shelf-sea)" stroke="#292755"/>
+    <path d="M180 79Q196 89 229 86Q208 99 186 86Z" fill="#fff4d7"/>
+    <path d="M209 75Q224 76 227 86Q215 87 209 75" fill="#3369ac"/>
+    <circle cx="193" cy="73" r="2.4" fill="#1c214a"/><circle cx="192" cy="72" r=".85" fill="white"/>
+    <path d="M190 63Q202 56 216 63M201 52Q200 42 192 43M203 52Q206 42 211 47" fill="none" stroke="#c4fcff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
+
+      <div class="seat-lights" aria-hidden="true"><i></i><i></i></div>
       <canvas id="expression" width="392" height="392" aria-hidden="true"></canvas>
       <canvas id="book-leaf" width="624" height="456" aria-hidden="true"></canvas>
       <div class="lamp-glow"></div>
@@ -218,16 +280,20 @@
   </g>
 </svg>
 </time></button>
+    <button id="desk-view" data-act="desk" aria-label="查看书桌和键盘" title="查看书桌和键盘 (2)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.3M8.4 9h.3M11.8 9h.3M15.2 9h.3M18.6 9h.3M5 12h.3M8.4 12h.3M11.8 12h.3M15.2 12h.3M18.6 12h.3M8 15.3h8"/></svg>
+      书桌
+    </button>
     <nav class="dock" aria-label="书房快捷栏">
       <button id="now-playing" data-act="play" aria-label="播放音乐"><svg><use href="#play"/></svg></button>
-      <button id="station" data-act="tracks" aria-label="海底电台 · 播放列表">
-        <span id="track"></span><small id="artist"></small>
+      <button id="station" data-act="tracks" aria-label="海底电台 · 愿与愁 · 林俊杰">
+        <span id="track">愿与愁</span><small id="artist">林俊杰</small>
       </button>
       <button class="shortcut" data-act="library"><svg><use href="#book"/></svg>知识库</button>
       <button class="shortcut" data-act="timer" aria-label="沙漏 · 番茄钟与秒表" title="沙漏 · 番茄钟与秒表 (T)"><svg><use href="#hourglass-icon"/></svg><span id="ticking" hidden></span></button>
       <button id="more" data-act="views" aria-label="更多功能" aria-controls="views" aria-expanded="false"><svg><use href="#dots"/></svg></button>
       <div id="views" hidden>
-        <button data-act="projects"><svg><use href="#monitor"/></svg>我的项目</button>
+        <button data-act="projects"><svg><use href="#shelf-icon"/></svg>我的仓库</button>
         <button data-act="search"><svg><use href="#find"/></svg>搜索</button>
         <button data-act="saved"><svg><use href="#saved"/></svg>我的收藏</button>
         <button data-act="archive"><svg><use href="#date"/></svg>文章归档</button>
@@ -296,16 +362,17 @@
       <div class="choices"><button class="timer-play" data-act="start">开始</button><button data-act="reset">重置</button></div>
     </section>
     <section class="page" id="tracks" data-recording="assets/room/yuan.m4a" hidden>
-      <div id="songs"></div>
       <div class="controls">
-        <button data-act="shuffle" aria-label="随机播放" aria-pressed="false"><svg><use href="#shuffle"/></svg></button>
-        <button data-act="prev" aria-label="上一首"><svg><use href="#back"/></svg></button>
+        <div class="record" aria-hidden="true"></div>
+        <div class="song"><strong>愿与愁</strong><small>林俊杰</small></div>
         <button data-act="play" aria-label="播放音乐"><svg><use href="#play"/></svg></button>
-        <button data-act="next" aria-label="下一首"><svg><use href="#back"/></svg></button>
-        <button data-act="volume" aria-label="音量"><svg><use href="#volume"/></svg></button>
       </div>
       <input type="range" id="seek" value="0" min="0" max="100" step="0.1" aria-label="播放进度">
-      <label>音量<input type="range" id="gain" min="0" max="100" value="38"></label>
+      <div class="timeline"><span id="elapsed">00:00</span><span id="duration">--:--</span></div>
+      <div class="volume-row">
+        <button data-act="volume" aria-label="静音"><svg><use href="#volume"/></svg></button>
+        <input type="range" id="gain" min="0" max="100" value="38" aria-label="音量">
+      </div>
     </section>
     <div class="page" id="notebook" hidden>
       <div id="spread"></div>
@@ -342,14 +409,14 @@
         </a>
         
         
-        <a class="project" href="/library/">
+        <a class="project" href="https://github.com/xinfan9/xinfan9.github.io" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#book"/></svg>
-          <span><strong>Second Mind</strong><small>从 Markdown 到交互式笔记，浏览这间书房的知识库。</small></span>
-          <svg aria-hidden="true"><use href="#down"/></svg>
+          <span><strong>Second Mind</strong><small>海底书房的公开发布仓库，包含网页、交互笔记和 PDF。</small></span>
+          <svg aria-hidden="true"><use href="#external"/></svg>
         </a>
         
       </div>
-      <a class="all-projects" href="https://github.com/xinfan9/?tab=repositories" target="_blank" rel="noopener">在 GitHub 查看全部项目 ↗</a>
+      <a class="all-projects" href="https://github.com/xinfan9/?tab=repositories" target="_blank" rel="noopener">在 GitHub 查看全部仓库 ↗</a>
     </section>
     <div class="page" id="catalog">
       <div class="catalog-top">
@@ -890,8 +957,8 @@
       <label>减少动态效果<input type="checkbox" id="motion"></label>
       <label>调暗书房灯光<input type="checkbox" id="night"></label>
       <label>文章深色模式<input type="checkbox" id="reading"></label>
-      <p>拖动画面环顾，滚轮或双指缩放。点电脑看项目，点键盘搜索，点电话联系我。点书本翻阅笔记，点沙漏计时，点台历或电子钟查看日历，点收音机选歌，点台灯调节灯光。</p>
-      <div class="keys"><p>1 / 2 / 3　全景、书桌、水族窗</p><p>W A S D 或方向键　移动视角</p><p>P　项目　　/　搜索　　M　音乐</p><p>T　计时　　C　日历　　H　隐藏界面</p><p>Esc　关闭面板或返回全景</p></div>
+      <p>拖动画面环顾，滚轮或双指缩放。点人物查看关于我，点电脑打开设置，点右上方书架查看仓库。点键盘搜索，点电话联系我。点书本翻阅笔记，点沙漏计时，点台历或电子钟查看日历，点收音机控制音乐，点台灯调节灯光。</p>
+      <div class="keys"><p>1 / 2 / 3　全景、书桌、水族窗</p><p>W A S D 或方向键　移动视角</p><p>P　仓库　　/　搜索　　M　音乐</p><p>T　计时　　C　日历　　H　隐藏界面</p><p>Esc　关闭面板或返回全景</p></div>
       <a href="/library/">打开列表版首页 ↗</a>
     </div>
   </dialog>

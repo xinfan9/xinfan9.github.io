@@ -5,8 +5,7 @@ const objects=[
   [625,170,625,227,1.95,'ocean','水族窗 · 看鱼群'],
   [154,185,246,119,2.4,'light','台灯 · 切换灯光'],
   [785,768,0,0,2.45,'saved'],
-  [190,425,0,0,1.65,'settings'],
-  [229,384,344,214,2.16,'projects','电脑 · 我的项目'],
+  [229,384,344,214,2.16,'settings','电脑 · 书房设置'],
   [231,708,381,146,2.2,'search','键盘 · 搜索项目和笔记'],
   [556,579,146,116,3.22,'contact','电话 · 联系我'],
   [625,413,82,154,3.1,'timer','沙漏 · 番茄钟与秒表'],
@@ -14,7 +13,8 @@ const objects=[
   [258,581,146,64,3.4,'clock','电子钟 · 查看日历'],
   [522,436,0,0,2.8,'archive'],
   [795,432,162,116,3.65,'tracks','收音机 · 海底电台'],
-  [1119,380,0,0,2.05,'profile'],
+  [1501,111,304,146,2.82,'projects','书架 · 我的仓库'],
+  [1176,506,420,620,2.05,'profile','人物 · 关于我'],
   [809,770,245,155,3.3,'library','翻开书本 · 知识库']
 ];
 
@@ -31,7 +31,7 @@ export function camera(reduced, busy, hint) {
     z=clamp(z,1,4);
     const dx=width/(fit*z*2), dy=height/(fit*z*2);
     // When the whole scene fits vertically, anchor the upper edge above the dock.
-    return {x:clamp(x,dx,W-dx),y:dy>H/2 ? dy : clamp(y,dy,H-dy),z};
+    return {x:dx>W/2 ? W/2 : clamp(x,dx,W-dx),y:dy>H/2 ? dy : clamp(y,dy,H-dy),z};
   }
   function paint() {
     const {x,y,z}=current;
@@ -47,10 +47,15 @@ export function camera(reduced, busy, hint) {
     width=stage.clientWidth; height=stage.clientHeight;
     const ratio=width/height;
     fit=Math.max(width/W,height/H)*1.014;
-    // Keep the keyboard and the reader together on tablet and desktop screens.
-    if(ratio>=1.1) fit=Math.min(fit,width/1320);
-    const x=ratio>=1.1 ? Math.min(W/2,12+width/(2*fit)) : W/2+clamp(1.5-ratio,0,1)*208;
-    home=normalize({x,y:Math.max(H/2,839-height/(2*fit)),z:1});
+    // Frame both ends of the room on desktop. In portrait leave enough
+    // horizontal space for all 87 keys when switching to the desk.
+    fit=Math.min(fit,width/(ratio>=1.1?1660:452),height/690);
+    const x=ratio>=1.1 ? W/2 : W/2+clamp(1.5-ratio,0,1)*208;
+    const span=height/fit;
+    const top=Math.max(800-span,Math.min(16,(H-span)/2));
+    // On a wide display the usable wall above the chair is shorter.
+    world.style.setProperty('--shelf-scale',clamp((180-top)/164,.42,1));
+    home=normalize({x,y:top+span/2,z:1});
     if(!target || target.z===1) current=target=home;
     else current=target=normalize(target);
     paint();
@@ -83,8 +88,9 @@ export function camera(reduced, busy, hint) {
     resetHover();
     if(name==='home') go(home);
     if(name==='desk') {
-      const z=clamp(Math.min(width/925,height/570)/fit,1.05,1.65);
-      go({x:0,y:542,z});
+      const narrow=width/height<1.1;
+      const z=clamp(Math.min(width/(narrow?435:925),height/(narrow?710:570))/fit,1.035,1.65);
+      go({x:231,y:542,z});
     }
     if(name==='ocean') go({x:615,y:180,z:width/height<1?1.36:2.23});
   }
@@ -97,9 +103,17 @@ export function camera(reduced, busy, hint) {
       go({x:0,y,z:Math.min(zoom,(available-20)/(fit*436))},810);
       return;
     }
+    const right=name==='profile'||name==='projects';
+    const focusY=name==='profile'?375:y;
     const z=Math.min(zoom,Math.max(1.55,zoom*width/height*.73));
+    if(width<=820 && height>width && (right || name==='settings' || name==='search')) {
+      // Keep the selected object above the bottom sheet.
+      const scale=Math.min(z,width/(fit*(name==='profile'?293:name==='search'?435:365)));
+      go({x:name==='profile'?1110:x,y:focusY+height*.292/(fit*scale),z:scale},810);
+      return;
+    }
     const offset=width>820 && name!=='library'?width*.205/(fit*z):0;
-    go({x:x+offset,y,z},810);
+    go({x:(name==='profile'?1110:x)+(right?-offset:offset),y:focusY,z},810);
   }
   // The other positions are camera targets for the menu only.
   for(const [x,y,w,h,,act,label] of objects) {

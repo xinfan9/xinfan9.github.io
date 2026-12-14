@@ -24,7 +24,26 @@
   clip-path:path(evenodd,"M0 0H1672V941H0Z M217 0H407L414 501L252 509V487L391 482Q401 482 401 472L400 291Q400 280 389 280L222 277L221 218Q311 166 219 122Z M453 0H775V374H730Q721 374 721 383V398L716 402V476H658V472L661 470V348Q670 335 626 335Q577 335 588 348L590 349V470L586 477H578L568 391H560L556 381H494L490 390L480 392L465 478H461Z M726 382H775V396H726Z M812 0H891L889 477H875V400H873V382Q872 374 863 374H812Z M812 382H867V396H812Z M926 0H1122L1121 205Q1030 198 988 284Q960 338 958 418L955 500H926Z M1159 0H1328L1326 220L1191 228L1159 210Z");
 }
 .sea {position:absolute; inset:0; background:#005eae url(reef.webp) center/cover; pointer-events:none}
-.seat-lights {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+/* Clip two moving strips to the chair. A 500px slide is one period of
+   the diagonal spectrum. Only the transforms change between frames. */
+.seat-lights {pointer-events:none}
+.seat-lights i {position:absolute; overflow:hidden}
+.seat-lights i:first-child {
+  left:580px; top:310px; width:420px; height:560px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='580 310 420 560'%3E%3Cpath d='M612 860 C592 799 583 757 623 705 C654 661 696 633 756 632 C813 629 895 668 913 630 C941 588 959 526 960 470 C961 415 956 370 982 325' stroke='white' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")
+}
+.seat-lights i:last-child {
+  left:1210px; top:200px; width:330px; height:741px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1210 200 330 741'%3E%3Cpath d='M1223 946 C1257 868 1320 792 1371 784 C1406 780 1452 793 1477 787 C1499 779 1509 731 1512 667 C1519 509 1522 365 1525 280 Q1529 210 1478 210' stroke='white' stroke-width='13' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")
+}
+.seat-lights i::before {
+  content:""; position:absolute; inset:0 0 -500px;
+  background:repeating-linear-gradient(206.565deg,#54faff 0,#4cdfff 152px,#9189ff 219px,#ff8ad9 300px,#ffcbef 331px,#f8ffff 358px,#73fbff 411px,#54faff 447.214px);
+  animation:rail-shift 5.8s linear infinite
+}
+.seat-lights i:last-child::before {animation-delay:-1.35s}
+@keyframes rail-shift {to {transform:translateY(-500px)}}
+.room:has(.paper[open]) .seat-lights i::before, .room:has(.paper[open]) :is(.lamp-glow,.tape i) {animation-play-state:paused}
 #expression {position:absolute; left:1040px; top:360px; width:98px; height:98px; pointer-events:none; filter:blur(.42px)}
 #book-leaf {position:absolute; left:676px; top:618px; width:208px; height:152px; pointer-events:none}
 .still .seat-lights {display:none}
@@ -82,7 +101,10 @@ button, .room a, summary {transition:color .19s, background-color .19s, transfor
 .room :focus-visible {outline:2px solid var(--aqua); outline-offset:3px}
 button svg, .page svg {display:block; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; pointer-events:none}
 .object {position:absolute; display:grid; place-items:center; border-radius:45%; touch-action:none}
-.object[data-act=projects],.object[data-act=clock] {border-radius:12px}
+.bookcase {position:absolute; left:1346px; top:26px; width:310px; height:164px; pointer-events:none}
+.bookcase,.object[data-act=projects] {transform-origin:100% 100%; transform:scale(var(--shelf-scale,1))}
+.object[data-act=profile] {border-radius:0;clip-path:polygon(3% 19%,11% 6%,27% 0,51% 3%,65% 15%,60% 34%,63% 42%,88% 55%,97% 67%,96% 88%,75% 100%,17% 100%,0 93%,1% 65%,11% 54%,29% 46%,15% 35%)}
+.object[data-act=projects],.object[data-act=settings],.object[data-act=clock] {border-radius:12px}
 .object[data-act=clock]::before {position:absolute; top:-13px}
 .object::before {content:""; width:11px; height:11px; border-radius:50%; background:radial-gradient(white 20%,#1d3a6559 32%); border:1px solid white; box-shadow:0 0 0 4px #9defff29,0 0 12px #4adfff}
 .no-marks .object::before,.object[data-act=ocean]::before {display:none}
@@ -98,7 +120,7 @@ button svg, .page svg {display:block; width:100%; height:100%; fill:none; stroke
 /* On narrow screens the same clock fits in the corner while the desk is out of frame. */
 .clock {pointer-events:auto; position:absolute; top:max(3.8dvh,18px,env(safe-area-inset-top)); left:var(--edge); width:100px; padding:7px 9px; border:4px solid #edd8cc; border-radius:16px; background:#070d31; box-shadow:inset 0 0 0 2px #5d526c,0 3px 0 #b99ca5,0 8px 16px #00153d50}
 
-.dock,#views,#return,#restore,#hint,#toast,noscript a {
+.dock,#views,#desk-view,#return,#restore,#hint,#toast,noscript a {
   position:absolute; color:#fcfcff; border:1px solid #d9edff4a; background:linear-gradient(120deg,#14244ecd,#141432da);
   backdrop-filter:blur(22px) saturate(150%); box-shadow:inset 0 1px #ffffff12,0 6px 25px #020c332f;
 }
@@ -126,6 +148,15 @@ button svg, .page svg {display:block; width:100%; height:100%; fill:none; stroke
 #toast {bottom:calc(var(--floor) + 84px); opacity:0; transition:opacity .24s}
 #toast.show {opacity:1}
 #return,noscript a {top:var(--edge)}
+#desk-view {display:none}
+@media (aspect-ratio < 11/10) {
+  .room:has(#return[hidden]) #desk-view {
+    display:flex; align-items:center; gap:7px; pointer-events:auto; right:var(--edge);
+    top:max(3.8dvh,18px,env(safe-area-inset-top)); padding:0 16px; height:44px; font-size:15px; border-radius:24px
+  }
+  #desk-view svg {width:22px; height:22px}
+  #return {left:auto; right:var(--edge); transform:none}
+}
 #restore {right:var(--edge); bottom:var(--floor); opacity:.32; width:42px; height:42px; padding:10px}
 #restore:hover,#restore:focus-visible {opacity:1}
 @media (hover:hover) {
@@ -139,7 +170,7 @@ button svg, .page svg {display:block; width:100%; height:100%; fill:none; stroke
 #panel[open]:not(.paper) {margin-right:6vw; animation:appear .35s ease-out}
 #panel::backdrop {background:#0507264a}
 @keyframes appear {from {opacity:0; transform:translateY(10px)}}
-#panel header,.catalog-meta,.article-row,.filters,.choices,.page>label,.entry,summary,.bio,#songs button,.catalog-top label {display:flex; align-items:center; gap:12px}
+#panel header,.catalog-meta,.article-row,.filters,.choices,.page>label,.entry,summary,.bio,.catalog-top label {display:flex; align-items:center; gap:12px}
 #panel header {justify-content:space-between; padding:22px 25px 12px}
 #heading, .bio h3 {font-size:24px; margin:0; font-weight:600; letter-spacing:.04em}
 #panel header button {padding:7px; border-radius:50%; width:34px; height:34px; background:#c4cfed24}
@@ -167,12 +198,9 @@ button svg, .page svg {display:block; width:100%; height:100%; fill:none; stroke
 .project small,.email small {display:block; font-size:14px; color:#c7d3ee; margin-top:3px}
 .email small {user-select:text; color:var(--aqua)}
 .all-projects {display:block; font-size:14px; margin-top:20px; text-align:center}
-.page>label,#songs button {justify-content:space-between; min-height:50px; border-bottom:1px solid #e0d9ff26}
+.page>label {justify-content:space-between; min-height:50px; border-bottom:1px solid #e0d9ff26}
 input {accent-color:#78e5ff}
 .page>label input {height:20px; min-width:20px; cursor:pointer}
-#songs button {width:100%; color:#d8dafd; border-radius:10px; padding:0 14px}
-#songs button[aria-pressed=true] {color:var(--aqua); background:#6cbdff18}
-#songs button small {font-variant-numeric:tabular-nums; color:#bdc5db}
 .catalog-top {position:sticky; top:0; padding:12px 0; background:linear-gradient(#182449,#1b2243); z-index:1}
 .catalog-top label {padding:10px 14px; border-radius:15px; background:#060c244f; border:1px solid #ced6ff40}
 .catalog-top svg, .page summary svg, .save svg, .book-nav svg {width:18px; height:18px; flex:none}
@@ -195,7 +223,7 @@ details[open] summary svg {transform:rotate(180deg)}
 .article-row time {color:#9faace; font-size:12px}
 .save {padding:10px; color:#aebadb}
 .save[aria-pressed=true] svg {color:#ff97bf; fill:currentColor}
-#views button:hover, #panel header button:hover, summary:hover, .entry:hover, .filters button:hover, .choices>*:hover, #songs button:hover {background-color:#abbaff26}
+#views button:hover, #panel header button:hover, summary:hover, .entry:hover, .filters button:hover, .choices>*:hover {background-color:#abbaff26}
 .empty {text-align:center; padding:26px 0}
 
 
@@ -277,18 +305,34 @@ details[open] summary svg {transform:rotate(180deg)}
 .dial output {width:30px}
 .timer-play,.controls [data-act=play] {background:linear-gradient(108deg,#94eeff,#b5c0ff); color:#141b44; font-weight:600}
 .timer-play:hover {filter:brightness(1.08)}
-.controls {margin:20px 0}
-.controls button {width:38px; height:38px; padding:8px}
+.controls {gap:18px; margin:0 0 24px}
+.song {flex:1; text-align:left}
+.song strong {font-size:21px; letter-spacing:.08em}
+.song small {display:block; color:#bdc8eb; font-size:14px; margin-top:4px}
+.record {width:62px; height:62px; border-radius:50%; box-shadow:0 3px 12px #0807218c;
+  background:radial-gradient(circle,#191636 4%,#8cf1ff 5% 20%,transparent 21%),
+    repeating-radial-gradient(#12132c33 0 1px,#02032455 1px 2px),
+    conic-gradient(from 10deg,#131636,#7495b9 12%,#141532 22%,#272249 53%,#ab7cac 64%,#111530 78%)}
+.playing:not(.still) .record {animation:spin 8s linear infinite}
 .controls [data-act=play] {width:48px; height:48px; padding:12px; border-radius:50%}
-.controls [data-act=next] svg {transform:rotate(180deg)}
-.controls [aria-pressed=true] {color:var(--aqua)}
-#songs .chosen {background:#8eceff1f; color:var(--aqua)}
-#seek {display:block; width:100%; cursor:pointer; margin:16px 0}
+#seek {display:block; width:100%; cursor:pointer; margin:0}
+.timeline,.volume-row {display:flex; align-items:center; justify-content:space-between; gap:12px}
+.timeline {font-size:13px; color:#c6cef2; margin:5px 0 20px}
+.volume-row button {width:38px; height:38px; padding:7px; color:var(--aqua)}
+#gain {flex:1; min-width:0; cursor:pointer}
 @media (max-width:1080px) {
   #panel {width:min(440px,50vw)}
 }
+@media (min-width:821px) {
+  #panel[open]:has(:is(#profile,#projects):not([hidden])) {margin-left:6vw; margin-right:auto}
+}
 @media (max-width:820px) {
   #panel:not(.paper)[open] {margin:auto; width:min(500px,92vw)}
+}
+@media (max-width:820px) and (orientation:portrait) {
+  #panel[open]:has(:is(#profile,#projects,#settings):not([hidden])) {
+    max-height:56dvh; margin:auto auto max(3dvh,env(safe-area-inset-bottom))
+  }
 }
 @media (max-width:500px) {
   .dock {font-size:14px; gap:0; padding:6px 8px}

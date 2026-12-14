@@ -1,10 +1,10 @@
-import {camera} from './camera.js?v=book1';
+import {camera} from './camera.js?v=objects2';
 import {library} from './library.js';
-import {aquarium} from './aquarium.js?v=reef1';
+import {aquarium} from './aquarium.js?v=reef3';
 import {reading} from './reading.js?v=read1';
 import {deskCalendar} from './calendar.js';
 import {deskKeyboard} from './keyboard.js?v=click1';
-import {player, clock} from './sound.js?v=book1';
+import {player, clock} from './sound.js?v=solo1';
 
 const $ = s=>document.querySelector(s);
 const body=document.body, panel=$('#panel'), views=$('#views'), hintBox=$('#hint');
@@ -30,14 +30,14 @@ markers.checked=get('showSpots',false);
 $('#reading').checked=document.documentElement.dataset.theme==='dark';
 const reduced=()=>motion.checked;
 let animateScene;
+function sceneMotion() {
+  animateScene?.(!reduced() && !(panel.open && panel.classList.contains('paper')));
+}
 function settings() {
   body.classList.toggle('night',night.checked);
   body.classList.toggle('no-marks',!markers.checked);
   body.classList.toggle('still',reduced());
-  const rails=$('.seat-lights');
-  if(reduced()) rails.pauseAnimations();
-  else rails.unpauseAnimations();
-  animateScene?.(!reduced());
+  sceneMotion();
   animateKeys(!reduced());
   animateReading(!reduced());
   const lamp=$('.object[data-act=light]');
@@ -70,7 +70,7 @@ const books=library({get,set,notice,open});
 const sound=player({notice,get,set});
 const timer=clock({notice,get,set});
 const showCalendar=deskCalendar();
-const headings={library:'知识库',projects:'我的项目',search:'搜索项目和笔记',archive:'文章归档',saved:'我的收藏',profile:'关于我',timer:'沙漏计时',calendar:'日历',settings:'书房设置',tracks:'海底电台',contact:'联系我'};
+const headings={library:'知识库',projects:'我的仓库',search:'搜索项目和笔记',archive:'文章归档',saved:'我的收藏',profile:'关于我',timer:'沙漏计时',calendar:'日历',settings:'书房设置',tracks:'海底电台',contact:'联系我'};
 function menu(show) {
   views.hidden=!show;
   $('#more').setAttribute('aria-expanded',show);
@@ -94,6 +94,7 @@ function open(name,index=0) {
     if(isBook || page==='catalog') books.show(name,index);
     if(name==='calendar') showCalendar();
     if(!panel.open) panel.showModal();
+    sceneMotion();
     body.classList.remove('travelling');
     panel.scrollTop=0;
     if(name==='search') $('#library-search').focus({preventScroll:true});
@@ -108,7 +109,7 @@ function open(name,index=0) {
     reveal(); cam.focus(name); return;
   }
   body.classList.add('travelling');
-  if(panel.open) panel.close();
+  if(panel.open) {panel.close(); sceneMotion()}
   // The camera measures the incoming dialog to leave the keyboard in view.
   panel.classList.toggle('paper',isBook);
   transition=setTimeout(reveal,reduced()?0:815);
@@ -117,6 +118,7 @@ function open(name,index=0) {
 function close() {
   clearTimeout(transition); transition=null;
   panel.close();
+  sceneMotion();
   body.classList.remove('travelling');
   if(location.hash) history.replaceState(null,'',location.pathname+location.search);
   if(origin) cam.go(origin);
