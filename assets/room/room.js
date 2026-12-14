@@ -1,6 +1,7 @@
 import {camera} from './camera.js?v=book1';
 import {library} from './library.js';
 import {aquarium} from './aquarium.js?v=reef1';
+import {reading} from './reading.js';
 import {deskCalendar} from './calendar.js';
 import {deskKeyboard} from './keyboard.js?v=book1';
 import {player, clock} from './sound.js?v=book1';
@@ -38,6 +39,7 @@ function settings() {
   else rails.unpauseAnimations();
   animateScene?.(!reduced());
   animateKeys(!reduced());
+  animateReading(!reduced());
   const lamp=$('.object[data-act=light]');
   lamp.setAttribute('aria-label',night.checked?'台灯 · 调亮书房':'台灯 · 调暗书房');
   lamp.setAttribute('aria-pressed',night.checked);
@@ -63,6 +65,7 @@ function hint(el) {
 }
 const cam=camera(reduced,busy,hint);
 const animateKeys=deskKeyboard(busy);
+const animateReading=reading(busy);
 const books=library({get,set,notice,open});
 const sound=player({notice,get,set});
 const timer=clock({notice,get,set});
