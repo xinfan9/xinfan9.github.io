@@ -25,7 +25,7 @@
 }
 .sea {position:absolute; inset:0; background:#005eae url(reef.webp) center/cover; pointer-events:none}
 .seat-lights {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
-#eyelids {position:absolute; left:1040px; top:360px; width:98px; height:38px; pointer-events:none; filter:blur(.42px)}
+#expression {position:absolute; left:1040px; top:360px; width:98px; height:98px; pointer-events:none; filter:blur(.42px)}
 #book-leaf {position:absolute; left:676px; top:618px; width:208px; height:152px; pointer-events:none}
 .still .seat-lights {display:none}
 .world::after {content:""; position:absolute; inset:0; background:linear-gradient(115deg,#24155796,#00155c4d 65%,#270d4480); opacity:0; transition:opacity .75s; pointer-events:none}
@@ -45,7 +45,7 @@
     -8px 15px #503f78,-9px 17px 1px #231d51,-7px 22px 7px #0c1549b0,5px 29px 25px #00164580;
 }
 .key-bed::before {content:""; position:absolute; inset:8px 6px 5px; border-radius:5px; background:linear-gradient(110deg,#a86c80,#555381 65%,#296295)}
-.key-bed::after {content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(114deg,#ffb64e30,transparent 43%,#428fff29)}
+.key-bed::after {content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(114deg,#65344928,#16244540 49%,#17397740)}
 .key-bed i {
   --top:#fff2e7; --bottom:#e7d8f6; --edge:#a087bd;
   position:absolute; display:grid; place-items:center; height:17px; border-radius:3px;
@@ -56,7 +56,7 @@
 .key-bed .small {font-size:6.3px}
 .key-bed .iris {--top:#bdbeff; --bottom:#8d91e4; --edge:#6160b1; color:#373465}
 .key-bed .coral {--top:#ff9f9e; --bottom:#ff647e; --edge:#bc3d66; color:#6a244b}
-.key-bed .pressed {animation:key-travel .36s ease-out}
+.key-bed .pressed {z-index:1; animation:key-travel .36s ease-out}
 @keyframes key-travel {
   0%,100% {transform:none}
   16%,37% {

@@ -18,7 +18,6 @@ const rows=[
 ];
 
 function buildKeys(board) {
-  const keys=new Map();
   for(const [y,row] of rows) {
     let x=0;
     for(const item of row) {
@@ -34,84 +33,35 @@ function buildKeys(board) {
       key.style.top=(7+20*y)+'px';
       key.style.width=(20*w-2)+'px';
       board.append(key);
-      keys.set(code,key);
       x+=w;
     }
   }
-  return keys;
 }
 
 export function deskKeyboard(busy) {
   const board=document.querySelector('.key-bed');
   const target=document.querySelector('.object[data-act=search]');
-  const search=document.querySelector('#library-search');
   // The visual keyboard and its single search button share the exact same plane.
   board.style.cssText=target.style.cssText;
-  const keys=buildKeys(board);
-  const alphabet=[...keys.keys()].filter(code=>code.startsWith('Key'));
-  const pick=()=>alphabet[Math.floor(Math.random()*alphabet.length)];
-  let enabled=false, visible=false, pending, lastHardware=-Infinity;
-  const ready=()=>enabled && visible && !document.hidden;
-  function press(code) {
-    if(!ready()) return;
-    const key=keys.get(code);
-    if(!key) return;
-    if(key.classList.contains('pressed')) {
-      for(const animation of key.getAnimations()) animation.currentTime=0;
-    } else key.classList.add('pressed');
-  }
-  board.addEventListener('animationend',event=>event.target.classList.remove('pressed'));
-  // A short backlight and key-travel sequence. Never synthesize input events.
-  function schedule(delay,remaining=0) {
-    clearTimeout(pending);
-    if(!ready()) return;
-    pending=setTimeout(()=>{
-      if(busy()) {schedule(4000); return}
-      if(!remaining) remaining=6+Math.floor(Math.random()*5);
-      const code=remaining===1?'Enter':remaining===4?'Space':pick();
-      press(code);
-      if(remaining>1) schedule((code==='Space'?300:105)+Math.random()*125,remaining-1);
-      else schedule(14000+Math.random()*16000);
-    },delay);
-  }
-  function update() {
-    for(const key of board.querySelectorAll('.pressed')) key.classList.remove('pressed');
-    schedule(2600);
-  }
-  const observer=new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;
-    update();
-  });
-  observer.observe(board);
-  document.addEventListener('visibilitychange',update);
-  function respond(code) {
-    if(!ready()) return;
-    press(code);
-    schedule(15000);
-  }
-  target.addEventListener('pointerdown',event=>{
-    if(!ready()||event.button!==0) return;
+  buildKeys(board);
+  let enabled=false;
+  const reset=()=>board.querySelector('.pressed')?.classList.remove('pressed');
+  // The camera cancels clicks after a drag. Waiting for click also lets a
+  // cancelled tap, keyboard activation or search shortcut stay unlit.
+  target.addEventListener('click',event=>{
+    if(!enabled || busy() || !event.detail || event.button!==0) return;
     const {offsetX:x,offsetY:y}=event;
-    for(const [code,key] of keys) {
+    for(const key of board.children) {
       const dx=x-key.offsetLeft,dy=y-key.offsetTop;
-      if(dx>=-1 && dx<key.offsetWidth+1 && dy>=-1 && dy<19) {respond(code); break}
+      if(dx<0 || dx>=key.offsetWidth || dy<0 || dy>=key.offsetHeight) continue;
+      reset();
+      key.classList.add('pressed');
+      break;
     }
   });
-  document.addEventListener('keydown',event=>{
-    if(event.repeat) return;
-    if(busy() && event.target!==search) return;
-    if(keys.has(event.code)) {
-      lastHardware=event.timeStamp;
-      respond(event.code);
-    }
-  });
-  // On-screen keyboards can emit characters without a hardware code.
-  search.addEventListener('beforeinput',event=>{
-    if(event.timeStamp-lastHardware<80||event.isComposing||!event.data||event.data.length!==1) return;
-    const c=event.data;
-    if(/^[a-z]$/i.test(c)) respond('Key'+c.toUpperCase());
-    else if(/^[0-9]$/.test(c)) respond('Digit'+c);
-    else if(c===' ') respond('Space');
-  });
-  return on=>{enabled=on; update()};
+  const release=event=>event.target.classList.remove('pressed');
+  board.addEventListener('animationend',release);
+  board.addEventListener('animationcancel',release);
+  document.addEventListener('visibilitychange',reset);
+  return on=>{enabled=on;if(!on)reset()};
 }
