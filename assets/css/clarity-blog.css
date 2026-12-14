@@ -1236,6 +1236,7 @@ button:focus-visible{
 
 #page-loading{
  position:fixed;
+ pointer-events:none;
  top:0;
  left:0;
  right:0;
@@ -1532,6 +1533,15 @@ button:focus-visible{
  background:var(--bg-tertiary);
  padding:2px 8px;
  border-radius:4px;
+}
+
+.room-link,.room-link:is(:hover,:focus){
+ display:inline-block;
+ margin-bottom:14px;
+ padding:8px 15px;
+ color:white;
+ background:#132640e6;
+ border-radius:20px;
 }
 
 .hero-section{

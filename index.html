@@ -3,9 +3,9 @@
 
   <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 	<meta http-equiv="Content-Language" content="zh-CN">
-	<title>首页 - xinfan9's blog</title>
+	<title>Xin Fang · 海底书房 - xinfan9's blog</title>
 
 	<link rel="icon" href="/styles/images/favicon.jpg">
 
@@ -19,15 +19,12 @@
 	</style>
 
 	
-	<link rel="preload" as="image" href="/styles/images/api/logo.webp">
-	<link rel="prefetch" as="image" href="/styles/images/api/background.webp">
+	<link rel="preload" as="image" href="/assets/room/workdesk.webp" fetchpriority="high">
 	
 
-	<!-- Clarity Blog Theme -->
-	<link rel="stylesheet" href="/assets/css/clarity.css?v=1797067449">
-
 	
-	<link rel="stylesheet" href="/assets/css/clarity-blog.css?v=1797067449">
+	<link rel="stylesheet" href="/assets/room/room.css?v=1797242792">
+	<script type="module" src="/assets/room/room.js?v=1797242792"></script>
 	
 
 	<link rel="canonical" href="https://xinfang.site/">
@@ -36,7 +33,7 @@
 	<meta name="description" content="Actually, less is more!">
 
 	<!-- Open Graph for social sharing -->
-	<meta property="og:title" content="首页">
+	<meta property="og:title" content="Xin Fang · 海底书房">
 	<meta property="og:description" content="xinfan9's blog">
 	<meta property="og:url" content="https://xinfang.site/">
 	<meta property="og:site_name" content="xinfan9's blog">
@@ -51,7 +48,7 @@
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="首页">
+	<meta name="twitter:title" content="Xin Fang · 海底书房">
 	<meta name="twitter:description" content="xinfan9's blog">
 	<meta name="twitter:image" content="https://xinfang.site/styles/images/favicon.jpg">
 	
@@ -76,9 +73,6 @@
 
 	<!-- Blog Interactive Features -->
 	
-	<script src="/assets/js/blog.js?v=1797067449" defer></script>
-
-	
 	<!-- JSON-LD Structured Data -->
 	
 	<script type="application/ld+json">
@@ -98,1245 +92,809 @@
 </head>
 
 
-  <body class="index">
+  <body class="studio">
 
-    <!-- 加载动画 -->
-<div id="page-loading" class="page-loading">
-  <div class="loading-spinner"></div>
-</div>
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="whale-print" viewBox="0 0 360 51">
+    <g stroke-width="1.25">
+      <path d="M1 33Q20 29 40 33T83 33M49 41Q63 39 81 41T113 41M277 29Q293 26 314 29T355 28M246 37Q272 34 295 38T334 38"/>
+      <path d="M102 20Q108 7 148 10C193 13 207 37 244 15Q234 13 226 3Q241 2 251 9Q263 2 276 3Q265 13 253 14Q240 39 186 36M157 35Q123 35 102 20Q124 19 137 22M148 22Q161 23 181 46Q159 43 148 22"/>
+      <path d="M109 21Q120 30 141 32M116 21Q125 27 140 29M124 21L138 26M153 24L176 43M190 30Q208 36 225 29M147 7Q141 1 135 3M149 6Q151 2 156 2"/>
+      <path d="M76 10v10m-5-5h10M288 10v7m-3.5-3.5h7M202 5v8m-4-4h8"/>
+      <circle cx="140" cy="18" r="1.2" fill="currentColor"/>
+    </g>
+  </symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M3 4q4-2 9 1 5-3 9-1v16q-5-2-9 1-5-3-9-1zM12 5v16M6 8l3 .4M6 12l3 .4M15 8.4l3-.4M15 12.4l3-.4"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></symbol>
+  <symbol id="saved" viewBox="0 0 24 24"><path d="M18 21l-6-4.5L6 21V5a2 2 0 012-2h8a2 2 0 012 2z"/></symbol>
+  <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v5m10-5v5M3 10h18M7 14h.3m4.5 0h.3m4.5 0h.3M7 17.5h.3m4.5 0h.3m4.5 0h.3"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0z"/><circle cx="12" cy="12" r="3.6"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><path d="M9.6 3l.5-1h3.8l.8 3 1.8.8 2.7-1 2.3 3.4-2.1 2.3.1 2.6 2.1 2.1-2 3.5-3.1-.7-1.9 1.1-.7 2.9h-4l-.8-3-2-1-2.7.8-2.1-3.5 2.2-2.2v-2.4L2.5 8.5l2.2-3.6L7.6 6l1.6-1z"/><circle cx="12" cy="12" r="3.6"/></symbol>
+  <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM16 9l6 6m0-6l-6 6"/></symbol>
+  <symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 6h3c6 0 8 12 13 12h3m-3-3 3 3-3 3M2 18h3c2 0 3.5-2 5-4M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M6 5v14m13-13-10 6 10 6z" fill="currentColor"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4" stroke-linecap="butt"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" stroke-width="3"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="hourglass-icon" viewBox="0 0 24 24">
+    <path d="M5 2h14M5 22h14M6.5 2v3.5c0 3.6 4.5 5 4.5 6.5s-4.5 2.9-4.5 6.5V22m11-20v3.5c0 3.6-4.5 5-4.5 6.5s4.5 2.9 4.5 6.5V22"/>
+    <path d="M8.4 6h7.2L12 9.5zM8.2 19l3.8-3.5 3.8 3.5z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="4.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19.5" cy="12" r="1.9"/></g></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 6l9 7 9-7"/></symbol>
+  <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M6 3h2l2 5-2.5 2.5a16 16 0 0 0 6 6L16 14l5 2v2c0 2-1.5 3-3 3C11 21 3 13 3 6q0-3 3-3Z"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+  <symbol id="network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10.5 8-4 7m7-7 4 7M8 18h8"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="waves" viewBox="0 0 24 24"><path d="M2 6q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+</svg>
 
-<!-- 背景图 -->
-<div class="home-background"></div>
 
-<!-- 弹窗 -->
-<div class="popup-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="popup-title" tabindex="-1">
-  <div class="popup-content">
-    <h2 id="popup-title" class="sr-only">联系二维码</h2>
-    <button class="popup-close" aria-label="关闭">&times;</button>
-    <img class="popup-img" src="" alt="二维码">
+<main class="room" aria-labelledby="site-title">
+  <h1 class="sr-only" id="site-title">Xin Fang 的海底书房</h1>
+  <div class="stage" id="stage" aria-label="海底书房。拖动环顾，滚轮拉近，按数字键切换视角，点击物件进入。">
+    <div class="world" id="world">
+      <div class="sea" aria-hidden="true"><canvas id="aquatic"></canvas></div>
+      <div class="interior" aria-hidden="true"></div>
+      <svg class="seat-lights" viewBox="0 0 1672 941" fill="none" stroke-linecap="round" aria-hidden="true">
+        <defs>
+          <linearGradient id="rail-spectrum" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-200" y2="400" spreadMethod="repeat">
+            <stop stop-color="#54faff"/>
+            <stop offset=".34" stop-color="#4cdfff"/>
+            <stop offset=".49" stop-color="#9189ff"/>
+            <stop offset=".67" stop-color="#ff8ad9"/>
+            <stop offset=".74" stop-color="#ffcbef"/>
+            <stop offset=".8" stop-color="#f8ffff"/>
+            <stop offset=".92" stop-color="#73fbff"/>
+            <stop offset="1" stop-color="#54faff"/>
+            <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 -500" dur="5.8s" repeatCount="indefinite"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#rail-spectrum)">
+          <path stroke-width="7" d="M612 860 C592 799 583 757 623 705 C654 661 696 633 756 632 C813 629 895 668 913 630 C941 588 959 526 960 470 C961 415 956 370 982 325"/>
+          <path stroke-width="13" d="M1223 946 C1257 868 1320 792 1371 784 C1406 780 1452 793 1477 787 C1499 779 1509 731 1512 667 C1519 509 1522 365 1525 280 Q1529 210 1478 210"/>
+        </g>
+      </svg>
+      <div class="lamp-glow"></div>
+      <div class="key-bed" aria-hidden="true"></div>
+      <time id="desk-date" aria-hidden="true"><span></span><b></b><small></small></time>
+      <time id="time-label" class="digits">
+<svg viewBox="0 0 92 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+  <g transform="translate(2 1)">
+    <path/><path transform="translate(21 0)"/>
+    <circle cx="44" cy="10" r="1"/><circle cx="44" cy="22" r="1"/>
+    <path transform="translate(51 0)"/><path transform="translate(72 0)"/>
+  </g>
+</svg>
+</time>
+      <svg class="glass" viewBox="420 484 85 160" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sand-color">
+            <stop stop-color="#ffba55"/><stop offset=".22" stop-color="#ffe391"/>
+            <stop offset=".64" stop-color="#ffbd53"/><stop offset="1" stop-color="#d66b32"/>
+          </linearGradient>
+          <clipPath id="upper-bulb">
+            <path d="M438 494C415 526 462 542 462 558H464C464 542 510 526 488 494Z"/>
+          </clipPath>
+          <clipPath id="lower-bulb">
+            <path d="M462 559C461 570 413 600 440 633Q463 639 486 633C511 602 465 570 464 559Z"/>
+          </clipPath>
+        </defs>
+        <g id="sand" fill="url(#sand-color)">
+          <g clip-path="url(#upper-bulb)">
+            <g id="sand-top" transform="translate(0 506)">
+              <path d="M430 0Q463 6 496 0V54H430Z"/>
+              <ellipse cx="463" rx="33" ry="3" fill="#fff2b6"/>
+            </g>
+          </g>
+          <path id="falling" d="M463 554V636" stroke="#ffda79" stroke-width="1.8"/>
+          <g clip-path="url(#lower-bulb)">
+            <g id="sand-base" transform="translate(0 626)">
+              <path d="M427 13Q453 7 463 0Q473 7 499 13V60H427Z"/>
+              <path d="M427 13Q453 7 463 0L450 13L436 16Z" fill="#ffecaa"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="tape"><i></i><i></i></div>
+      <div id="objects"></div>
+    </div>
   </div>
-</div>
-
-<div class="main-layout">
-  <!-- 左侧个人信息栏 -->
-  <aside class="sidebar">
-    <!-- 头像 -->
-    <div class="avatar-wrapper">
-      <img class="avatar" src="/styles/images/api/logo.webp" alt="博主头像" width="120" height="120">
-      <img class="avatar-frame" src="/styles/images/api/logokuang.webp" alt="头像装饰框" width="120" height="120" aria-hidden="true">
-    </div>
-    
-    <!-- 基本信息 -->
-    <div class="info-card">
-      <div class="info-item">
-        <svg viewBox="0 0 1024 1024"><path d="M512 249.98c-99.39 0-180.71 81.32-180.71 180.71s81.32 180.71 180.71 180.71 180.71-81.32 180.71-180.71S611.39 249.98 512 249.98zm0 301.18c-66.26 0-120.47-54.21-120.47-120.47s54.21-120.47 120.47-120.47 120.47 54.21 120.47 120.47-54.21 120.47-120.47 120.47z"/><path d="M512 39.15c-216.85 0-391.53 174.68-391.53 391.53 0 349.36 391.53 572.24 391.53 572.24s391.53-222.87 391.53-572.24c0-216.85-174.68-391.53-391.53-391.53zm0 891.48C424.66 873.41 180.71 686.68 180.71 430.68c0-183.72 147.58-331.29 331.29-331.29s331.29 147.58 331.29 331.29c0 256-243.95 442.73-331.29 499.95z"/></svg>
-        <span>China-Beijing</span>
+  <div class="shade"></div>
+  <div class="hud">
+    <button class="clock" data-act="calendar" title="查看日历" hidden><time class="digits">
+<svg viewBox="0 0 92 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+  <g transform="translate(2 1)">
+    <path/><path transform="translate(21 0)"/>
+    <circle cx="44" cy="10" r="1"/><circle cx="44" cy="22" r="1"/>
+    <path transform="translate(51 0)"/><path transform="translate(72 0)"/>
+  </g>
+</svg>
+</time></button>
+    <nav class="dock" aria-label="书房快捷栏">
+      <button id="now-playing" data-act="play" aria-label="播放音乐"><svg><use href="#play"/></svg></button>
+      <button id="station" data-act="tracks" aria-label="海底电台 · 播放列表">
+        <span id="track"></span><small id="artist"></small>
+      </button>
+      <button class="shortcut" data-act="library"><svg><use href="#book"/></svg>知识库</button>
+      <button class="shortcut" data-act="timer" aria-label="沙漏 · 番茄钟与秒表" title="沙漏 · 番茄钟与秒表 (T)"><svg><use href="#hourglass-icon"/></svg><span id="ticking" hidden></span></button>
+      <button id="more" data-act="views" aria-label="更多功能" aria-controls="views" aria-expanded="false"><svg><use href="#dots"/></svg></button>
+      <div id="views" hidden>
+        <button data-act="projects"><svg><use href="#monitor"/></svg>我的项目</button>
+        <button data-act="search"><svg><use href="#find"/></svg>搜索</button>
+        <button data-act="saved"><svg><use href="#saved"/></svg>我的收藏</button>
+        <button data-act="archive"><svg><use href="#date"/></svg>文章归档</button>
+        <button data-act="calendar"><svg><use href="#date"/></svg>日历</button>
+        <button data-act="ocean"><svg><use href="#waves"/></svg>去看鲸鱼</button>
+        <button data-act="profile"><svg><use href="#person"/></svg>关于我</button>
+        <button data-act="contact"><svg><use href="#phone"/></svg>联系我</button>
+        <button data-act="hide"><svg><use href="#eye"/></svg>隐藏界面</button>
+        <button data-act="settings"><svg><use href="#gear"/></svg>书房设置</button>
       </div>
-      <div class="info-item">
-        <svg viewBox="0 0 1024 1024"><path d="M729.6 234.67H294.4V157.87a51.2 51.2 0 0 1 51.2-51.2h332.8a51.2 51.2 0 0 1 51.2 51.2v76.8zm179.2 51.2a51.2 51.2 0 0 1 51.2 51.2v512a51.2 51.2 0 0 1-51.2 51.2H115.2a51.2 51.2 0 0 1-51.2-51.2v-512a51.2 51.2 0 0 1 51.2-51.2h793.56zm-768 172.03c0 16.38 13.31 29.7 29.7 29.7h683.01a29.7 29.7 0 1 0 0-59.39H170.41a29.7 29.7 0 0 0-29.7 29.7zm252.42 118.78c0 16.38 13.31 29.7 29.7 29.7h178.18a29.7 29.7 0 1 0 0-59.39H422.91a29.74 29.74 0 0 0-29.7 29.7z"/></svg>
-        <span>HITSZ（世界小，哈工大；学问浅，哈工深）</span>
+    </nav>
+  </div>
+  <button id="restore" data-act="hide" aria-label="显示界面" hidden><svg><use href="#eye"/></svg></button>
+  <button id="return" data-act="home" hidden>‹　返回全景</button>
+  <div id="hint" role="tooltip" hidden></div>
+  <div id="toast" role="status"></div>
+  <dialog id="panel" aria-labelledby="heading">
+    <header><h2 id="heading"></h2><button data-act="close" aria-label="关闭"><svg><use href="#x"/></svg></button></header>
+    <section id="calendar" class="page" aria-label="笔记日历" hidden>
+      <div class="month-nav">
+        <button id="month-prev" aria-label="上个月"><svg><use href="#down"/></svg></button>
+        <strong id="month-label" aria-live="polite"></strong>
+        <button id="month-next" aria-label="下个月"><svg><use href="#down"/></svg></button>
+        <button id="today">今天</button>
       </div>
-    </div>
-    
-    <!-- 技能标签 -->
-    <div class="info-card tags-card">
-      <span class="tag">Information Retrieval</span>
-      <span class="tag">Calculate</span>
-      <span class="tag">Eloquence</span>
-      <span class="tag">CS2</span>
-      <span class="tag">War3</span>
-      <span class="tag">HOI4</span>
-    </div>
-    
-    <!-- 职业时间线 -->
-    <div class="info-card timeline-card">
-      <ul class="timeline">
-        <li class="timeline-item current">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-title">搜索科学家</span>
-            <span class="timeline-year">2024</span>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-title">搜索专家</span>
-            <span class="timeline-year">2023</span>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-title">搜索架构工程师</span>
-            <span class="timeline-year">2022</span>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-title">搜索业务研发工程师</span>
-            <span class="timeline-year">2021</span>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </aside>
-
-  <!-- 右侧主内容区 -->
-  <main class="main-content">
-    <!-- Hero 区域 -->
-    <header class="hero-section">
-      <!-- 移动端头像 -->
-      <div class="mobile-avatar">
-        <img src="/styles/images/api/logo.webp" alt="博主头像" width="100" height="100" loading="lazy">
+      <div class="week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+      <div id="month-days" role="group" aria-labelledby="month-label"></div>
+      <div id="calendar-notes" aria-live="polite"></div>
+    </section>
+    <section id="timer" class="page" hidden>
+      <div class="timer-modes">
+        <button data-act="pomodoro" aria-pressed="true">番茄钟</button>
+        <button data-act="stopwatch" aria-pressed="false">秒表</button>
       </div>
-      
-      <div class="welcome-text">
-        Hello, I'm <span class="gradient-text">Xin Fang</span>
+      <div class="timer-display">
+        <svg viewBox="420 462 86 198" aria-hidden="true">
+          <path d="M435 488C405 530 460 544 460 558S404 598 438 636Q463 642 488 636C522 598 466 572 466 558S521 530 491 488Z" fill="#8aceff24" stroke="#beeaff" stroke-width="3"/>
+          <use href="#sand" stroke="none"/>
+          <path d="M425 482h76M425 644h76" stroke="#c4dfff" stroke-width="9"/>
+          <path d="M441 499q-6 7-2 18M449 585q-12 13-12 24" stroke="#fff" stroke-width="4"/>
+        </svg>
+        <div><time id="remaining"></time><span id="phase"></span></div>
       </div>
-      
-      <div class="hero-description">
-        <p>📕 20世纪🇨🇳三次历史性巨变：<span class="highlight-box">辛</span>亥革命→新中国成立→改革开<span class="highlight-box">放</span></p>
-        <p>📘 An <span class="highlight-text">Information Retrieval Engineer</span> whose mission is to fully link people with information.</p>
-        <p>📙 When reading <span class="highlight-box">《算法导论》</span>, I found a <span class="highlight-box">《阳明心学》</span> on my colleague's desk.</p>
-      </div>
-      
-      <!-- 社交图标 -->
-      <div class="social-icons">
-        <a href="https://github.com/xinfan9/" target="_blank" class="social-btn" title="GitHub">
-          <svg viewBox="0 0 1024 1024"><path d="M511.6 76.3C264.3 76.2 64 276.4 64 523.5 64 718.9 189.3 885 363.8 946c23.5 5.9 19.9-10.8 19.9-22.2v-77.5c-135.7 15.9-141.2-73.9-150.3-88.9C215 726 171.5 718 184.5 703c30.9-15.9 62.4 4 98.9 57.9 26.4 39.1 77.9 32.5 104 26 5.7-23.5 17.9-44.5 34.7-60.8-140.6-25.2-199.2-111-199.2-213 0-49.5 16.3-95 48.3-131.7-20.4-60.5 1.9-112.3 4.9-120 58.1-5.2 118.5 41.6 123.2 45.3 33-8.9 70.7-13.6 112.9-13.6 42.4 0 80.2 4.9 113.5 13.9 11.3-8.6 67.3-48.8 121.3-43.9 2.9 7.7 24.7 58.3 5.5 118 32.4 36.8 48.9 82.7 48.9 132.3 0 102.2-59 188.1-200 212.9 23.5 23.2 38.1 55.4 38.1 91v112.5c0.8 9 0 17.9 15 17.9 177.1-59.7 304.6-227 304.6-424.1 0-247.2-200.4-447.3-447.5-447.3z"/></svg>
-          <span class="btn-label">GitHub</span>
-        </a>
-        <a href="mailto:11411619@qq.com" class="social-btn" title="Email">
-          <svg viewBox="0 0 1024 1024"><path d="M926.5 355.6V780.2a73.1 73.1 0 0 1-73.1 73.1H170.7a73.1 73.1 0 0 1-73.1-73.1V355.6l304.1 257.8a170.7 170.7 0 0 0 220.7 0L926.5 355.6zM853.3 170.7a74 74 0 0 1 26.1 4.8 72.7 72.7 0 0 1 30.6 22.2 73.5 73.5 0 0 1 10.7 17.7c3.2 7.5 5.1 15.7 5.6 24.2v24.4L559.5 581.2a73.1 73.1 0 0 1-94.9 0L97.5 268.2v-24.4a72.9 72.9 0 0 1 40.2-65.3 73 73 0 0 1 33-7.8h682.6z"/></svg>
-          <span class="btn-label">Mail</span>
-        </a>
-        <a href="javascript:void(0)" class="social-btn" title="WeChat" data-popup="/styles/images/api/wxzsm.jpg" aria-label="微信二维码">
-          <svg viewBox="0 0 2499.7 2024.2"><path d="m2499.7 1313.8c0-347.3-335.9-630.6-749.5-630.6s-747.2 283.3-747.2 630.6 335.9 630.6 749.5 630.6c80 0 155.4-9.1 226.2-29.7 20.6-4.6 43.4-2.3 64 6.9l185.1 100.5c11.4 6.9 27.4-4.6 22.8-18.3l-36.6-148.5c-4.6-22.8 2.3-45.7 22.8-59.4 160.1-116.5 262.9-287.9 262.9-482.1zm-1016.8-82.2c-57.1 0-102.8-45.7-102.8-102.8s45.7-102.8 102.8-102.8 102.8 45.7 102.8 102.8-45.7 102.8-102.8 102.8zm505 0c-57.1 0-102.8-45.7-102.8-102.8s45.7-102.8 102.8-102.8 102.8 45.7 102.8 102.8-48 102.8-102.8 102.8z"/><path d="m941.4 1316.1c0-386.1 365.6-699.2 818-699.2h34.3c-73.2-349.6-443.3-616.9-888.9-616.9-500.4 0-904.8 333.6-904.8 747.2 0 228.5 125.7 434.1 322.2 571.2 13.7 9.1 18.3 25.1 16 41.1l-68.5 242.2c-4.6 16 13.7 32 29.7 22.8l267.3-159.9c18.3-11.4 38.8-13.7 59.4-6.9 89.1 22.8 182.8 36.6 278.8 36.6 20.6 0 41.1 0 64-2.3-18.4-57.1-27.5-116.5-27.5-175.9zm267.3-920.8c66.3 0 121.1 54.8 121.1 121.1s-54.8 121.1-121.1 121.1-121.1-54.8-121.1-121.1 54.9-121.1 121.1-121.1zm-607.8 242.2c-66.3 0-121.1-54.8-121.1-121.1s54.8-121.1 121.1-121.1 121.1 54.8 121.1 121.1-52.5 121.1-121.1 121.1z"/></svg>
-          <span class="btn-label">WeChat</span>
-        </a>
-        <a href="javascript:void(0)" class="social-btn" title="QQ" data-popup="/styles/images/api/qq.jpg" aria-label="QQ二维码">
-          <svg viewBox="0 0 1024 1024"><path d="M824.8 613.2c-16-51.4-34.4-94.6-62.7-165.3C766.5 262.2 689.3 112 511.5 112 331.7 112 256.2 265.2 261 447.9c-28.4 70.8-46.7 113.7-62.7 165.3-34 109.5-23 154.8-14.6 155.8 18 2.2 70.1-82.4 70.1-82.4 0 49 25.2 112.9 79.8 159-26.4 8.1-85.7 29.9-71.6 53.8 11.4 19.3 196.2 12.3 249.5 6.3 53.3 6 238.1 13 249.5-6.3 14.1-23.8-45.3-45.7-71.6-53.8 54.6-46.2 79.8-110.1 79.8-159 0 0 52.1 84.6 70.1 82.4 8.5-1.1 19.5-46.4-14.5-155.8z"/></svg>
-          <span class="btn-label">QQ</span>
-        </a>
-        <a href="/feed.xml" class="social-btn" title="RSS">
-          <svg viewBox="0 0 1024 1024"><path d="M128 768a128 128 0 1 0 256 0 128 128 0 1 0-256 0zM128 416v192c141.4 0 256 114.6 256 256h192c0-247.4-200.6-448-448-448zM128 128v192c353.6 0 640 286.4 640 640h192c0-459.2-372.8-832-832-832z"/></svg>
-          <span class="btn-label">RSS</span>
-        </a>
-      </div>
-      
-      <!-- GitHub 贡献蛇图 -->
-      <div class="snake-container">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="/styles/images/api/snake-Dark.svg">
-          <img id="snake-img" src="/styles/images/api/snake-Light.svg" alt="GitHub Contribution Snake" loading="lazy">
-        </picture>
-      </div>
-      
-      <!-- 统计信息 -->
-      <div class="stats-row">
-        <div class="stat-badge">
-          <span class="stat-num">12</span>
-          <span class="stat-text">分类</span>
-        </div>
-        <div class="stat-badge">
-          <span class="stat-num">86</span>
-          <span class="stat-text">文章</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- 分类列表 -->
-    <section class="categories-section">
-      <div class="section-title">
-        <svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M395.8 586.6h-171.7c-22.4 0-37.9-22.4-29.9-43.4L364.8 95.3A32 32 0 0 1 394.7 74.7h288c22.7 0 38.2 23 29.6 44l-99.4 243.9h187.1c27.5 0 42.2 32.4 24 53.1l-458.6 522.6c-22.3 25.4-63.6 3.4-55-29.3l85.4-322.4zM416.7 138.7L270.5 522.6h166.9a32 32 0 0 1 30.9 40.2l-61.1 231 322.2-367.1H565.3c-22.7 0-38.2-23-29.6-44l99.4-243.9H416.7z"/></svg>
-        知识分类
-      </div>
-      
-      <div class="category-list">
+      <div class="timer-setup">
         
-        <div class="library-tools">
-          <input type="search" id="library-search" placeholder="搜索文章或专题" aria-label="搜索文章或专题">
-          <span id="library-count" role="status"></span>
-          <button type="button" id="expand-all-btn" aria-label="展开或折叠所有分类" aria-pressed="false"
-                  class="expand-btn">
-            展开全部
-          </button>
-        </div>
         
+        <div>专注<div class="dial">
+          <button data-step="focus,-1" aria-label="减少专注">−</button>
+          <output id="focus">25</output>
+          <button data-step="focus,1" aria-label="增加专注">＋</button>
+        </div></div>
+        
+        <div>休息<div class="dial">
+          <button data-step="rest,-1" aria-label="减少休息">−</button>
+          <output id="rest">2</output>
+          <button data-step="rest,1" aria-label="增加休息">＋</button>
+        </div></div>
+        
+        <div>循环<div class="dial">
+          <button data-step="cycles,-1" aria-label="减少循环">−</button>
+          <output id="cycles">1</output>
+          <button data-step="cycles,1" aria-label="增加循环">＋</button>
+        </div></div>
+        
+      </div>
+      <div class="choices"><button class="timer-play" data-act="start">开始</button><button data-act="reset">重置</button></div>
+    </section>
+    <section class="page" id="tracks" hidden>
+      <div id="songs"></div>
+      <div class="controls">
+        <button data-act="shuffle" aria-label="随机播放" aria-pressed="false"><svg><use href="#shuffle"/></svg></button>
+        <button data-act="prev" aria-label="上一首"><svg><use href="#back"/></svg></button>
+        <button data-act="play" aria-label="播放音乐"><svg><use href="#play"/></svg></button>
+        <button data-act="next" aria-label="下一首"><svg><use href="#back"/></svg></button>
+        <button data-act="volume" aria-label="音量"><svg><use href="#volume"/></svg></button>
+      </div>
+      <input type="range" id="seek" value="0" min="0" max="100" step="0.1" aria-label="播放进度">
+      <label>音量<input type="range" id="gain" min="0" max="100" value="38"></label>
+    </section>
+    <div class="page" id="notebook" hidden>
+      <div id="spread"></div>
+      <nav class="book-nav" aria-label="翻阅知识库">
+        <button data-act="library"><svg><use href="#book"/></svg>目录</button>
+        <button data-act="previous" aria-label="上一页"><svg><use href="#down"/></svg></button>
+        <span id="folio" aria-live="polite"></span>
+        <button data-act="forward" aria-label="下一页"><svg><use href="#down"/></svg></button>
+        <button data-act="search"><svg><use href="#find"/></svg>搜索</button>
+      </nav>
+    </div>
+    <section class="page" id="projects" hidden>
+      <div class="project-list">
+        
+        
+        <a class="project" href="https://github.com/xinfan9/quantclaw" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#terminal"/></svg>
+          <span><strong>QuantClaw</strong><small>用 C++ 构建的 AI 助手，可接入多种模型和 MCP 工具。</small></span>
+          <svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        
+        
+        <a class="project" href="https://github.com/xinfan9/AgentSmallWorld" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#network"/></svg>
+          <span><strong>AgentSmallWorld</strong><small>多智能体如何协作与演化？一份基于 Rust 的系统设计文档。</small></span>
+          <svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        
+        
+        <a class="project" href="https://github.com/xinfan9/pyleetcode" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#code"/></svg>
+          <span><strong>pyleetcode</strong><small>我用 Python 写的 LeetCode 题解和算法练习。</small></span>
+          <svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        
+        
+        <a class="project" href="/library/">
+          <svg aria-hidden="true"><use href="#book"/></svg>
+          <span><strong>Second Mind</strong><small>从 Markdown 到交互式笔记，浏览这间书房的知识库。</small></span>
+          <svg aria-hidden="true"><use href="#down"/></svg>
+        </a>
+        
+      </div>
+      <a class="all-projects" href="https://github.com/xinfan9/?tab=repositories" target="_blank" rel="noopener">在 GitHub 查看全部项目 ↗</a>
+    </section>
+    <div class="page" id="catalog">
+      <div class="catalog-top">
+        <label><svg><use href="#find"/></svg><input id="library-search" type="search" placeholder="搜索项目、文章或专题" aria-label="搜索项目、文章或专题"></label>
+        <div class="filters">
+          <button data-act="library">目录</button><button data-act="search">专题</button><button data-act="archive">按时间</button><button data-act="saved">收藏</button>
+          <button id="expand-all-btn" data-act="expand">展开全部</button>
+        </div>
+        <div class="catalog-meta"><span id="library-count" role="status"></span><a href="/library/">列表版首页 ↗</a></div>
+      </div>
+      <div class="project-list" id="project-results" hidden></div>
+      <div class="shelf" id="shelf">
         
         
         <details class="category-card" id="信息检索">
-          <summary class="category-header">
-            <div class="category-icon">🔎</div>
-            <div class="category-info">
-              <span class="category-name">信息检索</span>
-              <span class="category-count">7 篇文章</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </summary>
-          <div class="articles-container">
-            
-            
-            <a href="/2026/10/26/%E6%90%9C%E7%B4%A2/%E6%96%87%E6%9C%AC%E6%A3%80%E7%B4%A2/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">文本检索：从词频到倒排索引</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-27</span> ｜ <span class="date-publish">发布时间:2026-10-26</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/FST5/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">SQLite FTS5：从关键词到短语搜索</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-22</span> ｜ <span class="date-publish">发布时间:2026-10-22</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">向量检索：距离、索引与召回</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-26</span> ｜ <span class="date-publish">发布时间:2026-10-22</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/10/25/%E6%90%9C%E7%B4%A2/%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">用 RRF 融合多路检索结果</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-25</span> ｜ <span class="date-publish">发布时间:2026-10-25</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/08/21/agent/RAG/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">RAG 的索引与问答流程</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-12-12</span> ｜ <span class="date-publish">发布时间:2026-08-21</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E6%8A%80%E8%83%BD%E5%8F%91%E7%8E%B0%E4%B8%8E%E6%A3%80%E7%B4%A2/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">技能发现：关键词、语义与图关系</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-22</span> ｜ <span class="date-publish">发布时间:2026-10-22</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E8%AE%B0%E5%BF%86%E6%A3%80%E7%B4%A2/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">记忆检索：向量与图的协作</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-22</span> ｜ <span class="date-publish">发布时间:2026-10-22</span>
-
-              </span>
-            </a>
-            
+          <summary><span>信息检索</span><small>7 篇</small><svg><use href="#down"/></svg></summary>
+          
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/10/26/%E6%90%9C%E7%B4%A2/%E6%96%87%E6%9C%AC%E6%A3%80%E7%B4%A2/" data-topic="信息检索"><span>文本检索：从词频到倒排索引</span><time>2026-10-26</time></a>
+            <button class="save" aria-label="收藏 文本检索：从词频到倒排索引" aria-pressed="false"><svg><use href="#saved"/></svg></button>
           </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/10/22/%E6%90%9C%E7%B4%A2/FST5/" data-topic="信息检索"><span>SQLite FTS5：从关键词到短语搜索</span><time>2026-10-22</time></a>
+            <button class="save" aria-label="收藏 SQLite FTS5：从关键词到短语搜索" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2/" data-topic="信息检索"><span>向量检索：距离、索引与召回</span><time>2026-10-22</time></a>
+            <button class="save" aria-label="收藏 向量检索：距离、索引与召回" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/10/25/%E6%90%9C%E7%B4%A2/%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/" data-topic="信息检索"><span>用 RRF 融合多路检索结果</span><time>2026-10-25</time></a>
+            <button class="save" aria-label="收藏 用 RRF 融合多路检索结果" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/08/21/agent/RAG/" data-topic="信息检索"><span>RAG 的索引与问答流程</span><time>2026-08-21</time></a>
+            <button class="save" aria-label="收藏 RAG 的索引与问答流程" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E6%8A%80%E8%83%BD%E5%8F%91%E7%8E%B0%E4%B8%8E%E6%A3%80%E7%B4%A2/" data-topic="信息检索"><span>技能发现：关键词、语义与图关系</span><time>2026-10-22</time></a>
+            <button class="save" aria-label="收藏 技能发现：关键词、语义与图关系" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/10/22/%E6%90%9C%E7%B4%A2/%E8%AE%B0%E5%BF%86%E6%A3%80%E7%B4%A2/" data-topic="信息检索"><span>记忆检索：向量与图的协作</span><time>2026-10-22</time></a>
+            <button class="save" aria-label="收藏 记忆检索：向量与图的协作" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
         </details>
-        
-        
         
         <details class="category-card" id="写作与创作">
-          <summary class="category-header">
-            <div class="category-icon">✏️</div>
-            <div class="category-info">
-              <span class="category-name">写作与创作</span>
-              <span class="category-count">4 篇文章</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </summary>
-          <div class="articles-container">
-            
-            
-            <a href="/2025/11/18/%E5%85%B6%E4%BB%96/%E8%AE%B0%E7%AC%94%E8%AE%B0%E6%96%B9%E6%B3%95/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">从阅读卡片到写作选题</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2025-11-18</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/03/25/%E5%85%B6%E4%BB%96/%E5%86%99%E4%BD%9CSOP/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">技术写作工作手册</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-03-25</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/03/24/seedance%E8%87%AA%E5%AA%92%E4%BD%93%E5%88%9B%E4%B8%9A/%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90SOP/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">视频创作的分镜与提示词模板</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-03-24</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/04/09/%E5%85%B6%E4%BB%96/clarity-demo/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Clarity 排版样张</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-04-09</span>
-
-              </span>
-            </a>
-            
+          <summary><span>写作与创作</span><small>4 篇</small><svg><use href="#down"/></svg></summary>
+          
+          
+          <div class="entry">
+            <a class="article-row" href="/2025/11/18/%E5%85%B6%E4%BB%96/%E8%AE%B0%E7%AC%94%E8%AE%B0%E6%96%B9%E6%B3%95/" data-topic="写作与创作"><span>从阅读卡片到写作选题</span><time>2025-11-18</time></a>
+            <button class="save" aria-label="收藏 从阅读卡片到写作选题" aria-pressed="false"><svg><use href="#saved"/></svg></button>
           </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/03/25/%E5%85%B6%E4%BB%96/%E5%86%99%E4%BD%9CSOP/" data-topic="写作与创作"><span>技术写作工作手册</span><time>2026-03-25</time></a>
+            <button class="save" aria-label="收藏 技术写作工作手册" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/03/24/seedance%E8%87%AA%E5%AA%92%E4%BD%93%E5%88%9B%E4%B8%9A/%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90SOP/" data-topic="写作与创作"><span>视频创作的分镜与提示词模板</span><time>2026-03-24</time></a>
+            <button class="save" aria-label="收藏 视频创作的分镜与提示词模板" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/04/09/%E5%85%B6%E4%BB%96/clarity-demo/" data-topic="写作与创作"><span>Clarity 排版样张</span><time>2026-04-09</time></a>
+            <button class="save" aria-label="收藏 Clarity 排版样张" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
         </details>
-        
-        
         
         <details class="category-card" id="后端与中间件">
-          <summary class="category-header">
-            <div class="category-icon">⚙️</div>
-            <div class="category-info">
-              <span class="category-name">后端与中间件</span>
-              <span class="category-count">5 篇文章</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </summary>
-          <div class="articles-container">
-            
-            
-            <a href="/2026/08/24/%E4%B8%AD%E9%97%B4%E4%BB%B6/MQ/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">消息队列的投递与消费</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-08-24</span> ｜ <span class="date-publish">发布时间:2026-08-24</span>
-
-              </span>
-            </a>
-            
-            <a href="/2025/03/17/celery/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BB%BB%E5%8A%A1%E9%98%9F%E5%88%97/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Celery 分布式任务队列</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-12-04</span> ｜ <span class="date-publish">发布时间:2025-03-17</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/08/24/%E4%B8%AD%E9%97%B4%E4%BB%B6/Redis/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Redis 的数据结构与运行时用途</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-08-31</span> ｜ <span class="date-publish">发布时间:2026-08-24</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/08/24/%E4%B8%AD%E9%97%B4%E4%BB%B6/MySQL/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">用 MySQL 保存任务运行状态</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-08-24</span> ｜ <span class="date-publish">发布时间:2026-08-24</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/10/27/agent/SSE/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">SSE 协议、事件帧与断线重连</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-11-02</span> ｜ <span class="date-publish">发布时间:2026-10-27</span>
-
-              </span>
-            </a>
-            
+          <summary><span>后端与中间件</span><small>5 篇</small><svg><use href="#down"/></svg></summary>
+          
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/08/24/%E4%B8%AD%E9%97%B4%E4%BB%B6/MQ/" data-topic="后端与中间件"><span>消息队列的投递与消费</span><time>2026-08-24</time></a>
+            <button class="save" aria-label="收藏 消息队列的投递与消费" aria-pressed="false"><svg><use href="#saved"/></svg></button>
           </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2025/03/17/celery/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BB%BB%E5%8A%A1%E9%98%9F%E5%88%97/" data-topic="后端与中间件"><span>Celery 分布式任务队列</span><time>2025-03-17</time></a>
+            <button class="save" aria-label="收藏 Celery 分布式任务队列" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/08/24/%E4%B8%AD%E9%97%B4%E4%BB%B6/Redis/" data-topic="后端与中间件"><span>Redis 的数据结构与运行时用途</span><time>2026-08-24</time></a>
+            <button class="save" aria-label="收藏 Redis 的数据结构与运行时用途" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/08/24/%E4%B8%AD%E9%97%B4%E4%BB%B6/MySQL/" data-topic="后端与中间件"><span>用 MySQL 保存任务运行状态</span><time>2026-08-24</time></a>
+            <button class="save" aria-label="收藏 用 MySQL 保存任务运行状态" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/10/27/agent/SSE/" data-topic="后端与中间件"><span>SSE 协议、事件帧与断线重连</span><time>2026-10-27</time></a>
+            <button class="save" aria-label="收藏 SSE 协议、事件帧与断线重连" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
         </details>
-        
-        
         
         <details class="category-card" id="开发工具">
-          <summary class="category-header">
-            <div class="category-icon">🛠️</div>
-            <div class="category-info">
-              <span class="category-name">开发工具</span>
-              <span class="category-count">9 篇文章</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </summary>
-          <div class="articles-container">
-            
-            
-            <a href="/2025/11/21/%E5%B0%8F%E5%B7%A5%E5%85%B7/pyenv/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">用 pyenv 管理 Python 环境</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2025-11-21</span>
-
-              </span>
-            </a>
-            
-            <a href="/2025/08/15/%E5%B0%8F%E5%B7%A5%E5%85%B7/linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Linux 环境配置与日志查询</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-08-21</span> ｜ <span class="date-publish">发布时间:2025-08-15</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/04/07/%E5%B0%8F%E5%B7%A5%E5%85%B7/git/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Git 常用操作与大文件管理</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-09-02</span> ｜ <span class="date-publish">发布时间:2026-04-07</span>
-
-              </span>
-            </a>
-            
-            <a href="/2025/11/18/%E5%B0%8F%E5%B7%A5%E5%85%B7/clion/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">CLion 的工程配置与代码检查</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-14</span> ｜ <span class="date-publish">发布时间:2025-11-18</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/03/02/%E5%B0%8F%E5%B7%A5%E5%85%B7/oh-my-zsh/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Oh My Zsh 安装与插件管理</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-03-02</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/03/23/%E5%B0%8F%E5%B7%A5%E5%85%B7/docker/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Docker 的镜像、容器与运行架构</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-03-23</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/04/07/%E5%B0%8F%E5%B7%A5%E5%85%B7/core%E6%8E%92%E6%9F%A5/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">用 GDB 排查异常内存申请</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-04-07</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/10/27/%E5%B0%8F%E5%B7%A5%E5%85%B7/IDE%E6%8F%92%E4%BB%B6/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">IDE 外观主题与插件图册</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-27</span> ｜ <span class="date-publish">发布时间:2026-10-27</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/03/31/%E5%85%B6%E4%BB%96/%E5%88%86%E6%9E%90%E8%BF%87%E7%A8%8B/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">分析过程</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-03-31</span>
-
-              </span>
-            </a>
-            
+          <summary><span>开发工具</span><small>9 篇</small><svg><use href="#down"/></svg></summary>
+          
+          
+          <div class="entry">
+            <a class="article-row" href="/2025/11/21/%E5%B0%8F%E5%B7%A5%E5%85%B7/pyenv/" data-topic="开发工具"><span>用 pyenv 管理 Python 环境</span><time>2025-11-21</time></a>
+            <button class="save" aria-label="收藏 用 pyenv 管理 Python 环境" aria-pressed="false"><svg><use href="#saved"/></svg></button>
           </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2025/08/15/%E5%B0%8F%E5%B7%A5%E5%85%B7/linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/" data-topic="开发工具"><span>Linux 环境配置与日志查询</span><time>2025-08-15</time></a>
+            <button class="save" aria-label="收藏 Linux 环境配置与日志查询" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/04/07/%E5%B0%8F%E5%B7%A5%E5%85%B7/git/" data-topic="开发工具"><span>Git 常用操作与大文件管理</span><time>2026-04-07</time></a>
+            <button class="save" aria-label="收藏 Git 常用操作与大文件管理" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2025/11/18/%E5%B0%8F%E5%B7%A5%E5%85%B7/clion/" data-topic="开发工具"><span>CLion 的工程配置与代码检查</span><time>2025-11-18</time></a>
+            <button class="save" aria-label="收藏 CLion 的工程配置与代码检查" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/03/02/%E5%B0%8F%E5%B7%A5%E5%85%B7/oh-my-zsh/" data-topic="开发工具"><span>Oh My Zsh 安装与插件管理</span><time>2026-03-02</time></a>
+            <button class="save" aria-label="收藏 Oh My Zsh 安装与插件管理" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/03/23/%E5%B0%8F%E5%B7%A5%E5%85%B7/docker/" data-topic="开发工具"><span>Docker 的镜像、容器与运行架构</span><time>2026-03-23</time></a>
+            <button class="save" aria-label="收藏 Docker 的镜像、容器与运行架构" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/04/07/%E5%B0%8F%E5%B7%A5%E5%85%B7/core%E6%8E%92%E6%9F%A5/" data-topic="开发工具"><span>用 GDB 排查异常内存申请</span><time>2026-04-07</time></a>
+            <button class="save" aria-label="收藏 用 GDB 排查异常内存申请" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/10/27/%E5%B0%8F%E5%B7%A5%E5%85%B7/IDE%E6%8F%92%E4%BB%B6/" data-topic="开发工具"><span>IDE 外观主题与插件图册</span><time>2026-10-27</time></a>
+            <button class="save" aria-label="收藏 IDE 外观主题与插件图册" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/03/31/%E5%85%B6%E4%BB%96/%E5%88%86%E6%9E%90%E8%BF%87%E7%A8%8B/" data-topic="开发工具"><span>分析过程</span><time>2026-03-31</time></a>
+            <button class="save" aria-label="收藏 分析过程" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
         </details>
-        
-        
         
         <details class="category-card" id="投资笔记">
-          <summary class="category-header">
-            <div class="category-icon">📒</div>
-            <div class="category-info">
-              <span class="category-name">投资笔记</span>
-              <span class="category-count">1 篇文章</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </summary>
-          <div class="articles-container">
-            
-            
-            <a href="/2026/04/15/%E7%90%86%E8%B4%A2/%E6%88%91%E7%9A%84%E4%B9%B0%E5%85%A5%E6%96%B9%E6%A1%88/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">我的交易纪律与复盘记录</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-04-15</span>
-
-              </span>
-            </a>
-            
+          <summary><span>投资笔记</span><small>1 篇</small><svg><use href="#down"/></svg></summary>
+          
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/04/15/%E7%90%86%E8%B4%A2/%E6%88%91%E7%9A%84%E4%B9%B0%E5%85%A5%E6%96%B9%E6%A1%88/" data-topic="投资笔记"><span>我的交易纪律与复盘记录</span><time>2026-04-15</time></a>
+            <button class="save" aria-label="收藏 我的交易纪律与复盘记录" aria-pressed="false"><svg><use href="#saved"/></svg></button>
           </div>
+          
         </details>
-        
-        
         
         <details class="category-card" id="数据结构">
-          <summary class="category-header">
-            <div class="category-icon">🌳</div>
-            <div class="category-info">
-              <span class="category-name">数据结构</span>
-              <span class="category-count">10 篇文章</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </summary>
-          <div class="articles-container">
-            
-            
-            <a href="/2026/06/02/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%95%B0%E7%BB%84/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">数组：连续存储与下标访问</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-06-02</span> ｜ <span class="date-publish">发布时间:2026-06-02</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/06/02/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E9%93%BE%E8%A1%A8/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">链表：节点与指针</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-06-02</span> ｜ <span class="date-publish">发布时间:2026-06-02</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/06/09/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%88%97%E8%A1%A8/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">列表与动态扩容</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-06-09</span> ｜ <span class="date-publish">发布时间:2026-06-09</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/06/17/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%A0%88/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">栈：后进先出</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-06-30</span> ｜ <span class="date-publish">发布时间:2026-06-17</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/06/30/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E9%98%9F%E5%88%97/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">队列：先进先出</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-07-07</span> ｜ <span class="date-publish">发布时间:2026-06-30</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/07/07/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%8F%8C%E5%90%91%E9%98%9F%E5%88%97/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">双端队列的两种实现</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-07-07</span> ｜ <span class="date-publish">发布时间:2026-07-07</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/07/07/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%93%88%E5%B8%8C%E8%A1%A8/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">哈希表：寻址、冲突与扩容</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-09-02</span> ｜ <span class="date-publish">发布时间:2026-07-07</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/07/23/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E4%BA%8C%E5%8F%89%E6%A0%91/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">二叉树的表示与遍历</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-07-23</span> ｜ <span class="date-publish">发布时间:2026-07-23</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/07/28/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%A0%86/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">堆与优先队列</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-07-28</span> ｜ <span class="date-publish">发布时间:2026-07-28</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/07/28/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%9B%BE/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">图的表示与遍历</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-07-30</span> ｜ <span class="date-publish">发布时间:2026-07-28</span>
-
-              </span>
-            </a>
-            
+          <summary><span>数据结构</span><small>10 篇</small><svg><use href="#down"/></svg></summary>
+          
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/06/02/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%95%B0%E7%BB%84/" data-topic="数据结构"><span>数组：连续存储与下标访问</span><time>2026-06-02</time></a>
+            <button class="save" aria-label="收藏 数组：连续存储与下标访问" aria-pressed="false"><svg><use href="#saved"/></svg></button>
           </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/06/02/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E9%93%BE%E8%A1%A8/" data-topic="数据结构"><span>链表：节点与指针</span><time>2026-06-02</time></a>
+            <button class="save" aria-label="收藏 链表：节点与指针" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/06/09/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%88%97%E8%A1%A8/" data-topic="数据结构"><span>列表与动态扩容</span><time>2026-06-09</time></a>
+            <button class="save" aria-label="收藏 列表与动态扩容" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/06/17/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%A0%88/" data-topic="数据结构"><span>栈：后进先出</span><time>2026-06-17</time></a>
+            <button class="save" aria-label="收藏 栈：后进先出" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/06/30/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E9%98%9F%E5%88%97/" data-topic="数据结构"><span>队列：先进先出</span><time>2026-06-30</time></a>
+            <button class="save" aria-label="收藏 队列：先进先出" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/07/07/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%8F%8C%E5%90%91%E9%98%9F%E5%88%97/" data-topic="数据结构"><span>双端队列的两种实现</span><time>2026-07-07</time></a>
+            <button class="save" aria-label="收藏 双端队列的两种实现" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/07/07/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%93%88%E5%B8%8C%E8%A1%A8/" data-topic="数据结构"><span>哈希表：寻址、冲突与扩容</span><time>2026-07-07</time></a>
+            <button class="save" aria-label="收藏 哈希表：寻址、冲突与扩容" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/07/23/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E4%BA%8C%E5%8F%89%E6%A0%91/" data-topic="数据结构"><span>二叉树的表示与遍历</span><time>2026-07-23</time></a>
+            <button class="save" aria-label="收藏 二叉树的表示与遍历" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/07/28/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%A0%86/" data-topic="数据结构"><span>堆与优先队列</span><time>2026-07-28</time></a>
+            <button class="save" aria-label="收藏 堆与优先队列" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/07/28/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E5%9B%BE/" data-topic="数据结构"><span>图的表示与遍历</span><time>2026-07-28</time></a>
+            <button class="save" aria-label="收藏 图的表示与遍历" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
         </details>
-        
-        
         
         <details class="category-card" id="智能体框架">
-          <summary class="category-header">
-            <div class="category-icon">🧰</div>
-            <div class="category-info">
-              <span class="category-name">智能体框架</span>
-              <span class="category-count">9 篇文章</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </summary>
-          <div class="articles-container">
-            
-            
-            <a href="/2026/04/23/agent/Openclaw/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">OpenClaw 的工作区与运行机制</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-06</span> ｜ <span class="date-publish">发布时间:2026-04-23</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/11/02/agent/%E6%B2%99%E7%AE%B1/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">沙箱的生命周期与幂等处理</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-11-02</span> ｜ <span class="date-publish">发布时间:2026-11-02</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/09/20/agent/ClaudeCode-%E6%A0%B8%E5%BF%83%E6%B5%81%E7%A8%8B/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Claude Code 的一次请求</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-09-20</span> ｜ <span class="date-publish">发布时间:2026-09-20</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/10/04/_posts/Claude/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Claude Code 架构笔记</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-05</span> ｜ <span class="date-publish">发布时间:2026-10-04</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/09/20/agent/Codex/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Codex 的运行架构与请求流程</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-06</span> ｜ <span class="date-publish">发布时间:2026-09-20</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/09/20/agent/DeepSeek-Harness/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">DeepSeek Harness 的插件架构</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-06</span> ｜ <span class="date-publish">发布时间:2026-09-20</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/09/20/agent/Hermes/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Hermes Agent 的工具与会话管理</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-06</span> ｜ <span class="date-publish">发布时间:2026-09-20</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/10/04/agent/Muse/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Meta Muse 与智能体运行框架</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-05</span> ｜ <span class="date-publish">发布时间:2026-10-04</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/11/02/%E5%B0%8F%E5%B7%A5%E5%85%B7/vibecoding%E9%85%8D%E7%BD%AE/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">AI 编程工具与项目规则</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-11-02</span> ｜ <span class="date-publish">发布时间:2026-11-02</span>
-
-              </span>
-            </a>
-            
+          <summary><span>智能体框架</span><small>9 篇</small><svg><use href="#down"/></svg></summary>
+          
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/04/23/agent/Openclaw/" data-topic="智能体框架"><span>OpenClaw 的工作区与运行机制</span><time>2026-04-23</time></a>
+            <button class="save" aria-label="收藏 OpenClaw 的工作区与运行机制" aria-pressed="false"><svg><use href="#saved"/></svg></button>
           </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/11/02/agent/%E6%B2%99%E7%AE%B1/" data-topic="智能体框架"><span>沙箱的生命周期与幂等处理</span><time>2026-11-02</time></a>
+            <button class="save" aria-label="收藏 沙箱的生命周期与幂等处理" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/09/20/agent/ClaudeCode-%E6%A0%B8%E5%BF%83%E6%B5%81%E7%A8%8B/" data-topic="智能体框架"><span>Claude Code 的一次请求</span><time>2026-09-20</time></a>
+            <button class="save" aria-label="收藏 Claude Code 的一次请求" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/10/04/_posts/Claude/" data-topic="智能体框架"><span>Claude Code 架构笔记</span><time>2026-10-04</time></a>
+            <button class="save" aria-label="收藏 Claude Code 架构笔记" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/09/20/agent/Codex/" data-topic="智能体框架"><span>Codex 的运行架构与请求流程</span><time>2026-09-20</time></a>
+            <button class="save" aria-label="收藏 Codex 的运行架构与请求流程" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/09/20/agent/DeepSeek-Harness/" data-topic="智能体框架"><span>DeepSeek Harness 的插件架构</span><time>2026-09-20</time></a>
+            <button class="save" aria-label="收藏 DeepSeek Harness 的插件架构" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/09/20/agent/Hermes/" data-topic="智能体框架"><span>Hermes Agent 的工具与会话管理</span><time>2026-09-20</time></a>
+            <button class="save" aria-label="收藏 Hermes Agent 的工具与会话管理" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/10/04/agent/Muse/" data-topic="智能体框架"><span>Meta Muse 与智能体运行框架</span><time>2026-10-04</time></a>
+            <button class="save" aria-label="收藏 Meta Muse 与智能体运行框架" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/11/02/%E5%B0%8F%E5%B7%A5%E5%85%B7/vibecoding%E9%85%8D%E7%BD%AE/" data-topic="智能体框架"><span>AI 编程工具与项目规则</span><time>2026-11-02</time></a>
+            <button class="save" aria-label="收藏 AI 编程工具与项目规则" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
         </details>
-        
-        
         
         <details class="category-card" id="智能体设计">
-          <summary class="category-header">
-            <div class="category-icon">🧭</div>
-            <div class="category-info">
-              <span class="category-name">智能体设计</span>
-              <span class="category-count">13 篇文章</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </summary>
-          <div class="articles-container">
-            
-            
-            <a href="/2026/06/09/agent/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E9%A9%B1%E5%8A%A8%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">从任务环境到智能体循环</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-06-10</span> ｜ <span class="date-publish">发布时间:2026-06-09</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/07/31/agent/ReAct/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">ReAct：交替推理与行动</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-28</span> ｜ <span class="date-publish">发布时间:2026-07-31</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/08/10/agent/Plan-and-Solve/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Plan-and-Solve：先规划，再执行</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-08-10</span> ｜ <span class="date-publish">发布时间:2026-08-10</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/08/10/agent/Reflection/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Reflection：让反馈进入下一轮</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-08-10</span> ｜ <span class="date-publish">发布时间:2026-08-10</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/08/21/agent/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">上下文工程：选择、压缩与隔离</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-22</span> ｜ <span class="date-publish">发布时间:2026-08-21</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/08/21/agent/MCP/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">MCP 如何连接模型、工具与资源</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-08-21</span> ｜ <span class="date-publish">发布时间:2026-08-21</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/08/21/agent/%E8%AE%B0%E5%BF%86/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">智能体记忆的组织与更新</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-27</span> ｜ <span class="date-publish">发布时间:2026-08-21</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/09/20/agent/mem0/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">mem0 的记忆写入与检索</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-26</span> ｜ <span class="date-publish">发布时间:2026-09-20</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/09/20/agent/Clarity/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">任务澄清与请求分流</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-09-20</span> ｜ <span class="date-publish">发布时间:2026-09-20</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/10/04/agent/%E8%B7%AF%E7%94%B1/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">多智能体编排与检查点</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-05</span> ｜ <span class="date-publish">发布时间:2026-10-04</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/08/24/agent/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">长程任务的回调与故障恢复</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-08-24</span> ｜ <span class="date-publish">发布时间:2026-08-24</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/11/02/agent/Agent-Ultimate-Edition/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">智能体的流式响应：从模型到客户端</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-11-02</span> ｜ <span class="date-publish">发布时间:2026-11-02</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/10/04/agent/RSI/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">工具与记忆的反馈机制</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-10-05</span> ｜ <span class="date-publish">发布时间:2026-10-04</span>
-
-              </span>
-            </a>
-            
+          <summary><span>智能体设计</span><small>13 篇</small><svg><use href="#down"/></svg></summary>
+          
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/06/09/agent/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E9%A9%B1%E5%8A%A8%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93/" data-topic="智能体设计"><span>从任务环境到智能体循环</span><time>2026-06-09</time></a>
+            <button class="save" aria-label="收藏 从任务环境到智能体循环" aria-pressed="false"><svg><use href="#saved"/></svg></button>
           </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/07/31/agent/ReAct/" data-topic="智能体设计"><span>ReAct：交替推理与行动</span><time>2026-07-31</time></a>
+            <button class="save" aria-label="收藏 ReAct：交替推理与行动" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/08/10/agent/Plan-and-Solve/" data-topic="智能体设计"><span>Plan-and-Solve：先规划，再执行</span><time>2026-08-10</time></a>
+            <button class="save" aria-label="收藏 Plan-and-Solve：先规划，再执行" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/08/10/agent/Reflection/" data-topic="智能体设计"><span>Reflection：让反馈进入下一轮</span><time>2026-08-10</time></a>
+            <button class="save" aria-label="收藏 Reflection：让反馈进入下一轮" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/08/21/agent/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/" data-topic="智能体设计"><span>上下文工程：选择、压缩与隔离</span><time>2026-08-21</time></a>
+            <button class="save" aria-label="收藏 上下文工程：选择、压缩与隔离" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/08/21/agent/MCP/" data-topic="智能体设计"><span>MCP 如何连接模型、工具与资源</span><time>2026-08-21</time></a>
+            <button class="save" aria-label="收藏 MCP 如何连接模型、工具与资源" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/08/21/agent/%E8%AE%B0%E5%BF%86/" data-topic="智能体设计"><span>智能体记忆的组织与更新</span><time>2026-08-21</time></a>
+            <button class="save" aria-label="收藏 智能体记忆的组织与更新" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/09/20/agent/mem0/" data-topic="智能体设计"><span>mem0 的记忆写入与检索</span><time>2026-09-20</time></a>
+            <button class="save" aria-label="收藏 mem0 的记忆写入与检索" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/09/20/agent/Clarity/" data-topic="智能体设计"><span>任务澄清与请求分流</span><time>2026-09-20</time></a>
+            <button class="save" aria-label="收藏 任务澄清与请求分流" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/10/04/agent/%E8%B7%AF%E7%94%B1/" data-topic="智能体设计"><span>多智能体编排与检查点</span><time>2026-10-04</time></a>
+            <button class="save" aria-label="收藏 多智能体编排与检查点" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/08/24/agent/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/" data-topic="智能体设计"><span>长程任务的回调与故障恢复</span><time>2026-08-24</time></a>
+            <button class="save" aria-label="收藏 长程任务的回调与故障恢复" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/11/02/agent/Agent-Ultimate-Edition/" data-topic="智能体设计"><span>智能体的流式响应：从模型到客户端</span><time>2026-11-02</time></a>
+            <button class="save" aria-label="收藏 智能体的流式响应：从模型到客户端" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/10/04/agent/RSI/" data-topic="智能体设计"><span>工具与记忆的反馈机制</span><time>2026-10-04</time></a>
+            <button class="save" aria-label="收藏 工具与记忆的反馈机制" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
         </details>
-        
-        
         
         <details class="category-card" id="机器学习">
-          <summary class="category-header">
-            <div class="category-icon">📐</div>
-            <div class="category-info">
-              <span class="category-name">机器学习</span>
-              <span class="category-count">10 篇文章</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </summary>
-          <div class="articles-container">
-            
-            
-            <a href="/2025/03/13/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%BC%95%E8%A8%80/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">机器学习入门：从样本到模型</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2025-03-13</span>
-
-              </span>
-            </a>
-            
-            <a href="/2025/02/23/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%81%87%E8%AE%BE%E7%A9%BA%E9%97%B4/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">假设空间与归纳偏好</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-08-24</span> ｜ <span class="date-publish">发布时间:2025-02-23</span>
-
-              </span>
-            </a>
-            
-            <a href="/2025/02/25/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E8%AF%84%E4%BC%B0%E6%96%B9%E6%B3%95/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">模型评估：从误差到交叉验证</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2025-02-25</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/04/09/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%AF%94%E8%BE%83%E6%A3%80%E9%AA%8C/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">模型比较与假设检验</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-04-09</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/05/08/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E7%99%BE%E9%9D%A2%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">特征归一化与梯度下降</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-05-08</span>
-
-              </span>
-            </a>
-            
-            <a href="/2025/08/15/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">线性回归的推导与实现</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2025-08-15</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/05/08/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">梯度下降的一次更新</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-05-08</span>
-
-              </span>
-            </a>
-            
-            <a href="/2025/11/06/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/MLP/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">多层感知机：从前向计算到反向传播</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2025-11-06</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/01/22/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/TitanicTutorial/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Titanic 生存预测实践</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-01-22</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/08/21/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">强化学习的基本问题与贝尔曼方程</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-08-23</span> ｜ <span class="date-publish">发布时间:2026-08-21</span>
-
-              </span>
-            </a>
-            
+          <summary><span>机器学习</span><small>10 篇</small><svg><use href="#down"/></svg></summary>
+          
+          
+          <div class="entry">
+            <a class="article-row" href="/2025/03/13/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%BC%95%E8%A8%80/" data-topic="机器学习"><span>机器学习入门：从样本到模型</span><time>2025-03-13</time></a>
+            <button class="save" aria-label="收藏 机器学习入门：从样本到模型" aria-pressed="false"><svg><use href="#saved"/></svg></button>
           </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2025/02/23/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%81%87%E8%AE%BE%E7%A9%BA%E9%97%B4/" data-topic="机器学习"><span>假设空间与归纳偏好</span><time>2025-02-23</time></a>
+            <button class="save" aria-label="收藏 假设空间与归纳偏好" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2025/02/25/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E8%AF%84%E4%BC%B0%E6%96%B9%E6%B3%95/" data-topic="机器学习"><span>模型评估：从误差到交叉验证</span><time>2025-02-25</time></a>
+            <button class="save" aria-label="收藏 模型评估：从误差到交叉验证" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/04/09/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%AF%94%E8%BE%83%E6%A3%80%E9%AA%8C/" data-topic="机器学习"><span>模型比较与假设检验</span><time>2026-04-09</time></a>
+            <button class="save" aria-label="收藏 模型比较与假设检验" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/05/08/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E7%99%BE%E9%9D%A2%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" data-topic="机器学习"><span>特征归一化与梯度下降</span><time>2026-05-08</time></a>
+            <button class="save" aria-label="收藏 特征归一化与梯度下降" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2025/08/15/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/" data-topic="机器学习"><span>线性回归的推导与实现</span><time>2025-08-15</time></a>
+            <button class="save" aria-label="收藏 线性回归的推导与实现" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/05/08/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" data-topic="机器学习"><span>梯度下降的一次更新</span><time>2026-05-08</time></a>
+            <button class="save" aria-label="收藏 梯度下降的一次更新" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2025/11/06/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/MLP/" data-topic="机器学习"><span>多层感知机：从前向计算到反向传播</span><time>2025-11-06</time></a>
+            <button class="save" aria-label="收藏 多层感知机：从前向计算到反向传播" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/01/22/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/TitanicTutorial/" data-topic="机器学习"><span>Titanic 生存预测实践</span><time>2026-01-22</time></a>
+            <button class="save" aria-label="收藏 Titanic 生存预测实践" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/08/21/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" data-topic="机器学习"><span>强化学习的基本问题与贝尔曼方程</span><time>2026-08-21</time></a>
+            <button class="save" aria-label="收藏 强化学习的基本问题与贝尔曼方程" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
         </details>
-        
-        
         
         <details class="category-card" id="算法与数学">
-          <summary class="category-header">
-            <div class="category-icon">∑</div>
-            <div class="category-info">
-              <span class="category-name">算法与数学</span>
-              <span class="category-count">8 篇文章</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </summary>
-          <div class="articles-container">
-            
-            
-            <a href="/2026/05/09/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/alog%E6%A6%82%E8%BF%B0/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">算法与复杂度入门</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-27</span> ｜ <span class="date-publish">发布时间:2026-05-09</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/05/13/math/%E5%87%BD%E6%95%B0%E7%9A%84%E6%B8%90%E8%BF%9B%E4%B8%8A%E7%95%8C/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">如何理解渐近上界</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-13</span> ｜ <span class="date-publish">发布时间:2026-05-13</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/05/09/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E8%BF%AD%E4%BB%A3%E4%B8%8E%E9%80%92%E5%BD%92/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">迭代与递归的执行过程</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-09</span> ｜ <span class="date-publish">发布时间:2026-05-09</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/07/30/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%90%9C%E7%B4%A2/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">二分查找与区间边界</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-07-30</span> ｜ <span class="date-publish">发布时间:2026-07-30</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/07/30/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%8E%92%E5%BA%8F/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">排序算法的比较与实现</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-07-30</span> ｜ <span class="date-publish">发布时间:2026-07-30</span>
-
-              </span>
-            </a>
-            
-            <a href="/2025/04/02/math/%E4%BC%AF%E5%8A%AA%E5%8A%9B%E4%B8%8D%E7%AD%89%E5%BC%8F/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">伯努利不等式的两种证明</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2025-04-02</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/05/08/math/%E6%B3%B0%E5%8B%92%E7%BA%A7%E6%95%B0-%E6%B3%B0%E5%8B%92%E5%85%AC%E5%BC%8F-%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80%E5%BC%8F/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">泰勒级数与局部近似</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-05-08</span>
-
-              </span>
-            </a>
-            
-            <a href="/2025/09/24/%E5%85%B6%E4%BB%96/%E9%9D%A2%E8%AF%95%E9%A2%98/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">两道掷骰子问题：概率与期望</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2025-09-24</span>
-
-              </span>
-            </a>
-            
+          <summary><span>算法与数学</span><small>8 篇</small><svg><use href="#down"/></svg></summary>
+          
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/05/09/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/alog%E6%A6%82%E8%BF%B0/" data-topic="算法与数学"><span>算法与复杂度入门</span><time>2026-05-09</time></a>
+            <button class="save" aria-label="收藏 算法与复杂度入门" aria-pressed="false"><svg><use href="#saved"/></svg></button>
           </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/05/13/math/%E5%87%BD%E6%95%B0%E7%9A%84%E6%B8%90%E8%BF%9B%E4%B8%8A%E7%95%8C/" data-topic="算法与数学"><span>如何理解渐近上界</span><time>2026-05-13</time></a>
+            <button class="save" aria-label="收藏 如何理解渐近上界" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/05/09/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E8%BF%AD%E4%BB%A3%E4%B8%8E%E9%80%92%E5%BD%92/" data-topic="算法与数学"><span>迭代与递归的执行过程</span><time>2026-05-09</time></a>
+            <button class="save" aria-label="收藏 迭代与递归的执行过程" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/07/30/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%90%9C%E7%B4%A2/" data-topic="算法与数学"><span>二分查找与区间边界</span><time>2026-07-30</time></a>
+            <button class="save" aria-label="收藏 二分查找与区间边界" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/07/30/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%8E%92%E5%BA%8F/" data-topic="算法与数学"><span>排序算法的比较与实现</span><time>2026-07-30</time></a>
+            <button class="save" aria-label="收藏 排序算法的比较与实现" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2025/04/02/math/%E4%BC%AF%E5%8A%AA%E5%8A%9B%E4%B8%8D%E7%AD%89%E5%BC%8F/" data-topic="算法与数学"><span>伯努利不等式的两种证明</span><time>2025-04-02</time></a>
+            <button class="save" aria-label="收藏 伯努利不等式的两种证明" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/05/08/math/%E6%B3%B0%E5%8B%92%E7%BA%A7%E6%95%B0-%E6%B3%B0%E5%8B%92%E5%85%AC%E5%BC%8F-%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80%E5%BC%8F/" data-topic="算法与数学"><span>泰勒级数与局部近似</span><time>2026-05-08</time></a>
+            <button class="save" aria-label="收藏 泰勒级数与局部近似" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2025/09/24/%E5%85%B6%E4%BB%96/%E9%9D%A2%E8%AF%95%E9%A2%98/" data-topic="算法与数学"><span>两道掷骰子问题：概率与期望</span><time>2025-09-24</time></a>
+            <button class="save" aria-label="收藏 两道掷骰子问题：概率与期望" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
         </details>
-        
-        
         
         <details class="category-card" id="编程基础">
-          <summary class="category-header">
-            <div class="category-icon">⌨️</div>
-            <div class="category-info">
-              <span class="category-name">编程基础</span>
-              <span class="category-count">3 篇文章</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </summary>
-          <div class="articles-container">
-            
-            
-            <a href="/2026/05/27/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%95%B0%E5%AD%97%E7%BC%96%E7%A0%81/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">数字编码：整数、浮点数与字符</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-27</span> ｜ <span class="date-publish">发布时间:2026-05-27</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/06/10/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E7%BC%93%E5%AD%98%E5%92%8C%E5%86%85%E5%AD%98/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">缓存、内存与访问局部性</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-06-10</span> ｜ <span class="date-publish">发布时间:2026-06-10</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/04/28/c++/CPP%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">C++ 笔记：内联、输出与圈复杂度</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-04-28</span>
-
-              </span>
-            </a>
-            
+          <summary><span>编程基础</span><small>3 篇</small><svg><use href="#down"/></svg></summary>
+          
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/05/27/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E6%95%B0%E5%AD%97%E7%BC%96%E7%A0%81/" data-topic="编程基础"><span>数字编码：整数、浮点数与字符</span><time>2026-05-27</time></a>
+            <button class="save" aria-label="收藏 数字编码：整数、浮点数与字符" aria-pressed="false"><svg><use href="#saved"/></svg></button>
           </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/06/10/%E5%8F%A4%E6%B3%95%E7%BC%96%E7%A8%8B/%E7%BC%93%E5%AD%98%E5%92%8C%E5%86%85%E5%AD%98/" data-topic="编程基础"><span>缓存、内存与访问局部性</span><time>2026-06-10</time></a>
+            <button class="save" aria-label="收藏 缓存、内存与访问局部性" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/04/28/c++/CPP%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98/" data-topic="编程基础"><span>C++ 笔记：内联、输出与圈复杂度</span><time>2026-04-28</time></a>
+            <button class="save" aria-label="收藏 C++ 笔记：内联、输出与圈复杂度" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
         </details>
-        
-        
         
         <details class="category-card" id="语言模型">
-          <summary class="category-header">
-            <div class="category-icon">💬</div>
-            <div class="category-info">
-              <span class="category-name">语言模型</span>
-              <span class="category-count">7 篇文章</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </summary>
-          <div class="articles-container">
-            
-            
-            <a href="/2026/04/23/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%96%AF%E5%9D%A6%E7%A6%8F-CS224N-NLP%E8%AF%BE%E7%A8%8B/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">CS224N 笔记：词义与向量表示</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-05-08</span> ｜ <span class="date-publish">发布时间:2026-04-23</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/07/30/agent/Tokenizer/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Tokenizer 与字节对编码</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-07-30</span> ｜ <span class="date-publish">发布时间:2026-07-30</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/06/17/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/transformer/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">Transformer 的结构与实现</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-07-31</span> ｜ <span class="date-publish">发布时间:2026-06-17</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/08/21/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/LLM-%E8%AE%AD%E7%BB%83/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">语言模型训练：从预训练到策略优化</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-08-21</span> ｜ <span class="date-publish">发布时间:2026-08-21</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/07/30/agent/Scaling-Laws%E4%B8%8E%E6%A8%A1%E5%9E%8B%E5%B9%BB%E8%A7%89/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">模型规模、训练资源与幻觉</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-07-31</span> ｜ <span class="date-publish">发布时间:2026-07-30</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/07/23/agent/%E6%8F%90%E7%A4%BA%E5%B7%A5%E7%A8%8B/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">提示工程与采样参数</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-07-30</span> ｜ <span class="date-publish">发布时间:2026-07-23</span>
-
-              </span>
-            </a>
-            
-            <a href="/2026/07/30/agent/%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9%E7%9A%84%E8%80%83%E9%87%8F/" class="article-row">
-              <span class="article-dot"></span>
-              <span class="article-name">智能体模型选型清单</span>
-              <span class="article-time">
-                <span class="date-update">更新时间:2026-07-30</span> ｜ <span class="date-publish">发布时间:2026-07-30</span>
-
-              </span>
-            </a>
-            
+          <summary><span>语言模型</span><small>7 篇</small><svg><use href="#down"/></svg></summary>
+          
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/04/23/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%96%AF%E5%9D%A6%E7%A6%8F-CS224N-NLP%E8%AF%BE%E7%A8%8B/" data-topic="语言模型"><span>CS224N 笔记：词义与向量表示</span><time>2026-04-23</time></a>
+            <button class="save" aria-label="收藏 CS224N 笔记：词义与向量表示" aria-pressed="false"><svg><use href="#saved"/></svg></button>
           </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/07/30/agent/Tokenizer/" data-topic="语言模型"><span>Tokenizer 与字节对编码</span><time>2026-07-30</time></a>
+            <button class="save" aria-label="收藏 Tokenizer 与字节对编码" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/06/17/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/transformer/" data-topic="语言模型"><span>Transformer 的结构与实现</span><time>2026-06-17</time></a>
+            <button class="save" aria-label="收藏 Transformer 的结构与实现" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/08/21/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/LLM-%E8%AE%AD%E7%BB%83/" data-topic="语言模型"><span>语言模型训练：从预训练到策略优化</span><time>2026-08-21</time></a>
+            <button class="save" aria-label="收藏 语言模型训练：从预训练到策略优化" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/07/30/agent/Scaling-Laws%E4%B8%8E%E6%A8%A1%E5%9E%8B%E5%B9%BB%E8%A7%89/" data-topic="语言模型"><span>模型规模、训练资源与幻觉</span><time>2026-07-30</time></a>
+            <button class="save" aria-label="收藏 模型规模、训练资源与幻觉" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/07/23/agent/%E6%8F%90%E7%A4%BA%E5%B7%A5%E7%A8%8B/" data-topic="语言模型"><span>提示工程与采样参数</span><time>2026-07-23</time></a>
+            <button class="save" aria-label="收藏 提示工程与采样参数" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
+          <div class="entry">
+            <a class="article-row" href="/2026/07/30/agent/%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9%E7%9A%84%E8%80%83%E9%87%8F/" data-topic="语言模型"><span>智能体模型选型清单</span><time>2026-07-30</time></a>
+            <button class="save" aria-label="收藏 智能体模型选型清单" aria-pressed="false"><svg><use href="#saved"/></svg></button>
+          </div>
+          
         </details>
         
       </div>
-    </section>
-
-  </main>
-</div>
-
-<script>
-(function(){
-    var el = document.getElementById('page-loading');
-    if (!el) return;
-    function hide(){
-        if (el.style.opacity === '0') return;
-        el.style.opacity = '0';
-        setTimeout(function(){ el.remove(); }, 300);
-    }
-    if (document.readyState === 'complete') hide();
-    else window.addEventListener('load', hide, {once:true});
-    setTimeout(hide, 5000);
-})();
-
-// 统一初始化入口
-document.addEventListener('DOMContentLoaded', function() {
-  // 主题切换时更新蛇图
-  var snakeImg = document.getElementById('snake-img');
-  var baseUrl = '';
-  
-  function updateSnake() {
-    var theme = document.documentElement.getAttribute('data-theme');
-    if (theme === 'dark') {
-      snakeImg.src = baseUrl + '/styles/images/api/snake-Dark.svg';
-    } else {
-      snakeImg.src = baseUrl + '/styles/images/api/snake-Light.svg';
-    }
-  }
-  
-  // Listen for theme change events dispatched by ThemeManager
-  document.addEventListener('themechange', updateSnake);
-  // Also listen for system preference changes
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateSnake);
-  updateSnake();
-});
-</script>
-
-    
-    <!-- Site Footer -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-content">
-      <div class="footer-info">
-        <h4>xinfan9's blog</h4>
-        <p>Actually, less is more!</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/xinfan9/" target="_blank" title="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href="mailto:11411619@qq.com" title="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </a>
-        <a href="/feed.xml" title="RSS">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-        </a>
-      </div>
-      <div class="footer-copyright">
-        <p>&copy; 2026 xinfan9. Built with Jekyll.</p>
-      </div>
+      <div id="by-date" class="shelf" hidden></div>
+      <p class="empty" hidden></p>
     </div>
-  </div>
-</footer>
-      
-    <!-- Theme Toggle Button -->
-<button type="button" class="theme-toggle" aria-label="Toggle Theme">
-  <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-  </svg>
-  <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="5"></circle>
-    <line x1="12" y1="1" x2="12" y2="3"></line>
-    <line x1="12" y1="21" x2="12" y2="23"></line>
-    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-    <line x1="1" y1="12" x2="3" y2="12"></line>
-    <line x1="21" y1="12" x2="23" y2="12"></line>
-    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-  </svg>
-</button>
-
-<!-- Back to Top Button -->
-<button type="button" class="back-to-top" aria-label="Back to Top">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="18 15 12 9 6 15"></polyline>
-  </svg>
-</button>
+    <div class="page" id="profile" hidden>
+      <div class="bio"><img src="/styles/images/api/logo.webp" alt="Xin Fang"><div><h3>Xin Fang</h3><p>搜索科学家 · 北京 · HITSZ</p></div></div>
+      <p>我研究信息检索，关心怎样把人和信息更好地连接起来。这里是我读论文、写代码和做实验时留下的笔记。</p>
+      <div class="history"><p>2024　搜索科学家</p><p>2023　搜索专家</p><p>2022　搜索架构工程师</p><p>2021　搜索业务研发工程师</p></div>
+      <div class="choices"><button data-act="library">浏览笔记</button><button data-act="contact">联系我</button></div>
+    </div>
+    <div class="page" id="contact" hidden>
+      <a class="email" href="mailto:11411619@qq.com"><svg aria-hidden="true"><use href="#mail"/></svg><span>Xin Fang<small>11411619@qq.com</small></span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      <div class="choices">
+        <button data-qr="/styles/images/api/wxzsm.jpg" aria-pressed="false" aria-controls="qr">微信</button>
+        <button data-qr="/styles/images/api/qq.jpg" aria-pressed="false" aria-controls="qr">QQ</button>
+      </div>
+      <img id="qr" alt="" hidden>
+      <div class="choices"><a href="https://github.com/xinfan9/" target="_blank" rel="noopener">GitHub ↗</a><a href="/feed.xml">RSS 订阅 ↗</a></div>
+    </div>
+    <div class="page" id="settings" hidden>
+      <label>显示物件提示<input type="checkbox" id="markers"></label>
+      <label>减少动态效果<input type="checkbox" id="motion"></label>
+      <label>调暗书房灯光<input type="checkbox" id="night"></label>
+      <label>文章深色模式<input type="checkbox" id="reading"></label>
+      <p>拖动画面环顾，滚轮或双指缩放。点电脑看项目，点键盘搜索，点电话联系我。点书本翻阅笔记，点沙漏计时，点台历或电子钟查看日历，点收音机选歌，点台灯调节灯光。</p>
+      <div class="keys"><p>1 / 2 / 3　全景、书桌、水族窗</p><p>W A S D 或方向键　移动视角</p><p>P　项目　　/　搜索　　M　音乐</p><p>T　计时　　C　日历　　H　隐藏界面</p><p>Esc　关闭面板或返回全景</p></div>
+      <a href="/library/">打开列表版首页 ↗</a>
+    </div>
+  </dialog>
+  <noscript><a href="/library/">打开知识库 →</a></noscript>
+</main>
 
     
   </body>
