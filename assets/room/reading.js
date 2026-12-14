@@ -1,5 +1,3 @@
-import {portrait} from './portrait.js?v=turn2';
-
 // A single loose sheet behind the illustrated page edges. All positions are
 // in workdesk.webp coordinates, so the binding stays put at any camera zoom.
 const {sin,cos,PI}=Math;
@@ -131,85 +129,26 @@ function eye(c,outline,x,y,r) {
   c.restore();
 }
 
-function gaze(c,dx,up,alpha) {
-  c.save();
-  c.globalAlpha=alpha;
-  const right=`M1095 379.3C1097 ${370-2.65*up} 1109 ${375-5.8*up} 1123 370`;
-  eye(c,right+'Q1104 383.6 1095 379.3',1107+dx,375-2.7*up,8.05);
-  draw(c,right+`L1129 367Q1126 370.4 1122 371.2C1108 ${376-5.8*up} 1099 ${373-3*up} 1095 379.3`,'#26132a');
-  const left=`M1045 387.7Q1056 ${380-3.7*up} 1063.4 387.8`;
-  eye(c,left+'Q1054 395 1045 387.7',1054+.7*dx,388-1.95*up,6.15);
-  draw(c,left+`Q1057 ${383.8-3.7*up} 1045 388.6`,'#24152e');
-  rim(c);
-  c.restore();
-}
-
-// Reflections of the window travel over the lower edge of the near lens
-// as its normal changes. Leave both pupils and the rims legible.
-function reflection(c,lift,turn) {
-  if(lift<=0) return;
-  c.save();
-  c.globalAlpha=lift;
-  c.clip(new Path2D('M1081 381C1081 358 1114 357 1123 376C1144 419 1084 414 1081 381Z'));
-  const x=1143-62*turn,y=410-12*lift;
-  const light=c.createLinearGradient(x-7,y-7,x+8,y+4);
-  light.addColorStop(0,'#c4efff00');
-  light.addColorStop(.4,'#d6f7ff38');
-  light.addColorStop(.5,'#effdff48');
-  light.addColorStop(.58,'#adf0ff08');
-  light.addColorStop(.83,'#86d6ff24');
-  light.addColorStop(1,'#a8e7ff00');
-  c.fillStyle=light;c.fillRect(1080,383,51,26);
-  const blue=c.createLinearGradient(1101,380,1104,405);
-  blue.addColorStop(0,'#4baaff00');blue.addColorStop(1,'#88e2ff30');
-  c.fillStyle=blue;c.fillRect(1080,380,51,30);
-  c.restore();
-}
-
-// Minimum-jerk joint motion. The eyes acquire a fish before the head
-// follows, and find the page again while the shoulders are still settling.
-function glance(c,t,head,target) {
-  function move(start,end) {
-    const u=Math.min(1,Math.max(0,(t-start)/(end-start)));
-    return u*u*u*(10+u*(6*u-15));
-  }
-  const pulse=(a,b,d,e)=>move(a,b)-move(d,e);
-  const up=pulse(.039,.083,.647,.73);
-  const lift=pulse(.058,.271,.681,.938),turn=pulse(.060,.284,.667,.93);
-  const lean=pulse(.095,.369,.7,.994)-.22*pulse(.382,.61,.722,.944);
-  const breath=pulse(.038,.324,.354,.678)+.52*pulse(.604,.775,.796,.992);
-  const notice=pulse(.074,.235,.235,.398),nod=pulse(.811,.912,.912,.995);
-  const {x,y}=target?.()??{x:640+140*t,y:130};
-  const high=(180-y)/156,side=(x-650)/240;
-  const follow=pulse(.265,.405,.609,.715);
-  const blinkTime=(t-.648)/.059;
-  const closing=blinkTime>0 && blinkTime<1;
-  const focus=closing ? 1-pulse(.648,.663,.682,.707) : 1;
-  const dx=-5.5+2.1*side+.65*follow+.8*move(.443,.465);
-  gaze(c,up*dx,up*(1.24+.27*high),smooth(up*2)*focus);
-  if(closing) blink(c,blinkTime);
-  reflection(c,lift,turn);
-  soften(c,.72*pulse(.268,.476,.61,.821));
-  head.draw({
-    lift:lift*(.99+.135*high)+.066*notice-.055*follow-.034*nod,
-    turn:turn*(1.04-.19*side)+.052*notice-.064*move(.45,.659)*turn,
-    lean,breath,
-    sway:2.8*(pulse(.051,.151,.151,.267)-.66*pulse(.192,.303,.303,.422)
-      -pulse(.687,.793,.793,.914)+.55*nod),
-    mix:pulse(0,.053,.95,1)
-  });
-}
-
 function followText(c,t) {
   // Short fixations separated by quick jumps, then a return to the next line.
   const step=start=>smooth((t-start)/.045);
   const x=-2.8+2*step(.16)+2.1*step(.3)+1.6*step(.42)-5.7*step(.52)+2.6*step(.66)+2*step(.79);
   const k=pulse(t,.08,.11);
-  gaze(c,x*k,0,k);
+  const dx=x*k;
+  c.save();
+  c.globalAlpha=k;
+  const right='M1095 379.3C1097 370 1109 375 1123 370';
+  eye(c,right+'Q1104 383.6 1095 379.3',1107+dx,375,8.05);
+  draw(c,right+'L1129 367Q1126 370.4 1122 371.2C1108 376 1099 373 1095 379.3','#26132a');
+  const left='M1045 387.7Q1056 380 1063.4 387.8';
+  eye(c,left+'Q1054 395 1045 387.7',1054+.7*dx,388,6.15);
+  draw(c,left+'Q1057 383.8 1045 388.6','#24152e');
+  rim(c);
+  c.restore();
 }
 
-function soften(c,k) {
-  if(!k) return;
+function smile(c,t) {
+  const k=pulse(t,.32,.37);
   c.save();
   c.globalAlpha=k;
   const glow=c.createRadialGradient(1118,415,0,1118,415,19);
@@ -231,10 +170,6 @@ function soften(c,k) {
   draw(c,`M1094 445Q1115 439 ${x} ${y-.5}Q${x+2} ${y+1.5} 1094 445.7`,'#72243a');
   draw(c,`M1111 439Q1122 ${y+2} ${x} ${y-.5}Q${x+2} ${y+1.7} 1111 439`,'#46152b');
   c.restore();
-}
-
-function smile(c,t) {
-  soften(c,pulse(t,.32,.37));
   lids(c,pulse(t,.24,.42));
 }
 
@@ -246,8 +181,8 @@ function doubleBlink(c,t) {
 // Alternate ordinary blinks with a shuffled selection of longer expressions.
 // Refilling the bag only when empty keeps one expression from dominating.
 function expressions() {
-  const choices=[[4950,glance],[2180,followText],[1780,smile],[610,doubleBlink]];
-  let bag=choices.slice(1),previous,special=false;
+  const choices=[[2180,followText],[1780,smile],[610,doubleBlink]];
+  let bag=[],previous,special=false;
   return first=>{
     const delay=first?1650+Math.random()*1500:3000+Math.random()*4200;
     if(first || !special) {
@@ -255,11 +190,6 @@ function expressions() {
       return [delay,235+Math.random()*60,blink];
     }
     special=false;
-    // Let the first sheet settle before looking up, then resume random timing.
-    if(!previous) {
-      previous=choices[0];
-      return [5500,...previous];
-    }
     if(!bag.length)bag=choices.slice();
     const available=bag.filter(item=>item!==previous);
     previous=available[Math.floor(Math.random()*available.length)];
@@ -270,7 +200,7 @@ function expressions() {
 
 // Sleep between actions. The two small layers can enter and leave the
 // viewport independently when the camera moves, especially in portrait.
-function occasional(canvas,busy,next,action,head,findFish) {
+function occasional(canvas,busy,next) {
   const c=canvas.getContext('2d');
   if(!c) return ()=>{};
   c.scale(canvas.width/canvas.offsetWidth,canvas.height/canvas.offsetHeight);
@@ -282,29 +212,16 @@ function occasional(canvas,busy,next,action,head,findFish) {
     c.clearRect(0,0,canvas.width,canvas.height);
     c.restore();
   }
-  function stop() {
-    clear();
-    if(action.owner===canvas) action.owner=null;
-    head?.reset();
-  }
   function schedule(first) {
     const [delay,span,draw]=next(first);
     timer=setTimeout(function startAction(){
-      // Wait for the other movement to finish. Ordinary blinks can overlap a turn.
-      const exclusive=draw===glance || draw===turnPage;
-      if(busy() || (exclusive && action.owner)) {
-        timer=setTimeout(startAction,650);
-        return;
-      }
-      if(exclusive) action.owner=canvas;
-      const target=draw===glance && findFish ? findFish() : null;
+      if(busy()) {timer=setTimeout(startAction,650);return}
       const start=performance.now();
       function step(now) {
-        const t=(now-start)/span;
-        // Don't snap back to the reading pose during the camera's zoom.
-        if(t>=1 || (draw!==glance && busy())) {stop();schedule(false);return}
         clear();
-        draw(c,Math.max(0,t),head,target);
+        const t=(now-start)/span;
+        if(t>=1 || busy()) {schedule(false);return}
+        draw(c,Math.max(0,t));
         frame=requestAnimationFrame(step);
       }
       frame=requestAnimationFrame(step);
@@ -313,8 +230,8 @@ function occasional(canvas,busy,next,action,head,findFish) {
   function update() {
     clearTimeout(timer);
     cancelAnimationFrame(frame);
-    stop();
-    if(enabled && visible && !document.hidden) {head?.prepare();schedule(true)}
+    clear();
+    if(enabled && visible && !document.hidden) schedule(true);
   }
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
@@ -324,13 +241,11 @@ function occasional(canvas,busy,next,action,head,findFish) {
   return on=>{if(enabled!==on) {enabled=on;update()}};
 }
 
-export function reading(busy,findFish) {
-  const action={owner:null};
+export function reading(busy) {
   const paper=occasional(document.querySelector('#book-leaf'),busy,first=>[
     first?3500+Math.random()*2200:19000+Math.random()*23000,
     1550+Math.random()*400,turnPage
-  ],action);
-  const eyes=document.querySelector('#expression');
-  const face=occasional(eyes,busy,expressions(),action,portrait(eyes),findFish);
+  ]);
+  const face=occasional(document.querySelector('#expression'),busy,expressions());
   return on=>{paper(on);face(on)};
 }

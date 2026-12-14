@@ -179,27 +179,12 @@ export function aquarium(canvas) {
     if(f.mode==='gulp'&&f.age>.58)mode('cruise');
     if(f.x>1605||f.x<50)encounter(-d);
   }
-  // Select one swimmer that will cross the open pane during the glance.
-  // Keep the same fish even when another swims past it.
-  function swimmer(i,t) {
-    const d=i<9?1:-1;
-    const x=wrap(t*d*35+107*i+57*cos(3*i),1480)+110;
-    const y=(d>0?84:281)+31*sin(.7*t+i*3)+24*sin(i);
-    return {x,y,d};
-  }
-  function findFish() {
-    let best=Infinity,id=0;
-    for(let i=0;i<18;i++) {
-      const {x,y}=swimmer(i,elapsed+2);
-      const cost=Math.abs(x-637)+.65*Math.abs(y-135)-10*(i%4);
-      if(cost<best) {best=cost;id=i}
-    }
-    return ()=>swimmer(id,elapsed);
-  }
   function paint(t) {
     c.clearRect(145,-40,W,H);water(t);
     for(let i=0;i<18;i++) {
-      const {x,y,d}=swimmer(i,t);
+      const d=i<9?1:-1;
+      const x=wrap(t*d*35+107*i+57*cos(3*i),1480)+110;
+      const y=(d>0?84:281)+31*sin(.7*t+i*3)+24*sin(i);
       c.globalAlpha=.8;minnow(x,y,.36+(i%4)*.08,d,i%4,t*5+i,.1*cos(t+i));
     }
     c.globalAlpha=1;
@@ -236,5 +221,5 @@ export function aquarium(canvas) {
     if(enabled&&!document.hidden) {last=performance.now();id=requestAnimationFrame(frame)}
   }
   document.addEventListener('visibilitychange',update);
-  return {findFish,animate(on){enabled=on;update()}};
+  return on=>{enabled=on;update()};
 }

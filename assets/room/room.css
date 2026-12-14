@@ -14,7 +14,7 @@
   color-scheme: dark;
 }
 [hidden], .symbols {display:none!important}
-.room, .stage, .hud, .shade, .furnishing, .interior, #objects {position:absolute; inset:0}
+.room, .stage, .hud, .shade, .interior, #objects {position:absolute; inset:0}
 .room {position:fixed; overflow:hidden; isolation:isolate}
 .stage {touch-action:none; cursor:grab; overflow:hidden}
 .world {position:absolute; width:1672px; height:941px; transform-origin:0 0; will-change:transform}
@@ -25,17 +25,6 @@
 }
 .sea {position:absolute; inset:0; background:#005eae url(reef.webp) center/cover; pointer-events:none}
 .seat-lights {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
-/* Reveal the moving sea behind the lifted fringe. Keep the rails and the
-   animation layers in the same coordinate space as the chair. */
-.looking .furnishing {
-  mask:linear-gradient(black 0 0),linear-gradient(rgb(0 0 0 / var(--pose)) 0 0) 963px 200px / 233px 147px no-repeat;
-  -webkit-mask-composite:xor;
-  mask-composite:exclude
-}
-#head,#neck {position:absolute;left:920px;top:140px;width:520px;height:568px;pointer-events:none;visibility:hidden}
-.looking #head,.looking #neck {visibility:visible}
-.looking #neck {opacity:var(--pose)}
-.looking #expression {visibility:hidden}
 #expression {position:absolute; left:1040px; top:360px; width:98px; height:98px; pointer-events:none; filter:blur(.42px)}
 #book-leaf {position:absolute; left:676px; top:618px; width:208px; height:152px; pointer-events:none}
 .still .seat-lights {display:none}
