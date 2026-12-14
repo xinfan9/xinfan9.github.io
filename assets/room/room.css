@@ -27,9 +27,14 @@
 .seat-lights {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
 /* Reveal the moving sea behind the lifted fringe. Keep the rails and the
    animation layers in the same coordinate space as the chair. */
-.looking .furnishing {clip-path:path(evenodd,"M0 0H1672V941H0Z M972 200H1196V230L1135 273L974 353L963 353L967 294Z")}
-#head,#neck {position:absolute;left:936px;top:136px;width:368px;height:384px;pointer-events:none;visibility:hidden}
+.looking .furnishing {
+  mask:linear-gradient(black 0 0),linear-gradient(rgb(0 0 0 / var(--pose)) 0 0) 963px 200px / 233px 147px no-repeat;
+  -webkit-mask-composite:xor;
+  mask-composite:exclude
+}
+#head,#neck {position:absolute;left:920px;top:140px;width:520px;height:568px;pointer-events:none;visibility:hidden}
 .looking #head,.looking #neck {visibility:visible}
+.looking #neck {opacity:var(--pose)}
 .looking #expression {visibility:hidden}
 #expression {position:absolute; left:1040px; top:360px; width:98px; height:98px; pointer-events:none; filter:blur(.42px)}
 #book-leaf {position:absolute; left:676px; top:618px; width:208px; height:152px; pointer-events:none}

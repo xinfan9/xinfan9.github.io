@@ -1,7 +1,7 @@
 import {camera} from './camera.js?v=book1';
 import {library} from './library.js';
-import {aquarium} from './aquarium.js?v=reef1';
-import {reading} from './reading.js?v=lookout1';
+import {aquarium} from './aquarium.js?v=reef2';
+import {reading} from './reading.js?v=turn2';
 import {deskCalendar} from './calendar.js';
 import {deskKeyboard} from './keyboard.js?v=click1';
 import {player, clock} from './sound.js?v=book1';
@@ -29,7 +29,7 @@ night.checked=get('dimRoom',false);
 markers.checked=get('showSpots',false);
 $('#reading').checked=document.documentElement.dataset.theme==='dark';
 const reduced=()=>motion.checked;
-let animateScene;
+let scene;
 function settings() {
   body.classList.toggle('night',night.checked);
   body.classList.toggle('no-marks',!markers.checked);
@@ -37,7 +37,7 @@ function settings() {
   const rails=$('.seat-lights');
   if(reduced()) rails.pauseAnimations();
   else rails.unpauseAnimations();
-  animateScene?.(!reduced());
+  scene?.animate(!reduced());
   animateKeys(!reduced());
   animateReading(!reduced());
   const lamp=$('.object[data-act=light]');
@@ -65,7 +65,7 @@ function hint(el) {
 }
 const cam=camera(reduced,busy,hint);
 const animateKeys=deskKeyboard(busy);
-const animateReading=reading(busy);
+const animateReading=reading(busy,()=>scene?.findFish());
 const books=library({get,set,notice,open});
 const sound=player({notice,get,set});
 const timer=clock({notice,get,set});
@@ -194,7 +194,7 @@ document.addEventListener('keydown',e=>{
   if(name && !e.repeat) {e.preventDefault(); act(name)}
   else cam.move(({arrowleft:'a',arrowright:'d',arrowup:'w',arrowdown:'s'})[k]||k);
 });
-try {animateScene=aquarium($('#aquatic'))} catch {motion.checked=true; motion.disabled=true}
+try {scene=aquarium($('#aquatic'))} catch {motion.checked=true; motion.disabled=true}
 settings();
 body.classList.add('ready');
 books.hashPage();
