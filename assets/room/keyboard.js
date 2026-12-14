@@ -48,15 +48,9 @@ export function deskKeyboard(busy) {
   // The visual keyboard and its single search button share the exact same plane.
   board.style.cssText=target.style.cssText;
   const keys=buildKeys(board);
-  let enabled=false, visible=false, lastHardware=-Infinity;
-  // Project key centres onto the desk once, in the same world space as the hands.
-  const plane=new DOMMatrix(getComputedStyle(board).transform);
-  const cx=board.offsetWidth/2,cy=board.offsetHeight/2;
-  const positions=new Map();
-  for(const [code,key] of keys) {
-    const p=plane.transformPoint({x:key.offsetLeft+key.offsetWidth/2-cx,y:key.offsetTop+key.offsetHeight/2-cy});
-    positions.set(code,[parseFloat(board.style.left)+cx+p.x/p.w,parseFloat(board.style.top)+cy+p.y/p.w]);
-  }
+  const alphabet=[...keys.keys()].filter(code=>code.startsWith('Key'));
+  const pick=()=>alphabet[Math.floor(Math.random()*alphabet.length)];
+  let enabled=false, visible=false, pending, lastHardware=-Infinity;
   const ready=()=>enabled && visible && !document.hidden;
   function press(code) {
     if(!ready()) return;
@@ -67,8 +61,22 @@ export function deskKeyboard(busy) {
     } else key.classList.add('pressed');
   }
   board.addEventListener('animationend',event=>event.target.classList.remove('pressed'));
+  // A short backlight and key-travel sequence. Never synthesize input events.
+  function schedule(delay,remaining=0) {
+    clearTimeout(pending);
+    if(!ready()) return;
+    pending=setTimeout(()=>{
+      if(busy()) {schedule(4000); return}
+      if(!remaining) remaining=6+Math.floor(Math.random()*5);
+      const code=remaining===1?'Enter':remaining===4?'Space':pick();
+      press(code);
+      if(remaining>1) schedule((code==='Space'?300:105)+Math.random()*125,remaining-1);
+      else schedule(14000+Math.random()*16000);
+    },delay);
+  }
   function update() {
     for(const key of board.querySelectorAll('.pressed')) key.classList.remove('pressed');
+    schedule(2600);
   }
   const observer=new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
@@ -76,12 +84,17 @@ export function deskKeyboard(busy) {
   });
   observer.observe(board);
   document.addEventListener('visibilitychange',update);
+  function respond(code) {
+    if(!ready()) return;
+    press(code);
+    schedule(15000);
+  }
   target.addEventListener('pointerdown',event=>{
     if(!ready()||event.button!==0) return;
     const {offsetX:x,offsetY:y}=event;
     for(const [code,key] of keys) {
       const dx=x-key.offsetLeft,dy=y-key.offsetTop;
-      if(dx>=-1 && dx<key.offsetWidth+1 && dy>=-1 && dy<19) {press(code); break}
+      if(dx>=-1 && dx<key.offsetWidth+1 && dy>=-1 && dy<19) {respond(code); break}
     }
   });
   document.addEventListener('keydown',event=>{
@@ -89,16 +102,16 @@ export function deskKeyboard(busy) {
     if(busy() && event.target!==search) return;
     if(keys.has(event.code)) {
       lastHardware=event.timeStamp;
-      press(event.code);
+      respond(event.code);
     }
   });
   // On-screen keyboards can emit characters without a hardware code.
   search.addEventListener('beforeinput',event=>{
     if(event.timeStamp-lastHardware<80||event.isComposing||!event.data||event.data.length!==1) return;
     const c=event.data;
-    if(/^[a-z]$/i.test(c)) press('Key'+c.toUpperCase());
-    else if(/^[0-9]$/.test(c)) press('Digit'+c);
-    else if(c===' ') press('Space');
+    if(/^[a-z]$/i.test(c)) respond('Key'+c.toUpperCase());
+    else if(/^[0-9]$/.test(c)) respond('Digit'+c);
+    else if(c===' ') respond('Space');
   });
-  return {press,centre:code=>positions.get(code),enable(on){enabled=on; update()}};
+  return on=>{enabled=on; update()};
 }

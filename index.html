@@ -19,12 +19,12 @@
 	</style>
 
 	
-	<link rel="preload" as="image" href="/assets/room/reef.webp" fetchpriority="high">
+	<link rel="preload" as="image" href="/assets/room/workdesk.webp" fetchpriority="high">
 	
 
 	
-	<link rel="stylesheet" href="/assets/room/room.css?v=1797248765">
-	<script type="module" src="/assets/room/room.js?v=1797248765"></script>
+	<link rel="stylesheet" href="/assets/room/room.css?v=1797249538">
+	<script type="module" src="/assets/room/room.js?v=1797249538"></script>
 	
 
 	<link rel="canonical" href="https://xinfang.site/">
@@ -139,8 +139,8 @@
   <h1 class="sr-only" id="site-title">Xin Fang 的海底书房</h1>
   <div class="stage" id="stage" aria-label="海底书房。拖动环顾，滚轮拉近，按数字键切换视角，点击物件进入。">
     <div class="world" id="world">
-      <div class="interior" aria-hidden="true"></div>
       <div class="sea" aria-hidden="true"><canvas id="aquatic"></canvas></div>
+      <div class="interior" aria-hidden="true"></div>
       <svg class="seat-lights" viewBox="0 0 1672 941" fill="none" stroke-linecap="round" aria-hidden="true">
         <defs>
           <linearGradient id="rail-spectrum" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-200" y2="400" spreadMethod="repeat">
@@ -156,69 +156,11 @@
           </linearGradient>
         </defs>
         <g stroke="url(#rail-spectrum)">
-          <path stroke-width="6" d="M698 941Q613 733 745 671C847 612 969 709 1023 612C1088 502 1030 352 1131 263Q1157 235 1210 230"/>
-          <path stroke-width="12" d="M1181 941C1215 840 1286 743 1421 758C1486 762 1451 667 1489 481C1517 333 1569 209 1471 214"/>
+          <path stroke-width="7" d="M612 860 C592 799 583 757 623 705 C654 661 696 633 756 632 C813 629 895 668 913 630 C941 588 959 526 960 470 C961 415 956 370 982 325"/>
+          <path stroke-width="13" d="M1223 946 C1257 868 1320 792 1371 784 C1406 780 1452 793 1477 787 C1499 779 1509 731 1512 667 C1519 509 1522 365 1525 280 Q1529 210 1478 210"/>
         </g>
       </svg>
       <div class="lamp-glow"></div>
-      <!-- The two arms are drawn over the real keyboard and desk by companion.js. -->
-<svg id="companion" class="illustration" viewBox="0 0 1672 941" aria-hidden="true">
-  <defs>
-    <linearGradient id="jacket" x1="0" x2="1" y1=".25" y2=".58">
-      <stop stop-color="#fff2cd"/><stop offset=".2" stop-color="#eeebff"/><stop offset=".58" stop-color="#bbbfe9"/><stop offset=".88" stop-color="#9194ca"/><stop offset="1" stop-color="#6d70b1"/>
-    </linearGradient>
-    <linearGradient id="hood" x2=".2" y2="1">
-      <stop stop-color="#769ddf"/><stop offset=".38" stop-color="#4457a1"/><stop offset="1" stop-color="#191d4a"/>
-    </linearGradient>
-    <linearGradient id="neck">
-      <stop stop-color="#ffc286"/><stop offset=".3" stop-color="#dd846e"/><stop offset=".8" stop-color="#ffb594"/><stop offset="1" stop-color="#ca7281"/>
-    </linearGradient>
-    <linearGradient id="lid" x2=".2" y2="1">
-      <stop stop-color="#e28b6c"/><stop offset=".72" stop-color="#ffba9b"/><stop offset="1" stop-color="#f7ac89"/>
-    </linearGradient>
-    <linearGradient id="surface" x1="0" x2="1" y1=".4" y2=".35">
-      <stop stop-color="#373979" stop-opacity="0"/><stop offset=".42" stop-color="#293774"/><stop offset=".74" stop-color="#1e2958"/><stop offset="1" stop-color="#151934"/>
-    </linearGradient>
-    <linearGradient id="table-edge">
-      <stop stop-color="#4acbfd"/><stop offset=".45" stop-color="#a9fbff"/><stop offset="1" stop-color="#6878ee"/>
-    </linearGradient>
-  </defs>
-  <g id="reader-torso" stroke-linejoin="round" stroke-linecap="round">
-    <!-- Collar, cotton tee, loose two-tone jacket. -->
-    <path fill="url(#hood)" stroke="#362953" stroke-width="3" d="M1002 509Q959 490 977 434Q985 411 1038 396L1147 383Q1221 379 1247 432Q1287 445 1263 534L1206 642Z"/>
-    <path fill="#1c2045" d="M980 462Q1007 399 1128 400Q1200 407 1223 452L1207 515L1035 578Z"/>
-    <path fill="url(#neck)" stroke="#8b4e67" stroke-width="2" d="M1064 357L1149 368Q1161 449 1204 481Q1174 540 1099 548Q1018 550 1029 512Q1059 473 1064 357"/>
-    <path fill="#773047" opacity=".48" d="M1058 400L1148 373L1157 413Q1078 462 1041 500Z"/>
-    <path fill="url(#jacket)" stroke="#6e6998" stroke-width="2" d="M991 466L1033 480Q1076 528 1185 452L1256 494Q1316 510 1318 590L1281 941H827Q857 799 882 629Q904 519 937 490Z"/>
-    <path fill="url(#hood)" d="M1020 489Q1059 536 1184 459Q1089 553 1050 698L992 941H849L883 859Q971 636 1020 489"/>
-    <path fill="none" stroke="#908dcd" stroke-width="4" d="M1024 500Q1067 548 1176 470"/>
-    <path fill="#13183d" opacity=".58" d="M981 669L1008 552L963 625L945 672L1023 617L959 686L900 802L1052 675L936 730Z"/>
-    <path fill="#f3d099" d="M998 548l5 8 10 2-8 6 1 10-8-5-9 5 2-10-8-6 10-2Z"/>
-    <path fill="#7478bc" d="M1182 503L1264 519L1268 632L1151 841L1025 855L1088 696L1114 599Z"/>
-    <path fill="url(#jacket)" d="M1188 456Q1299 526 1238 605L1209 661L1187 683L1177 743L1220 736L1110 859L1099 926L998 919Q975 770 1060 613Z"/>
-    <path fill="#6166a4" opacity=".58" d="M1174 539Q1093 614 1080 682L1168 609L1119 691L1052 723L1100 720L1048 774L1163 741L1211 670L1225 540Z"/>
-    <path fill="#fff9df" d="M989 467Q946 495 924 559L900 628L927 603L892 719L980 516Z"/>
-    <path fill="url(#hood)" stroke="#434577" stroke-width="2" d="M982 411Q948 434 937 498L986 522L934 601L969 592L1029 505Q973 458 982 411M1170 450Q1236 426 1239 410Q1285 425 1290 476L1259 504L1230 495L1227 512L1118 540L1053 618L1047 586Q1093 518 1170 450"/>
-    <path fill="none" stroke="#8bcbfa" stroke-width="3" d="M1288 469Q1282 438 1251 428M1225 493L1146 510Q1102 533 1073 577M966 439L956 475"/>
-    <path fill="none" stroke="#444b82" stroke-width="6" d="M1028 506Q966 568 893 768M1182 452Q1006 607 983 835"/>
-    <path fill="none" stroke="#fff1cc" stroke-width="2" d="M1021 508Q955 580 886 767M1187 454Q1012 607 989 835"/>
-    <path fill="none" stroke="#fff3de" stroke-width="5" d="M1126 542Q1107 598 1102 655M985 516Q942 557 938 601"/>
-    <path fill="none" stroke="#d58147" stroke-width="6" d="M1102 653l-1 13M938 601l-3 11"/>
-  </g>
-  <g id="reader-head" transform="translate(1105 411) rotate(-10) scale(.292) translate(-690 -1010)">
-    <image width="1254" height="1254" href="/assets/room/copper.webp"/>
-    <g id="eyelids" visibility="hidden">
-      <path fill="url(#lid)" d="M394 720Q406 693 458 687L485 683L495 695L510 698L488 681L555 674Q556 706 518 727Q470 749 435 738L420 716L408 724Z"/>
-      <path fill="#45212c" d="M393 716Q455 748 549 691L565 682Q485 752 413 728L405 722L390 724L401 720Z"/>
-      <path fill="#ffbb8f" d="M249 745L294 743L298 778L277 781Z"/>
-      <path fill="#50202a" d="M241 745Q273 771 300 762L300 771Q271 777 241 745Z"/>
-    </g>
-  </g>
-  <path fill="#171937" d="M849 579Q920 580 935 644L1004 884L1065 941H862L835 608Z"/>
-  <path fill="url(#surface)" d="M318 570H827Q885 570 904 618L984 865Q993 900 1041 941H318Z"/>
-  <path fill="none" stroke="url(#table-edge)" stroke-width="5" d="M828 572Q889 572 906 619L986 867Q997 906 1043 941"/>
-</svg>
-
       <div class="key-bed" aria-hidden="true"></div>
       <time id="desk-date" aria-hidden="true"><span></span><b></b><small></small></time>
       <time id="time-label" class="digits">
@@ -260,7 +202,6 @@
         </g>
       </svg>
       <div class="tape"><i></i><i></i></div>
-      <canvas id="writing-desk" aria-hidden="true"></canvas>
       <div id="objects"></div>
     </div>
   </div>
@@ -947,8 +888,8 @@
       <label>减少动态效果<input type="checkbox" id="motion"></label>
       <label>调暗书房灯光<input type="checkbox" id="night"></label>
       <label>文章深色模式<input type="checkbox" id="reading"></label>
-      <p>拖动画面环顾，滚轮或双指缩放。点电脑看项目，点键盘搜索，点电话联系我。点书本翻阅笔记，点沙漏计时，点台历或电子钟查看日历，点收音机选歌，点台灯调节灯光，点耳机或按 R 切换陪伴动作。</p>
-      <div class="keys"><p>1 / 2 / 3　全景、书桌、水族窗</p><p>W A S D 或方向键　移动视角</p><p>P　项目　　/　搜索　　M　音乐</p><p>R　换动作　　T　计时　　C　日历　　H　隐藏界面</p><p>Esc　关闭面板或返回全景</p></div>
+      <p>拖动画面环顾，滚轮或双指缩放。点电脑看项目，点键盘搜索，点电话联系我。点书本翻阅笔记，点沙漏计时，点台历或电子钟查看日历，点收音机选歌，点台灯调节灯光。</p>
+      <div class="keys"><p>1 / 2 / 3　全景、书桌、水族窗</p><p>W A S D 或方向键　移动视角</p><p>P　项目　　/　搜索　　M　音乐</p><p>T　计时　　C　日历　　H　隐藏界面</p><p>Esc　关闭面板或返回全景</p></div>
       <a href="/library/">打开列表版首页 ↗</a>
     </div>
   </dialog>

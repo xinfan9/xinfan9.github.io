@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s);
 const pad=n=>String(n).padStart(2,'0');
 const time=s=>[...(s>=3600?[Math.floor(s/3600)]:[]),Math.floor(s/60)%60,Math.floor(s%60)].map(pad).join(':');
 
-export function clock({notice,get,set,onPhase}) {
+export function clock({notice,get,set}) {
   const values=get('durations',{cycles:1,focus:25,rest:2});
   const setup=$('.timer-setup'), mini=$('#ticking'), play=$('.timer-play');
   let mode='pomodoro', running=false, elapsed=0, started, lastPhase, interval;
@@ -15,7 +15,6 @@ export function clock({notice,get,set,onPhase}) {
     const label=watch?'秒表':(rest?'休息':'专注')+'　'+cycle+' / '+values.cycles;
     if(lastPhase && lastPhase!==label) notice(label);
     lastPhase=label;
-    onPhase(!running?'idle':watch||!rest?'focus':'break');
     const left=(rest?period:focus)-seconds%period;
     const output=time(watch?seconds:left);
     setup.hidden=watch||active;

@@ -18,14 +18,13 @@
 .room {position:fixed; overflow:hidden; isolation:isolate}
 .stage {touch-action:none; cursor:grab; overflow:hidden}
 .world {position:absolute; width:1672px; height:941px; transform-origin:0 0; will-change:transform}
-.interior {background:url(reef.webp) center/cover}
-.sea {
-  position:absolute; inset:0; pointer-events:none;
-  /* The animated water stays behind the window frames and shelf. */
-  clip-path:path("M219 0H410L414 429H400V293Q399 279 388 278L221 275L220 216Q316 160 219 121Z M449 0H777V375H731Q721 375 721 383V397L715 401V428H659V347Q669 334 626 334Q578 334 586 348L589 349V429H574L568 391H560L557 381H488L481 391L474 429H449Z M727 383H777V395H727Z M813 0H1120V270Q1069 329 1060 429H876V400H873V382Q872 374 863 374H813Z M813 382H867V395H813Z M1160 0H1414V213L1212 229Q1180 230 1160 241Z");
+.interior {background:url(workdesk.webp) center/cover}
+.ready .interior {
+  /* Cut each window around the screen, calendar, glass, radio and chair. */
+  clip-path:path(evenodd,"M0 0H1672V941H0Z M217 0H407L414 501L252 509V487L391 482Q401 482 401 472L400 291Q400 280 389 280L222 277L221 218Q311 166 219 122Z M453 0H775V374H730Q721 374 721 383V398L716 402V476H658V472L661 470V348Q670 335 626 335Q577 335 588 348L590 349V470L586 477H578L568 391H560L556 381H494L490 390L480 392L465 478H461Z M726 382H775V396H726Z M812 0H891L889 477H875V400H873V382Q872 374 863 374H812Z M812 382H867V396H812Z M926 0H1122L1121 205Q1030 198 988 284Q960 338 958 418L955 500H926Z M1159 0H1328L1326 220L1191 228L1159 210Z");
 }
-#writing-desk {position:absolute; left:300px; top:180px; width:1100px; height:700px; pointer-events:none}
-.illustration,.seat-lights {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.sea {position:absolute; inset:0; background:#005eae url(reef.webp) center/cover; pointer-events:none}
+.seat-lights {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
 .still .seat-lights {display:none}
 .world::after {content:""; position:absolute; inset:0; background:linear-gradient(115deg,#24155796,#00155c4d 65%,#270d4480); opacity:0; transition:opacity .75s; pointer-events:none}
 .night .world::after {opacity:1}
@@ -82,7 +81,6 @@ button, .room a, summary {transition:color .19s, background-color .19s, transfor
 button svg, .page svg {display:block; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; pointer-events:none}
 .object {position:absolute; display:grid; place-items:center; border-radius:45%; touch-action:none}
 .object[data-act=projects],.object[data-act=clock] {border-radius:12px}
-.still .object[data-act=gesture] {display:none}
 .object[data-act=clock]::before {position:absolute; top:-13px}
 .object::before {content:""; width:11px; height:11px; border-radius:50%; background:radial-gradient(white 20%,#1d3a6559 32%); border:1px solid white; box-shadow:0 0 0 4px #9defff29,0 0 12px #4adfff}
 .no-marks .object::before,.object[data-act=ocean]::before {display:none}
@@ -94,7 +92,7 @@ button svg, .page svg {display:block; width:100%; height:100%; fill:none; stroke
 .immersive .hud,.travelling .hud,.room:has(dialog[open]) .hud,.travelling #return,.room:has(dialog[open]) #return {visibility:hidden; opacity:0}
 .digits {display:block; color:#b4ffff; pointer-events:none; filter:drop-shadow(0 0 4px #48e3ff88)}
 .digits svg {display:block; width:100%; height:auto; stroke-width:3}
-#time-label {position:absolute; left:264px; top:564px; width:94px; transform:rotate(-1.5deg)}
+#time-label {position:absolute; left:217px; top:563px; width:90px; transform:rotate(-1.5deg)}
 /* On narrow screens the same clock fits in the corner while the desk is out of frame. */
 .clock {pointer-events:auto; position:absolute; top:max(3.8dvh,18px,env(safe-area-inset-top)); left:var(--edge); width:100px; padding:7px 9px; border:4px solid #edd8cc; border-radius:16px; background:#070d31; box-shadow:inset 0 0 0 2px #5d526c,0 3px 0 #b99ca5,0 8px 16px #00153d50}
 
