@@ -1,7 +1,7 @@
 import {camera} from './camera.js?v=book1';
 import {library} from './library.js';
 import {aquarium} from './aquarium.js?v=reef1';
-import {reading} from './reading.js?v=glance1';
+import {reading} from './reading.js?v=lookout1';
 import {deskCalendar} from './calendar.js';
 import {deskKeyboard} from './keyboard.js?v=click1';
 import {player, clock} from './sound.js?v=book1';
