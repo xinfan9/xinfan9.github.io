@@ -1,5 +1,5 @@
 // These diagrams consume text from the article. No Markdown is run as code.
-// The same DOM is built once for Chromium's PDF and again in the web reader.
+// The exporter validates the data. The reader builds the interactive diagram.
 (() => {
   const node = (tag, cls, text) => {
     const n = document.createElement(tag);

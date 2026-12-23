@@ -55,8 +55,7 @@
   theme.title = '切换深浅色';
   theme.setAttribute('aria-label', theme.title);
   actions.append(theme);
-  if (root.dataset.pdf) actions.append(link('阅读 PDF',root.dataset.pdf,'pdf-link'));
-  const print = button(site ? '打印' : '打印 / PDF', () => window.print());
+  const print = button('打印', () => window.print());
   print.prepend(icon('M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1'));
   actions.append(print);
   bar.append(row);

@@ -22,12 +22,12 @@
 
 	
 	<!-- Clarity Blog Theme -->
-	<link rel="stylesheet" href="/assets/css/clarity.css?v=1797926508">
+	<link rel="stylesheet" href="/assets/css/clarity.css?v=1798006037">
 
 	
-	<link rel="stylesheet" href="/assets/css/reader.css?v=1797926508">
+	<link rel="stylesheet" href="/assets/css/reader.css?v=1798006037">
 	
-	<script defer src="/assets/js/reader.js?v=1797926508"></script>
+	<script defer src="/assets/js/reader.js?v=1798006037"></script>
 	
 	
 
@@ -119,7 +119,7 @@
   <body class="reader-view">
 
     
-<main id="write" class="post-content" data-pdf="./article.pdf" data-figure="" data-site="/" data-category="后端与中间件" data-date="2025-03-17">
+<main id="write" class="post-content" data-figure="" data-site="/" data-category="后端与中间件" data-date="2025-03-17">
   
     <header class="paper-header"><h1 class="paper-title">Celery 分布式任务队列</h1><nav aria-label="目录" class="paper-toc"><a href="#overview">分布式任务队列概览</a><a href="#intro">Celery 入门</a><a href="#broker-backend">Broker、结果后端与选型</a><a href="#rabbitmq-2">RabbitMQ</a><a href="#redis-2">Redis</a><a href="#amazon-sqs-2">Amazon SQS</a><a href="#kafka">Kafka</a><a href="#pubsub">Google Cloud Pub/Sub</a><a href="#license">版权与授权</a></nav></header><p>按任务从发布到取回结果的顺序，比较消息代理、结果后端和不同中间件的配置。版本说明与许可见正文。</p>
 <p>这篇笔记汇集原 Celery 系列。先阅读任务队列和 Celery 入门，再区分 Broker 的投递职责与结果后端的存储职责，最后按已选中间件进入配置章节。本文沿用原笔记以 Celery 5.4 为主的版本背景，个别小节保留更早版本的说明，部署时按所用版本核对。改编自 Celery 用户手册，署名和许可见末节。</p>
