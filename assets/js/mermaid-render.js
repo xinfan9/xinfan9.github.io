@@ -4,6 +4,7 @@
   for (const code of root.querySelectorAll('pre > code.language-mermaid, pre.language-mermaid > code')) {
     const panel = document.createElement('div');
     panel.className = 'md-diagram-panel';
+    panel.dataset.mermaid = code.textContent.trim();
     const drawing = document.createElement('div');
     drawing.className = 'md-diagram-panel-preview mermaid';
     drawing.textContent = code.textContent;

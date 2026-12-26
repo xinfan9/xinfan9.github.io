@@ -2,18 +2,18 @@
 .paper-figure {
   --fg:var(--text-primary); --muted:var(--text-secondary);
   --paper:var(--bg-color); --soft:var(--bg-secondary); --rule:var(--border-color);
-  --active:#075db5; --tint:#e3efff; --field:#f3f8ff; --edge:#bfd8f9; --wire:#6599db;
-  --secondary:#6844b9; --secondary-soft:#f7f5ff; --secondary-edge:#e5defb;
-  --amber:#984b0e; --sand:#fff5e3;
-  container-type:inline-size; background:var(--paper); color:var(--fg); margin:18px 0;
-  border:1px solid var(--rule); border-radius:8px; font:14px/1.6 var(--font-sans,sans-serif);
+  --active:#245bdb; --tint:#edf3ff; --field:#f5f8ff; --edge:#c5d9ff; --wire:#6694ff;
+  --secondary:#7b42bc; --secondary-soft:#f6f2ff; --secondary-edge:#dfd2ff;
+  --amber:#b45309; --sand:#fff8eb;
+  container-type:inline-size; background:var(--paper); color:var(--fg); margin:20px 0;
+  border:1px solid var(--rule); border-radius:10px; font:14px/1.6 var(--font-sans,sans-serif);
   overflow:hidden; letter-spacing:0; break-inside:avoid; text-align:left;
 }
 @media screen {
   [data-theme="dark"] .paper-figure {
-    --active:#89bfff; --tint:#233956; --field:#162638; --edge:#354f6e; --wire:#6b9acd;
-    --secondary:#c1acff; --secondary-soft:#241f36; --secondary-edge:#3c315a;
-    --amber:#ffbd71; --sand:#473324;
+    --active:#7aa2ff; --tint:#1f304f; --field:#1a2336; --edge:#324a76; --wire:#6391ff;
+    --secondary:#c79cff; --secondary-soft:#251f38; --secondary-edge:#3f3361;
+    --amber:#fbbf77; --sand:#3d2f1e;
   }
 }
 #write .paper-figure *,#write .paper-figure *::after,#write .paper-figure *::before { box-sizing:border-box; transition:none; }

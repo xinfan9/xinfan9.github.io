@@ -22,12 +22,12 @@
 
 	
 	<!-- Clarity Blog Theme -->
-	<link rel="stylesheet" href="/assets/css/clarity.css?v=1798006037">
+	<link rel="stylesheet" href="/assets/css/clarity.css?v=1798272535">
 
 	
-	<link rel="stylesheet" href="/assets/css/reader.css?v=1798006037">
+	<link rel="stylesheet" href="/assets/css/reader.css?v=1798272535">
 	
-	<script defer src="/assets/js/reader.js?v=1798006037"></script>
+	<script defer src="/assets/js/reader.js?v=1798272535"></script>
 	
 	
 
@@ -60,8 +60,8 @@
 	<meta name="twitter:image" content="https://xinfang.site/styles/images/favicon.jpg">
 	
 	<!-- Theme color for mobile browsers -->
-	<meta name="theme-color" content="#0b72d9" media="(prefers-color-scheme: light)">
-	<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+	<meta name="theme-color" content="#3370ff" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#17191e" media="(prefers-color-scheme: dark)">
 
 	<!-- Prevent FOUC for theme -->
 	<script>
@@ -119,13 +119,13 @@
   <body class="reader-view">
 
     
-<main id="write" class="post-content" data-figure="" data-site="/" data-category="语言模型" data-date="2026-07-30">
+<main id="write" class="post-content" data-figure="" data-site="/" data-category="语言模型" data-date="2026-07-30" data-update="2026-07-31">
   
     <header class="paper-header"><h1 class="paper-title">模型规模、训练资源与幻觉</h1><nav aria-label="目录" class="paper-toc"><a href="#缩放法则">缩放法则</a><a href="#模型幻觉">模型幻觉</a></nav></header><p>训练资源怎样分配，生成结果又该怎样检查？这两个问题分别对应训练阶段的缩放规律与使用阶段的事实验证。</p>
 <h2 id="缩放法则">缩放法则</h2>
 <p>**缩放法则(Scaling Laws)**是近年来大模型领域最重要的发现之一。它揭示了模型性能与模型参数量、训练数据量及计算量三个因素之间存在着可预测的幂律关系。这一发现为大模型的早期发展提供了理论指导——在资源允许情况下，尽可能扩大参数、训练数据。</p>
 <p>在2022年，DeepMind提出 Chinchilla定律：模型参数量与训练数据量存在一个最优配比，70B Chinchilla模型使用多于GPT-3（175B）模型4倍的训练数据量，实现了性能的超越。这一发现纠正了“模型越大越好”的片面认知。</p>
-<blockquote class="md-alert md-alert-important"><p>IMPORTANT</p>
+<blockquote class="md-alert md-alert-important"><p class="md-alert-text md-alert-text-important"><span class="alert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2Z"></path></svg></span><span>Important · 重点</span></p>
 
 <p>缩放法则最令人惊奇的产物是能力涌现——当模型规模达到一定阈值后，会突然展现出在小模型不存在的能力，如链式思考(Chain of Thought)、指令遵循(Instruction Following)等。</p>
 </blockquote>

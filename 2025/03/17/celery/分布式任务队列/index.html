@@ -22,12 +22,12 @@
 
 	
 	<!-- Clarity Blog Theme -->
-	<link rel="stylesheet" href="/assets/css/clarity.css?v=1798006037">
+	<link rel="stylesheet" href="/assets/css/clarity.css?v=1798272535">
 
 	
-	<link rel="stylesheet" href="/assets/css/reader.css?v=1798006037">
+	<link rel="stylesheet" href="/assets/css/reader.css?v=1798272535">
 	
-	<script defer src="/assets/js/reader.js?v=1798006037"></script>
+	<script defer src="/assets/js/reader.js?v=1798272535"></script>
 	
 	
 
@@ -60,8 +60,8 @@
 	<meta name="twitter:image" content="https://xinfang.site/styles/images/favicon.jpg">
 	
 	<!-- Theme color for mobile browsers -->
-	<meta name="theme-color" content="#0b72d9" media="(prefers-color-scheme: light)">
-	<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+	<meta name="theme-color" content="#3370ff" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#17191e" media="(prefers-color-scheme: dark)">
 
 	<!-- Prevent FOUC for theme -->
 	<script>
@@ -119,7 +119,7 @@
   <body class="reader-view">
 
     
-<main id="write" class="post-content" data-figure="" data-site="/" data-category="后端与中间件" data-date="2025-03-17">
+<main id="write" class="post-content" data-figure="" data-site="/" data-category="后端与中间件" data-date="2025-03-17" data-update="2026-12-04">
   
     <header class="paper-header"><h1 class="paper-title">Celery 分布式任务队列</h1><nav aria-label="目录" class="paper-toc"><a href="#overview">分布式任务队列概览</a><a href="#intro">Celery 入门</a><a href="#broker-backend">Broker、结果后端与选型</a><a href="#rabbitmq-2">RabbitMQ</a><a href="#redis-2">Redis</a><a href="#amazon-sqs-2">Amazon SQS</a><a href="#kafka">Kafka</a><a href="#pubsub">Google Cloud Pub/Sub</a><a href="#license">版权与授权</a></nav></header><p>按任务从发布到取回结果的顺序，比较消息代理、结果后端和不同中间件的配置。版本说明与许可见正文。</p>
 <p>这篇笔记汇集原 Celery 系列。先阅读任务队列和 Celery 入门，再区分 Broker 的投递职责与结果后端的存储职责，最后按已选中间件进入配置章节。本文沿用原笔记以 Celery 5.4 为主的版本背景，个别小节保留更早版本的说明，部署时按所用版本核对。改编自 Celery 用户手册，署名和许可见末节。</p>
@@ -235,7 +235,7 @@
 <p>跨语言调用的问题同样可以通过HTTP通信来解决(webhooks)。</p>
 <h3 id="我需要准备什么">我需要准备什么</h3>
 <p>Celery需要消息Broker来收发消息。完全支持RabbitMQ和Redis 作为中间件，也支持其他很多的实验性方案，包括使用SQLite等进行本地开发的方式。</p>
-<blockquote class="md-alert md-alert-note"><p>NOTE</p>
+<blockquote class="md-alert md-alert-note"><p class="md-alert-text md-alert-text-note"><span class="alert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 7v6m0-9h.01"></path></svg></span><span>Note · 说明</span></p>
 
 <p>Celery 5.3 版本：</p>
 <ul>
@@ -727,7 +727,7 @@ pip install https://github.com/celery/vine/zipball/main#egg=vine
 </code></pre><p>想要看完整的Broker配置选项，请参考<a href="https://docs.celeryq.dev/en/stable/userguide/configuration.html#conf-broker-settings">完整配置文档</a>，下面的部分是关于username、password和myvhost的配置。</p>
 <h3 id="安装rabbitmq">安装RabbitMQ</h3>
 <p>在官网查看或查看下面的<a href="https://docs.celeryq.dev/en/stable/getting-started/backends-and-brokers/rabbitmq.html#installing-rabbitmq-on-macos">macOS的安装教程</a>。</p>
-<blockquote class="md-alert md-alert-note"><p>NOTE</p>
+<blockquote class="md-alert md-alert-note"><p class="md-alert-text md-alert-text-note"><span class="alert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 7v6m0-9h.01"></path></svg></span><span>Note · 说明</span></p>
 
 <p>如果你在安装和使用rabbitmqctl后遇到nodedown错误，那么这篇博客文章可以帮助你确定问题的根源：</p>
 <p><a href="http://www.somic.org/2009/02/19/on-rabbitmqctl-and-badrpcnodedown/">http://www.somic.org/2009/02/19/on-rabbitmqctl-and-badrpcnodedown/</a></p>
@@ -871,7 +871,7 @@ aws_secret_key = safequote(<span class="hljs-string">"ZYXK7NiynG/TogH8Nj+P9nlE73
 broker_url = <span class="hljs-string">"sqs://{aws_access_key}:{aws_secret_key}@"</span>.format(
     aws_access_key=aws_access_key, aws_secret_key=aws_secret_key,
 )
-</code></pre><blockquote class="md-alert md-alert-warning"><p>WARNING</p>
+</code></pre><blockquote class="md-alert md-alert-warning"><p class="md-alert-text md-alert-text-warning"><span class="alert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0ZM12 9v4m0 4h.01"></path></svg></span><span>Warning · 注意</span></p>
 
 <p>如果是和Django一起使用，请勿开启DEBUG=True 配置选项。该设置可能引发安全风险。</p>
 <p>当处于Debug模式时，Django 会打印环境变量信息，导致 SQS（Simple Queue Service）的 URL 以及您的 AWS 访问密钥（Access Key）和秘密密钥（Secret Key）暴露在互联网上。</p>
@@ -885,7 +885,7 @@ broker_url = <span class="hljs-string">"sqs://{aws_access_key}:{aws_secret_key}@
 <h4 id="region">region</h4>
 <p>默认使用 <code>us-east-1</code> 作为地区，你也可以通过<a href="https://docs.celeryq.dev/en/stable/userguide/configuration.html#std-setting-broker_transport_options"><code>broker_transport_options</code></a> 进行配置：</p>
 <pre id="code-35" class="md-fences short"><code class="language-python">broker_transport_options = {<span class="hljs-string">'region'</span>: <span class="hljs-string">'eu-west-1'</span>}
-</code></pre><blockquote class="md-alert md-alert-note"><p>NOTE</p>
+</code></pre><blockquote class="md-alert md-alert-note"><p class="md-alert-text md-alert-text-note"><span class="alert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 7v6m0-9h.01"></path></svg></span><span>Note · 说明</span></p>
 
 <p>关于Amazon Web Services region的完整介绍，可以看这个网址：<a href="http://aws.amazon.com/about-aws/globalinfrastructure/">http://aws.amazon.com/about-aws/globalinfrastructure/</a></p>
 </blockquote>
@@ -1012,7 +1012,7 @@ task.apply_async(**message_properties)
 </ul>
 <h3 id="结果存储">结果存储</h3>
 <p>Amazon Web Services家族中的多个产品可能是存储或发布结果的好选择，但目前还没有包含这样的结果后端。</p>
-<blockquote class="md-alert md-alert-warning"><p>WARNING</p>
+<blockquote class="md-alert md-alert-warning"><p class="md-alert-text md-alert-text-warning"><span class="alert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0ZM12 9v4m0 4h.01"></path></svg></span><span>Warning · 注意</span></p>
 
 <p>不要将amqp结果后端与SQS一起使用。</p>
 <p>它将为每个任务创建一个队列，并且这些队列不会被合并。这可能会增加成本。</p>
@@ -1109,7 +1109,7 @@ app.config_from_object(<span class="hljs-string">'celeryconfig'</span>)
 <p>版权：© 2009-2016, Ask Solem.保留所有权利。</p>
 <p>本材料的复制或分发需严格遵守 <strong>知识共享署名-相同方式共享4.0国际许可协议</strong>（ <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">https://creativecommons.org/licenses/by-sa/4.0/legalcode</a>）的条款和条件。</p>
 <p>您可以出于任何目的（包括商业用途）分享或修改本材料，但必须明确署名原作者。若对本作品进行修改、改编或扩展，则后续分发时需以相同许可协议或兼容协议授权。</p>
-<blockquote class="md-alert md-alert-note"><p>NOTE</p>
+<blockquote class="md-alert md-alert-note"><p class="md-alert-text md-alert-text-note"><span class="alert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 7v6m0-9h.01"></path></svg></span><span>Note · 说明</span></p>
 
 <p>虽然本手册文档遵循<strong>知识共享署名-相同方式共享4.0国际许可协议</strong>，但是<strong>Celery 软件本身</strong> 采用 <a href="http://www.opensource.org/licenses/BSD-3-Clause">BSD License (3 Clause)</a>） 进行授权。</p>
 </blockquote>

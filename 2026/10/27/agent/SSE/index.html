@@ -22,12 +22,12 @@
 
 	
 	<!-- Clarity Blog Theme -->
-	<link rel="stylesheet" href="/assets/css/clarity.css?v=1798006037">
+	<link rel="stylesheet" href="/assets/css/clarity.css?v=1798272535">
 
 	
-	<link rel="stylesheet" href="/assets/css/reader.css?v=1798006037">
+	<link rel="stylesheet" href="/assets/css/reader.css?v=1798272535">
 	
-	<script defer src="/assets/js/reader.js?v=1798006037"></script>
+	<script defer src="/assets/js/reader.js?v=1798272535"></script>
 	
 	
 
@@ -60,8 +60,8 @@
 	<meta name="twitter:image" content="https://xinfang.site/styles/images/favicon.jpg">
 	
 	<!-- Theme color for mobile browsers -->
-	<meta name="theme-color" content="#0b72d9" media="(prefers-color-scheme: light)">
-	<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+	<meta name="theme-color" content="#3370ff" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#17191e" media="(prefers-color-scheme: dark)">
 
 	<!-- Prevent FOUC for theme -->
 	<script>
@@ -119,7 +119,7 @@
   <body class="reader-view">
 
     
-<main id="write" class="post-content" data-figure="" data-site="/" data-category="后端与中间件" data-date="2026-10-27">
+<main id="write" class="post-content" data-figure="" data-site="/" data-category="后端与中间件" data-date="2026-10-27" data-update="2026-11-02">
   
     <header class="paper-header"><h1 class="paper-title">SSE 协议、事件帧与断线重连</h1><nav aria-label="目录" class="paper-toc"><a href="#一条事件的格式">一条事件的格式</a><a href="#sse-核心机制">SSE 核心机制</a><a href="#用-python-发送事件流">用 Python 发送事件流</a><a href="#sse-断线了怎么办-事件怎么保证不丢">SSE 断线了怎么办？事件怎么保证不丢？</a><a href="#推送-轮询与双向通信">推送、轮询与双向通信</a><a href="#继续阅读">继续阅读</a></nav></header><p>从一条以空行结束的消息出发，写一个最小服务端，再看事件编号、重连与轮询的差异。</p>
 <h2 id="一条事件的格式">一条事件的格式</h2>

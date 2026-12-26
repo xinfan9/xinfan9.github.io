@@ -22,12 +22,12 @@
 
 	
 	<!-- Clarity Blog Theme -->
-	<link rel="stylesheet" href="/assets/css/clarity.css?v=1798006037">
+	<link rel="stylesheet" href="/assets/css/clarity.css?v=1798272535">
 
 	
-	<link rel="stylesheet" href="/assets/css/reader.css?v=1798006037">
+	<link rel="stylesheet" href="/assets/css/reader.css?v=1798272535">
 	
-	<script defer src="/assets/js/reader.js?v=1798006037"></script>
+	<script defer src="/assets/js/reader.js?v=1798272535"></script>
 	
 	
 
@@ -60,8 +60,8 @@
 	<meta name="twitter:image" content="https://xinfang.site/styles/images/favicon.jpg">
 	
 	<!-- Theme color for mobile browsers -->
-	<meta name="theme-color" content="#0b72d9" media="(prefers-color-scheme: light)">
-	<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+	<meta name="theme-color" content="#3370ff" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#17191e" media="(prefers-color-scheme: dark)">
 
 	<!-- Prevent FOUC for theme -->
 	<script>
@@ -119,7 +119,7 @@
   <body class="reader-view">
 
     
-<main id="write" class="post-content" data-figure="" data-site="/" data-category="智能体设计" data-date="2026-11-02">
+<main id="write" class="post-content" data-figure="" data-site="/" data-category="智能体设计" data-date="2026-11-02" data-update="2026-11-02">
   
     <header class="paper-header"><h1 class="paper-title">智能体的流式响应：从模型到客户端</h1><nav aria-label="目录" class="paper-toc"><a href="#一条-chunk-的完整旅程">一条 chunk 的完整旅程</a><a href="#断线了怎么办-事件怎么保证不丢">断线了怎么办？事件怎么保证不丢？</a><a href="#agent-场景的帧类型设计">Agent 场景的帧类型设计</a><a href="#流式解析状态机-核心硬技能">流式解析状态机（核心硬技能）</a><a href="#保序与错误传播">保序与错误传播</a><a href="#超时与资源治理">超时与资源治理</a><a href="#可观测与排障">可观测与排障</a></nav></header><p>一条模型输出要穿过两段事件流。中间层既要保留完整结果，也要让客户端及时显示增量内容。</p>
 <p>协议格式与 Python 示例见<a href="/2026/10/27/agent/SSE/">SSE 协议、事件帧与断线重连</a>。下面重点看模型、编排服务和浏览器之间如何传递状态。</p>
